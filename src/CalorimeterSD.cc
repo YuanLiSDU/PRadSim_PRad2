@@ -309,6 +309,7 @@ void CalorimeterSD::EndOfEvent(G4HCofThisEvent *HCE)
 
     int NHits = fHitsCollection->GetSize();
 
+    if (NHits <= 0) return;
 
     fN = NHits;
 
