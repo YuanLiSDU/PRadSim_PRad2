@@ -63,6 +63,7 @@ public:
 
 protected:
     virtual void Register(TTree *);
+    void Register(TTree *, bool includeExitPosition);
     virtual void Clear();
 
     G4int fID;

@@ -261,6 +261,11 @@ void StandardDetectorSD::EndOfEvent(G4HCofThisEvent *HCE)
 
 void StandardDetectorSD::Register(TTree *tree)
 {
+    Register(tree, true);
+}
+
+void StandardDetectorSD::Register(TTree *tree, bool includeExitPosition)
+{
     const char *abbr = fAbbrev.data();
 
     tree->Branch(Form("%s.N", abbr), &fN, Form("%s.N/I", abbr));
@@ -270,9 +275,11 @@ void StandardDetectorSD::Register(TTree *tree)
     tree->Branch(Form("%s.X", abbr), fX, Form("%s.X[%s.N]/D", abbr, abbr));
     tree->Branch(Form("%s.Y", abbr), fY, Form("%s.Y[%s.N]/D", abbr, abbr));
     tree->Branch(Form("%s.Z", abbr), fZ, Form("%s.Z[%s.N]/D", abbr, abbr));
-    tree->Branch(Form("%s.Xout", abbr), fXOut, Form("%s.Xout[%s.N]/D", abbr, abbr));
-    tree->Branch(Form("%s.Yout", abbr), fYOut, Form("%s.Yout[%s.N]/D", abbr, abbr));
-    tree->Branch(Form("%s.Zout", abbr), fZOut, Form("%s.Zout[%s.N]/D", abbr, abbr));
+    if (includeExitPosition) {
+        tree->Branch(Form("%s.Xout", abbr), fXOut, Form("%s.Xout[%s.N]/D", abbr, abbr));
+        tree->Branch(Form("%s.Yout", abbr), fYOut, Form("%s.Yout[%s.N]/D", abbr, abbr));
+        tree->Branch(Form("%s.Zout", abbr), fZOut, Form("%s.Zout[%s.N]/D", abbr, abbr));
+    }
     tree->Branch(Form("%s.VX", abbr), fVX, Form("%s.VX[%s.N]/D", abbr, abbr));
     tree->Branch(Form("%s.VY", abbr), fVY, Form("%s.VY[%s.N]/D", abbr, abbr));
     tree->Branch(Form("%s.VZ", abbr), fVZ, Form("%s.VZ[%s.N]/D", abbr, abbr));

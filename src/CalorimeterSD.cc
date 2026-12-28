@@ -333,6 +333,8 @@ void CalorimeterSD::EndOfEvent(G4HCofThisEvent *HCE)
         fTheta[i] = aHit->GetInMom().theta();
         fPhi[i] = aHit->GetInMom().phi();
         fTime[i] = aHit->GetTime();
+        fEdep[i] = aHit->GetEdep();
+        fTrackL[i] = aHit->GetTrackLength();
     }
 
     fTotalEdep = 0;
@@ -352,10 +354,11 @@ void CalorimeterSD::EndOfEvent(G4HCofThisEvent *HCE)
 
 void CalorimeterSD::Register(TTree *tree)
 {
-    StandardDetectorSD::Register(tree);
+    StandardDetectorSD::Register(tree, false);
 
     const char *abbr = fAbbrev.data();
 
+    tree->Branch(Form("%s.DID", abbr), fDID, Form("%s.DID[%s.N]/I", abbr, abbr));
     tree->Branch(Form("%s.TotalEdep", abbr), &fTotalEdep, Form("%s.TotalEdep/D", abbr));
     tree->Branch(Form("%s.TotalTrackL", abbr), &fTotalTrackL, Form("%s.TotalTrackL/D", abbr));
     tree->Branch(Form("%s.ModuleEdep", abbr), fModuleEdep, Form("%s.ModuleEdep[%d]/D", abbr, NModules));
