@@ -1,0 +1,6914 @@
+{
+  "W1": {
+    "C_sim": 0.12147987595522396,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W10": {
+    "C_sim": 0.134106371828719,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W100": {
+    "C_sim": 0.13789015263059845,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1000": {
+    "C_sim": 0.11810872757158873,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 210.18841560647894,
+    "sigma_t_ns": 0.0
+  },
+  "W1001": {
+    "C_sim": 0.11820051225642145,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 118.97483747068965,
+    "sigma_t_ns": 0.0
+  },
+  "W1002": {
+    "C_sim": 0.10921503391589638,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 170.2269304921431,
+    "sigma_t_ns": 0.0
+  },
+  "W1003": {
+    "C_sim": 0.12096683752150042,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 208.17352486904525,
+    "sigma_t_ns": 0.0
+  },
+  "W1004": {
+    "C_sim": 0.10933376243295977,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 193.54579119822975,
+    "sigma_t_ns": 0.0
+  },
+  "W1005": {
+    "C_sim": 0.10755242031345666,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 171.27651967795813,
+    "sigma_t_ns": 0.0
+  },
+  "W1006": {
+    "C_sim": 0.1034611135660419,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1007": {
+    "C_sim": 0.11286346193565434,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 188.48937791034035,
+    "sigma_t_ns": 0.0
+  },
+  "W1008": {
+    "C_sim": 0.12131909618556855,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 178.96539630191572,
+    "sigma_t_ns": 0.0
+  },
+  "W1009": {
+    "C_sim": 0.11027863752523552,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 196.9553681793971,
+    "sigma_t_ns": 0.0
+  },
+  "W101": {
+    "C_sim": 0.14465504497205806,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1010": {
+    "C_sim": 0.10583111191727668,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 178.46532408689606,
+    "sigma_t_ns": 0.0
+  },
+  "W1011": {
+    "C_sim": 0.12685067065106706,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1012": {
+    "C_sim": 0.10087251873227382,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1013": {
+    "C_sim": 0.10793182118921282,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1014": {
+    "C_sim": 0.12165348841886776,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1015": {
+    "C_sim": 0.1182945220293041,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1016": {
+    "C_sim": 0.11399721745479173,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1017": {
+    "C_sim": 0.11525528540821253,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1018": {
+    "C_sim": 0.11586636561319161,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1019": {
+    "C_sim": 0.17233774986938277,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W102": {
+    "C_sim": 0.12983751374360664,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1020": {
+    "C_sim": 0.18991666410340358,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1021": {
+    "C_sim": 0.12199610064983797,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1022": {
+    "C_sim": 0.12162794164303065,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1023": {
+    "C_sim": 0.11715246105436443,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1024": {
+    "C_sim": 0.11612553716340646,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1025": {
+    "C_sim": 0.12696654591233944,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1026": {
+    "C_sim": 0.1217255849526329,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1027": {
+    "C_sim": 0.12752385053155932,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1028": {
+    "C_sim": 0.12074887036250127,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1029": {
+    "C_sim": 0.11729539812689743,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W103": {
+    "C_sim": 0.10847421504440584,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1030": {
+    "C_sim": 0.12118809618926907,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1031": {
+    "C_sim": 0.10771588959602098,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1032": {
+    "C_sim": 0.10970192377285803,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 181.8828893743444,
+    "sigma_t_ns": 0.0
+  },
+  "W1033": {
+    "C_sim": 0.11559164114335756,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 127.59737842253273,
+    "sigma_t_ns": 0.0
+  },
+  "W1034": {
+    "C_sim": 0.11055579742658585,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 181.26178587892036,
+    "sigma_t_ns": 0.0
+  },
+  "W1035": {
+    "C_sim": 0.10597488435682031,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 141.95125078989497,
+    "sigma_t_ns": 0.0
+  },
+  "W1036": {
+    "C_sim": 0.10060844157139048,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 198.52189002163132,
+    "sigma_t_ns": 0.0
+  },
+  "W1037": {
+    "C_sim": 0.11209829693513541,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 193.03700724314285,
+    "sigma_t_ns": 0.0
+  },
+  "W1038": {
+    "C_sim": 0.11155426358645879,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 198.51725958412692,
+    "sigma_t_ns": 0.0
+  },
+  "W1039": {
+    "C_sim": 0.11551901010397199,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 226.16164644726285,
+    "sigma_t_ns": 0.0
+  },
+  "W104": {
+    "C_sim": 0.11517121552521191,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1040": {
+    "C_sim": 0.11132809241868609,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 141.5905247405121,
+    "sigma_t_ns": 0.0
+  },
+  "W1041": {
+    "C_sim": 0.13130671214844145,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1042": {
+    "C_sim": 0.10734226183995205,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 223.30903780059822,
+    "sigma_t_ns": 0.0
+  },
+  "W1043": {
+    "C_sim": 0.104548626034553,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1044": {
+    "C_sim": 0.12061679845193919,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1045": {
+    "C_sim": 0.11484382948012974,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1046": {
+    "C_sim": 0.11652837446046012,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1047": {
+    "C_sim": 0.14391725034010075,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1048": {
+    "C_sim": 0.13869960833637196,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1049": {
+    "C_sim": 0.12663398183494987,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W105": {
+    "C_sim": 0.11290579251592973,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1050": {
+    "C_sim": 0.1173451602958389,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1051": {
+    "C_sim": 0.11928419158869173,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1052": {
+    "C_sim": 0.11524295364935376,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1053": {
+    "C_sim": 0.1295123138801276,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1054": {
+    "C_sim": 0.1631139978371168,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1055": {
+    "C_sim": 0.11945299372404569,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1056": {
+    "C_sim": 0.13328506052658723,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1057": {
+    "C_sim": 0.11377238473747832,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1058": {
+    "C_sim": 0.12531996872280513,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1059": {
+    "C_sim": 0.11925328180033283,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W106": {
+    "C_sim": 0.11819855423387675,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1060": {
+    "C_sim": 0.11103950505297817,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1061": {
+    "C_sim": 0.1274806539812816,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1062": {
+    "C_sim": 0.12849236148853038,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1063": {
+    "C_sim": 0.12219420578110224,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1064": {
+    "C_sim": 0.12074547360939039,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1065": {
+    "C_sim": 0.12135913190984307,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1066": {
+    "C_sim": 0.10834542047879551,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1067": {
+    "C_sim": 0.10623500762710239,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1068": {
+    "C_sim": 0.11552365369340083,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1069": {
+    "C_sim": 0.09678274898070223,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W107": {
+    "C_sim": 0.10129074763002899,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1070": {
+    "C_sim": 0.099578268289281,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 169.9213107609312,
+    "sigma_t_ns": 0.0
+  },
+  "W1071": {
+    "C_sim": 0.11700542651510434,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 170.5583704667496,
+    "sigma_t_ns": 0.0
+  },
+  "W1072": {
+    "C_sim": 0.11147580131132448,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 121.25365963036606,
+    "sigma_t_ns": 0.0
+  },
+  "W1073": {
+    "C_sim": 0.11759378787800401,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 150.16437374252638,
+    "sigma_t_ns": 0.0
+  },
+  "W1074": {
+    "C_sim": 0.10113033940975866,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1075": {
+    "C_sim": 0.11211257579962766,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 92.18566676267731,
+    "sigma_t_ns": 0.0
+  },
+  "W1076": {
+    "C_sim": 0.10467434016794679,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1077": {
+    "C_sim": 0.13785054937883925,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1078": {
+    "C_sim": 0.11377244709329848,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1079": {
+    "C_sim": 0.12752029472016407,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W108": {
+    "C_sim": 0.10150978219164614,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1080": {
+    "C_sim": 0.12099024335301253,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1081": {
+    "C_sim": 0.12982775276082703,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1082": {
+    "C_sim": 0.12429989575925834,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1083": {
+    "C_sim": 0.12623022962424085,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1084": {
+    "C_sim": 0.12616208065627252,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1085": {
+    "C_sim": 0.12190343706492855,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1086": {
+    "C_sim": 0.13070985277148145,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1087": {
+    "C_sim": 0.1347863896013113,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1088": {
+    "C_sim": 0.12579075232943282,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1089": {
+    "C_sim": 0.12089962339151054,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W109": {
+    "C_sim": 0.12187466655026545,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1090": {
+    "C_sim": 0.13439360316742022,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1091": {
+    "C_sim": 0.12842982447369505,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1092": {
+    "C_sim": 0.1625474229449862,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1093": {
+    "C_sim": 0.15815791196203377,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1094": {
+    "C_sim": 0.16398604901324176,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1095": {
+    "C_sim": 0.16247490380424773,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1096": {
+    "C_sim": 0.16438083914373994,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1097": {
+    "C_sim": 0.12948753915854122,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1098": {
+    "C_sim": 0.11319320741653809,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1099": {
+    "C_sim": 0.12717151791755563,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W11": {
+    "C_sim": 0.1420558319515929,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W110": {
+    "C_sim": 0.12133608677678828,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1100": {
+    "C_sim": 0.12674061624052807,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1101": {
+    "C_sim": 0.12573454697624964,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1102": {
+    "C_sim": 0.11937853509579852,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1103": {
+    "C_sim": 0.12543263666515594,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1104": {
+    "C_sim": 0.12328942927827839,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1105": {
+    "C_sim": 0.12537607915081925,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1106": {
+    "C_sim": 0.14100986583119118,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1107": {
+    "C_sim": 0.1260423037117819,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1108": {
+    "C_sim": 0.14292179049057394,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1109": {
+    "C_sim": 0.1246688719515063,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W111": {
+    "C_sim": 0.12699768749404308,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1110": {
+    "C_sim": 0.1339801552004112,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1111": {
+    "C_sim": 0.12176766127281574,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1112": {
+    "C_sim": 0.11919156250610931,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1113": {
+    "C_sim": 0.12061004456783901,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1114": {
+    "C_sim": 0.13514643876975968,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1115": {
+    "C_sim": 0.12094613693314575,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1116": {
+    "C_sim": 0.11707312255534028,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1117": {
+    "C_sim": 0.12604364771573348,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1118": {
+    "C_sim": 0.11007546644640022,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1119": {
+    "C_sim": 0.14405598480289986,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W112": {
+    "C_sim": 0.11482543299835045,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 123.81197116724167,
+    "sigma_t_ns": 0.0
+  },
+  "W1120": {
+    "C_sim": 0.10967718619407543,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1121": {
+    "C_sim": 0.11280174109538887,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1122": {
+    "C_sim": 0.1283618714479561,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1123": {
+    "C_sim": 0.15003130339628842,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1124": {
+    "C_sim": 0.12205312547075464,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1125": {
+    "C_sim": 0.1504574888999814,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1126": {
+    "C_sim": 0.16831126002417066,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1127": {
+    "C_sim": 0.16790008105229787,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1128": {
+    "C_sim": 0.15857302130833192,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1129": {
+    "C_sim": 0.16118715915140636,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W113": {
+    "C_sim": 0.13026427946314115,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1130": {
+    "C_sim": 0.1617744147633025,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1131": {
+    "C_sim": 0.14920094196890543,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1132": {
+    "C_sim": 0.13580811253712682,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1133": {
+    "C_sim": 0.1403861051777348,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1134": {
+    "C_sim": 0.11625660244634847,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1135": {
+    "C_sim": 0.12055747446601056,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1136": {
+    "C_sim": 0.1314172013265437,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1137": {
+    "C_sim": 0.11724703354648,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1138": {
+    "C_sim": 0.15146092566102376,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1139": {
+    "C_sim": 0.13718771302912822,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W114": {
+    "C_sim": 0.11327121263309779,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 84.38343067065911,
+    "sigma_t_ns": 0.0
+  },
+  "W1140": {
+    "C_sim": 0.14475300593740567,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1141": {
+    "C_sim": 0.12124577405882923,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1142": {
+    "C_sim": 0.14004695755859883,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1143": {
+    "C_sim": 0.12800871773245467,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1144": {
+    "C_sim": 0.1152631700398529,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1145": {
+    "C_sim": 0.12444916838470922,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1146": {
+    "C_sim": 0.11836151864299164,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1147": {
+    "C_sim": 0.12018731334777959,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1148": {
+    "C_sim": 0.12124377318791987,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1149": {
+    "C_sim": 0.14882377780249173,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W115": {
+    "C_sim": 0.11846192804799095,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 181.20273912782523,
+    "sigma_t_ns": 0.0
+  },
+  "W1150": {
+    "C_sim": 0.1616333533641929,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1151": {
+    "C_sim": 0.13523586345705083,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1152": {
+    "C_sim": 0.1574705414372764,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1153": {
+    "C_sim": 0.14532925675930036,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1154": {
+    "C_sim": 0.13516483253976866,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1155": {
+    "C_sim": 0.1380230766337846,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W1156": {
+    "C_sim": 0.13623129673445575,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W116": {
+    "C_sim": 0.11651213858548286,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 163.03063797939797,
+    "sigma_t_ns": 0.0
+  },
+  "W117": {
+    "C_sim": 0.12804083050019235,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 144.17882885062204,
+    "sigma_t_ns": 0.0
+  },
+  "W118": {
+    "C_sim": 0.11099119770999302,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 158.36990628062955,
+    "sigma_t_ns": 0.0
+  },
+  "W119": {
+    "C_sim": 0.13219830751461437,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 148.6057237124435,
+    "sigma_t_ns": 0.0
+  },
+  "W12": {
+    "C_sim": 0.1305638298837031,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W120": {
+    "C_sim": 0.11459826584056902,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 89.74930768396908,
+    "sigma_t_ns": 0.0
+  },
+  "W121": {
+    "C_sim": 0.10923298121119818,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 194.76482570761908,
+    "sigma_t_ns": 0.0
+  },
+  "W122": {
+    "C_sim": 0.11709346548205823,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 158.26368912744104,
+    "sigma_t_ns": 0.0
+  },
+  "W123": {
+    "C_sim": 0.1199403065232122,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 161.83940113266846,
+    "sigma_t_ns": 0.0
+  },
+  "W124": {
+    "C_sim": 0.12168758282820197,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 209.75864534474698,
+    "sigma_t_ns": 0.0
+  },
+  "W125": {
+    "C_sim": 0.11067072836847476,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 90.32699789161283,
+    "sigma_t_ns": 0.0
+  },
+  "W126": {
+    "C_sim": 0.11746919174156807,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W127": {
+    "C_sim": 0.12943959762895996,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W128": {
+    "C_sim": 0.11438890621007451,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W129": {
+    "C_sim": 0.14184964466976507,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W13": {
+    "C_sim": 0.13178636200932,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W130": {
+    "C_sim": 0.12633023165581558,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W131": {
+    "C_sim": 0.13016588394637782,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W132": {
+    "C_sim": 0.1396361420820929,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W133": {
+    "C_sim": 0.13329560656908543,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W134": {
+    "C_sim": 0.1351539418304417,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W135": {
+    "C_sim": 0.1374590782388682,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W136": {
+    "C_sim": 0.14474900419558695,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W137": {
+    "C_sim": 0.1261058894976565,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W138": {
+    "C_sim": 0.1293167198203045,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W139": {
+    "C_sim": 0.13230273524390354,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W14": {
+    "C_sim": 0.15251838593661876,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W140": {
+    "C_sim": 0.12569111625619414,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W141": {
+    "C_sim": 0.12233620935770105,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W142": {
+    "C_sim": 0.1348365920115808,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W143": {
+    "C_sim": 0.12359223388598253,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W144": {
+    "C_sim": 0.12397680373848008,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 182.82346326766637,
+    "sigma_t_ns": 0.0
+  },
+  "W145": {
+    "C_sim": 0.11576093549425796,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W146": {
+    "C_sim": 0.11718392571662822,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 150.6027516447,
+    "sigma_t_ns": 0.0
+  },
+  "W147": {
+    "C_sim": 0.12440512014199885,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 76.19672206287142,
+    "sigma_t_ns": 0.0
+  },
+  "W148": {
+    "C_sim": 0.12067285381253363,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 138.35705731995932,
+    "sigma_t_ns": 0.0
+  },
+  "W149": {
+    "C_sim": 0.11780906604943983,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 96.41501512026976,
+    "sigma_t_ns": 0.0
+  },
+  "W15": {
+    "C_sim": 0.153655881048588,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W150": {
+    "C_sim": 0.12485247482037012,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 223.3380874333176,
+    "sigma_t_ns": 0.0
+  },
+  "W151": {
+    "C_sim": 0.13137089450976572,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 87.41690235232453,
+    "sigma_t_ns": 0.0
+  },
+  "W152": {
+    "C_sim": 0.1167881694441168,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 142.60506865721013,
+    "sigma_t_ns": 0.0
+  },
+  "W153": {
+    "C_sim": 0.1294240685337992,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 128.50718855810018,
+    "sigma_t_ns": 0.0
+  },
+  "W154": {
+    "C_sim": 0.1263744239441685,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 106.07109563892848,
+    "sigma_t_ns": 0.0
+  },
+  "W155": {
+    "C_sim": 0.11517179509990462,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 181.8073016865335,
+    "sigma_t_ns": 0.0
+  },
+  "W156": {
+    "C_sim": 0.12840943730784132,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 112.16980814439957,
+    "sigma_t_ns": 0.0
+  },
+  "W157": {
+    "C_sim": 0.12631001355314275,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 175.67648212334691,
+    "sigma_t_ns": 0.0
+  },
+  "W158": {
+    "C_sim": 0.1347915396924243,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 106.34079994941258,
+    "sigma_t_ns": 0.0
+  },
+  "W159": {
+    "C_sim": 0.11712163850893065,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 166.94561480346854,
+    "sigma_t_ns": 0.0
+  },
+  "W16": {
+    "C_sim": 0.1590632346811243,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W160": {
+    "C_sim": 0.12177664393250903,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 203.10420407128294,
+    "sigma_t_ns": 0.0
+  },
+  "W161": {
+    "C_sim": 0.12271889830085653,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W162": {
+    "C_sim": 0.13370376939502324,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W163": {
+    "C_sim": 0.12967989282400572,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W164": {
+    "C_sim": 0.1396469537513626,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W165": {
+    "C_sim": 0.12183417021976388,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W166": {
+    "C_sim": 0.1364410488857685,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W167": {
+    "C_sim": 0.14788340362260646,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W168": {
+    "C_sim": 0.13157627434030653,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W169": {
+    "C_sim": 0.11928737250193004,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W17": {
+    "C_sim": 0.13881942325570854,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W170": {
+    "C_sim": 0.12531554548846063,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W171": {
+    "C_sim": 0.12452920322108348,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W172": {
+    "C_sim": 0.12220199618229756,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W173": {
+    "C_sim": 0.13082560967929038,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W174": {
+    "C_sim": 0.11674891612870743,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W175": {
+    "C_sim": 0.12186561006573601,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W176": {
+    "C_sim": 0.14094389523894266,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W177": {
+    "C_sim": 0.13071928890656848,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 174.6311263655583,
+    "sigma_t_ns": 0.0
+  },
+  "W178": {
+    "C_sim": 0.11792490313717055,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W179": {
+    "C_sim": 0.12188702407165915,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W18": {
+    "C_sim": 0.14490107038469804,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W180": {
+    "C_sim": 0.12015997807421946,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 138.02766103634306,
+    "sigma_t_ns": 0.0
+  },
+  "W181": {
+    "C_sim": 0.12452881610350353,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 113.03430878669228,
+    "sigma_t_ns": 0.0
+  },
+  "W182": {
+    "C_sim": 0.11981853842260815,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 115.91770549670677,
+    "sigma_t_ns": 0.0
+  },
+  "W183": {
+    "C_sim": 0.1303699476304013,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 110.50937848432069,
+    "sigma_t_ns": 0.0
+  },
+  "W184": {
+    "C_sim": 0.12154583268073142,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 146.9026516557707,
+    "sigma_t_ns": 0.0
+  },
+  "W185": {
+    "C_sim": 0.12650548785871973,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 136.01011753873195,
+    "sigma_t_ns": 0.0
+  },
+  "W186": {
+    "C_sim": 0.1097906821354098,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 175.19906535511973,
+    "sigma_t_ns": 0.0
+  },
+  "W187": {
+    "C_sim": 0.13406413224837496,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 124.19582144793344,
+    "sigma_t_ns": 0.0
+  },
+  "W188": {
+    "C_sim": 0.13035392321885572,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 149.20404208809217,
+    "sigma_t_ns": 0.0
+  },
+  "W189": {
+    "C_sim": 0.12786801333335582,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 160.167593889439,
+    "sigma_t_ns": 0.0
+  },
+  "W19": {
+    "C_sim": 0.14318332270901538,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W190": {
+    "C_sim": 0.11377188740573226,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 152.42475975472377,
+    "sigma_t_ns": 0.0
+  },
+  "W191": {
+    "C_sim": 0.11721803877727202,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 161.74269662589273,
+    "sigma_t_ns": 0.0
+  },
+  "W192": {
+    "C_sim": 0.12327266679662884,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 155.3021885924867,
+    "sigma_t_ns": 0.0
+  },
+  "W193": {
+    "C_sim": 0.11508927400699567,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 200.78369309752796,
+    "sigma_t_ns": 0.0
+  },
+  "W194": {
+    "C_sim": 0.11523228675693858,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 164.3288357563377,
+    "sigma_t_ns": 0.0
+  },
+  "W195": {
+    "C_sim": 0.12327948377742232,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 186.0099372994726,
+    "sigma_t_ns": 0.0
+  },
+  "W196": {
+    "C_sim": 0.12373677667942162,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W197": {
+    "C_sim": 0.11430629203456201,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W198": {
+    "C_sim": 0.13823123581902155,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W199": {
+    "C_sim": 0.13181369779045254,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W2": {
+    "C_sim": 0.09913745107652952,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W20": {
+    "C_sim": 0.1432743623353911,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W200": {
+    "C_sim": 0.14106200182264086,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W201": {
+    "C_sim": 0.14655138532344525,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W202": {
+    "C_sim": 0.1391050406712999,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W203": {
+    "C_sim": 0.13497891008142124,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W204": {
+    "C_sim": 0.13408036050689737,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W205": {
+    "C_sim": 0.13352611926500557,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W206": {
+    "C_sim": 0.13561300198897602,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W207": {
+    "C_sim": 0.1331009380567777,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W208": {
+    "C_sim": 0.1319541888127806,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W209": {
+    "C_sim": 0.12219133233579699,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W21": {
+    "C_sim": 0.15877510927017696,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W210": {
+    "C_sim": 0.13423701480802958,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 97.23183835724619,
+    "sigma_t_ns": 0.0
+  },
+  "W211": {
+    "C_sim": 0.12369875568051335,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W212": {
+    "C_sim": 0.12755856140990365,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 158.1613841300627,
+    "sigma_t_ns": 0.0
+  },
+  "W213": {
+    "C_sim": 0.11233516264240369,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 86.77420308920168,
+    "sigma_t_ns": 0.0
+  },
+  "W214": {
+    "C_sim": 0.11786259720440215,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 207.75936595306231,
+    "sigma_t_ns": 0.0
+  },
+  "W215": {
+    "C_sim": 0.13720696502946206,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 112.47848487037265,
+    "sigma_t_ns": 0.0
+  },
+  "W216": {
+    "C_sim": 0.1170581580421335,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 157.31953253205197,
+    "sigma_t_ns": 0.0
+  },
+  "W217": {
+    "C_sim": 0.11651732880190398,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 108.21599564866983,
+    "sigma_t_ns": 0.0
+  },
+  "W218": {
+    "C_sim": 0.10763919949611621,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 157.3845938191472,
+    "sigma_t_ns": 0.0
+  },
+  "W219": {
+    "C_sim": 0.12003398712187624,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W22": {
+    "C_sim": 0.11530218702258535,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W220": {
+    "C_sim": 0.10665104677332926,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 107.4749785217887,
+    "sigma_t_ns": 0.0
+  },
+  "W221": {
+    "C_sim": 0.1175658305122449,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 124.43924655622868,
+    "sigma_t_ns": 0.0
+  },
+  "W222": {
+    "C_sim": 0.1200810099064709,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 110.44182543616323,
+    "sigma_t_ns": 0.0
+  },
+  "W223": {
+    "C_sim": 0.12232280481545396,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 147.03276532543745,
+    "sigma_t_ns": 0.0
+  },
+  "W224": {
+    "C_sim": 0.12152617735841001,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 139.2922749447858,
+    "sigma_t_ns": 0.0
+  },
+  "W225": {
+    "C_sim": 0.11805523613670127,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W226": {
+    "C_sim": 0.12317035032560536,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 145.671323356585,
+    "sigma_t_ns": 0.0
+  },
+  "W227": {
+    "C_sim": 0.13382308478496774,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 138.31298589241914,
+    "sigma_t_ns": 0.0
+  },
+  "W228": {
+    "C_sim": 0.12496790631530749,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 144.20930824236973,
+    "sigma_t_ns": 0.0
+  },
+  "W229": {
+    "C_sim": 0.1264756415037077,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 132.8455233486704,
+    "sigma_t_ns": 0.0
+  },
+  "W23": {
+    "C_sim": 0.13491172236973506,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W230": {
+    "C_sim": 0.1346741399415996,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 85.04733489972537,
+    "sigma_t_ns": 0.0
+  },
+  "W231": {
+    "C_sim": 0.12458949013593604,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 143.03248003131733,
+    "sigma_t_ns": 0.0
+  },
+  "W232": {
+    "C_sim": 0.12590884338955885,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W233": {
+    "C_sim": 0.14819669885433487,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W234": {
+    "C_sim": 0.125436177519433,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W235": {
+    "C_sim": 0.12652117525254425,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W236": {
+    "C_sim": 0.11901567902312163,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W237": {
+    "C_sim": 0.12412872646849289,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W238": {
+    "C_sim": 0.15147693262829862,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W239": {
+    "C_sim": 0.12170797523889063,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W24": {
+    "C_sim": 0.12628796875040796,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W240": {
+    "C_sim": 0.11396950068654804,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W241": {
+    "C_sim": 0.1327834526151538,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W242": {
+    "C_sim": 0.13516590462292322,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W243": {
+    "C_sim": 0.13968984258733577,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W244": {
+    "C_sim": 0.11917880581189148,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 98.21033641410123,
+    "sigma_t_ns": 0.0
+  },
+  "W245": {
+    "C_sim": 0.11226425992631234,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 227.63177917054747,
+    "sigma_t_ns": 0.0
+  },
+  "W246": {
+    "C_sim": 0.12354752472042231,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 157.8051309563165,
+    "sigma_t_ns": 0.0
+  },
+  "W247": {
+    "C_sim": 0.11474133995070607,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 146.86014676052008,
+    "sigma_t_ns": 0.0
+  },
+  "W248": {
+    "C_sim": 0.1335419564059951,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W249": {
+    "C_sim": 0.12611433427231783,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 125.7757050944392,
+    "sigma_t_ns": 0.0
+  },
+  "W25": {
+    "C_sim": 0.16689464342034616,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W250": {
+    "C_sim": 0.12184076775881027,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 167.7135551646008,
+    "sigma_t_ns": 0.0
+  },
+  "W251": {
+    "C_sim": 0.12764523638501743,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 36.806272253939134,
+    "sigma_t_ns": 0.0
+  },
+  "W252": {
+    "C_sim": 0.11496775682805986,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 97.50880195047844,
+    "sigma_t_ns": 0.0
+  },
+  "W253": {
+    "C_sim": 0.12424196020678803,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 147.79813358167715,
+    "sigma_t_ns": 0.0
+  },
+  "W254": {
+    "C_sim": 0.13157437997715582,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 138.28571864130066,
+    "sigma_t_ns": 0.0
+  },
+  "W255": {
+    "C_sim": 0.12615412939622622,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 151.16329146057026,
+    "sigma_t_ns": 0.0
+  },
+  "W256": {
+    "C_sim": 0.11775515445506925,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 162.7400483944304,
+    "sigma_t_ns": 0.0
+  },
+  "W257": {
+    "C_sim": 0.11995001796602504,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 153.79342958704444,
+    "sigma_t_ns": 0.0
+  },
+  "W258": {
+    "C_sim": 0.13178988020821314,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 112.27771194924503,
+    "sigma_t_ns": 0.0
+  },
+  "W259": {
+    "C_sim": 0.13826900955413032,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 122.6241578093402,
+    "sigma_t_ns": 0.0
+  },
+  "W26": {
+    "C_sim": 0.1360302092080654,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W260": {
+    "C_sim": 0.12356183840859276,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 81.2177287044698,
+    "sigma_t_ns": 0.0
+  },
+  "W261": {
+    "C_sim": 0.12505350208843122,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 71.94048762584134,
+    "sigma_t_ns": 0.0
+  },
+  "W262": {
+    "C_sim": 0.11940261320746715,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 130.6528257740199,
+    "sigma_t_ns": 0.0
+  },
+  "W263": {
+    "C_sim": 0.12132133944817797,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 141.46632711994744,
+    "sigma_t_ns": 0.0
+  },
+  "W264": {
+    "C_sim": 0.11505840581703489,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 159.18419193884287,
+    "sigma_t_ns": 0.0
+  },
+  "W265": {
+    "C_sim": 0.12882645200533802,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 134.01732078960254,
+    "sigma_t_ns": 0.0
+  },
+  "W266": {
+    "C_sim": 0.11777315731341013,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W267": {
+    "C_sim": 0.17261385045080974,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W268": {
+    "C_sim": 0.16933825373027775,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W269": {
+    "C_sim": 0.13298290412442654,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W27": {
+    "C_sim": 0.12228322562533066,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W270": {
+    "C_sim": 0.13228639889640792,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W271": {
+    "C_sim": 0.1458458088545181,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W272": {
+    "C_sim": 0.138715377968422,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W273": {
+    "C_sim": 0.13336905089862108,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W274": {
+    "C_sim": 0.13858152352276681,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W275": {
+    "C_sim": 0.12800762652027833,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W276": {
+    "C_sim": 0.144348748642489,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W277": {
+    "C_sim": 0.11917513430936465,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W278": {
+    "C_sim": 0.12022435274175813,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 202.02413226101137,
+    "sigma_t_ns": 0.0
+  },
+  "W279": {
+    "C_sim": 0.12371216666835615,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 98.26559049174686,
+    "sigma_t_ns": 0.0
+  },
+  "W28": {
+    "C_sim": 0.13158627491838432,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W280": {
+    "C_sim": 0.12317146807568166,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 206.86392878490884,
+    "sigma_t_ns": 0.0
+  },
+  "W281": {
+    "C_sim": 0.13243551045986363,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 125.89900614233044,
+    "sigma_t_ns": 0.0
+  },
+  "W282": {
+    "C_sim": 0.13068886411735062,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 161.87740553507865,
+    "sigma_t_ns": 0.0
+  },
+  "W283": {
+    "C_sim": 0.14269551497801475,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 114.16059601138572,
+    "sigma_t_ns": 0.0
+  },
+  "W284": {
+    "C_sim": 0.1302572847139888,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 75.81863915098944,
+    "sigma_t_ns": 0.0
+  },
+  "W285": {
+    "C_sim": 0.14298088673094295,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 101.31187022064087,
+    "sigma_t_ns": 0.0
+  },
+  "W286": {
+    "C_sim": 0.11618922884985444,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 96.35030921216,
+    "sigma_t_ns": 0.0
+  },
+  "W287": {
+    "C_sim": 0.11630957317405355,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 140.3526728747469,
+    "sigma_t_ns": 0.0
+  },
+  "W288": {
+    "C_sim": 0.11975058634940304,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 129.29831501596956,
+    "sigma_t_ns": 0.0
+  },
+  "W289": {
+    "C_sim": 0.12139949633990682,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 121.33817242447834,
+    "sigma_t_ns": 0.0
+  },
+  "W29": {
+    "C_sim": 0.13904552166846584,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W290": {
+    "C_sim": 0.12198244039308596,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 135.9077615122276,
+    "sigma_t_ns": 0.0
+  },
+  "W291": {
+    "C_sim": 0.11146404907658461,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W292": {
+    "C_sim": 0.13851450163943982,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 124.20644773270169,
+    "sigma_t_ns": 0.0
+  },
+  "W293": {
+    "C_sim": 0.11793835123234075,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W294": {
+    "C_sim": 0.12868865395511575,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W295": {
+    "C_sim": 0.1301341354560286,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 137.52459325291227,
+    "sigma_t_ns": 0.0
+  },
+  "W296": {
+    "C_sim": 0.12397214876693599,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 159.7470391158258,
+    "sigma_t_ns": 0.0
+  },
+  "W297": {
+    "C_sim": 0.10729820119910873,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 155.59742576812923,
+    "sigma_t_ns": 0.0
+  },
+  "W298": {
+    "C_sim": 0.12412577533213712,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 123.25684543395624,
+    "sigma_t_ns": 0.0
+  },
+  "W299": {
+    "C_sim": 0.11554969821464076,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 175.58620627370624,
+    "sigma_t_ns": 0.0
+  },
+  "W3": {
+    "C_sim": 0.12329466587001044,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W30": {
+    "C_sim": 0.14370555001635743,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W300": {
+    "C_sim": 0.13492783067290265,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 118.47079425433392,
+    "sigma_t_ns": 0.0
+  },
+  "W301": {
+    "C_sim": 0.1147441279150903,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W302": {
+    "C_sim": 0.1288371770775802,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 134.7127831987388,
+    "sigma_t_ns": 0.0
+  },
+  "W303": {
+    "C_sim": 0.1341072027943514,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W304": {
+    "C_sim": 0.13167262600999702,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W305": {
+    "C_sim": 0.15204538096414713,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W306": {
+    "C_sim": 0.13572807770075257,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W307": {
+    "C_sim": 0.12947135436719437,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W308": {
+    "C_sim": 0.1197360403132699,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W309": {
+    "C_sim": 0.12508301910162586,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W31": {
+    "C_sim": 0.14853565239154434,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W310": {
+    "C_sim": 0.10756018409183672,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 87.0289007029601,
+    "sigma_t_ns": 0.0
+  },
+  "W311": {
+    "C_sim": 0.11589224270032576,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 107.21363952247529,
+    "sigma_t_ns": 0.0
+  },
+  "W312": {
+    "C_sim": 0.11757560208896514,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 174.38484658391718,
+    "sigma_t_ns": 0.0
+  },
+  "W313": {
+    "C_sim": 0.1160372087118343,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 149.40054978852007,
+    "sigma_t_ns": 0.0
+  },
+  "W314": {
+    "C_sim": 0.12451451187541394,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 104.26293242373411,
+    "sigma_t_ns": 0.0
+  },
+  "W315": {
+    "C_sim": 0.12795431867250395,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 155.20796290798097,
+    "sigma_t_ns": 0.0
+  },
+  "W316": {
+    "C_sim": 0.11510844552019382,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 150.64782154806264,
+    "sigma_t_ns": 0.0
+  },
+  "W317": {
+    "C_sim": 0.10662212956777242,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 133.580099360819,
+    "sigma_t_ns": 0.0
+  },
+  "W318": {
+    "C_sim": 0.10849420446166752,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 163.76242259807333,
+    "sigma_t_ns": 0.0
+  },
+  "W319": {
+    "C_sim": 0.1149298397367033,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 133.85994105992174,
+    "sigma_t_ns": 0.0
+  },
+  "W32": {
+    "C_sim": 0.12973446889177476,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W320": {
+    "C_sim": 0.10366603841837574,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 193.92254040945178,
+    "sigma_t_ns": 0.0
+  },
+  "W321": {
+    "C_sim": 0.1122452326720269,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 96.30066415796469,
+    "sigma_t_ns": 0.0
+  },
+  "W322": {
+    "C_sim": 0.10741583907179264,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 144.4209745337801,
+    "sigma_t_ns": 0.0
+  },
+  "W323": {
+    "C_sim": 0.10999092925179639,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 137.3042807522323,
+    "sigma_t_ns": 0.0
+  },
+  "W324": {
+    "C_sim": 0.11076364022582463,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 127.31288129808479,
+    "sigma_t_ns": 0.0
+  },
+  "W325": {
+    "C_sim": 0.10721697372628605,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 143.95122292233097,
+    "sigma_t_ns": 0.0
+  },
+  "W326": {
+    "C_sim": 0.11460363310349937,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 127.11494526728771,
+    "sigma_t_ns": 0.0
+  },
+  "W327": {
+    "C_sim": 0.12063757334161569,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 147.61298074334474,
+    "sigma_t_ns": 0.0
+  },
+  "W328": {
+    "C_sim": 0.10617210739354771,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 163.09705264448488,
+    "sigma_t_ns": 0.0
+  },
+  "W329": {
+    "C_sim": 0.11499611655542627,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 148.52414710490032,
+    "sigma_t_ns": 0.0
+  },
+  "W33": {
+    "C_sim": 0.14155561422425375,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W330": {
+    "C_sim": 0.12404322657154866,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 178.2291977370316,
+    "sigma_t_ns": 0.0
+  },
+  "W331": {
+    "C_sim": 0.12935741667778308,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 179.39170634716064,
+    "sigma_t_ns": 0.0
+  },
+  "W332": {
+    "C_sim": 0.11385727718353625,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 195.02879464490158,
+    "sigma_t_ns": 0.0
+  },
+  "W333": {
+    "C_sim": 0.1441370083884929,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 104.18670778884521,
+    "sigma_t_ns": 0.0
+  },
+  "W334": {
+    "C_sim": 0.1291412133955889,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 106.09769031235619,
+    "sigma_t_ns": 0.0
+  },
+  "W335": {
+    "C_sim": 0.11509597073790007,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 201.47879046364207,
+    "sigma_t_ns": 0.0
+  },
+  "W336": {
+    "C_sim": 0.10912672642214452,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W337": {
+    "C_sim": 0.13133949960084595,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W338": {
+    "C_sim": 0.14962081234091965,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W339": {
+    "C_sim": 0.12637494680603326,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W34": {
+    "C_sim": 0.13994491314222166,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W340": {
+    "C_sim": 0.12800371555518128,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W341": {
+    "C_sim": 0.12577074362033927,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W342": {
+    "C_sim": 0.12968857096409947,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W343": {
+    "C_sim": 0.12821009980373693,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 182.5000625652573,
+    "sigma_t_ns": 0.0
+  },
+  "W344": {
+    "C_sim": 0.12126586134010331,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W345": {
+    "C_sim": 0.12636864275609314,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 184.58910758476827,
+    "sigma_t_ns": 0.0
+  },
+  "W346": {
+    "C_sim": 0.11917137155770137,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 12.93892155396599,
+    "sigma_t_ns": 0.0
+  },
+  "W347": {
+    "C_sim": 0.10510024952358231,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 174.70844114902022,
+    "sigma_t_ns": 0.0
+  },
+  "W348": {
+    "C_sim": 0.11029182889172497,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 157.3083076516136,
+    "sigma_t_ns": 0.0
+  },
+  "W349": {
+    "C_sim": 0.11302644529292659,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 158.1508681614527,
+    "sigma_t_ns": 0.0
+  },
+  "W35": {
+    "C_sim": 0.13329601911042957,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W350": {
+    "C_sim": 0.12311460012862155,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 165.72404809991357,
+    "sigma_t_ns": 0.0
+  },
+  "W351": {
+    "C_sim": 0.1244522270756647,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 173.95759016078327,
+    "sigma_t_ns": 0.0
+  },
+  "W352": {
+    "C_sim": 0.11387478005179696,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 136.42509708211477,
+    "sigma_t_ns": 0.0
+  },
+  "W353": {
+    "C_sim": 0.09963515772681708,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 72.15227996450702,
+    "sigma_t_ns": 0.0
+  },
+  "W354": {
+    "C_sim": 0.12534140311165062,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 78.79048243918207,
+    "sigma_t_ns": 0.0
+  },
+  "W355": {
+    "C_sim": 0.11333727268272414,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 99.7187084348677,
+    "sigma_t_ns": 0.0
+  },
+  "W356": {
+    "C_sim": 0.11200765505267955,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 129.43514777561236,
+    "sigma_t_ns": 0.0
+  },
+  "W357": {
+    "C_sim": 0.11037102394643432,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 165.1899160166138,
+    "sigma_t_ns": 0.0
+  },
+  "W358": {
+    "C_sim": 0.12122875570924187,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 85.64334941904502,
+    "sigma_t_ns": 0.0
+  },
+  "W359": {
+    "C_sim": 0.11926979632334798,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 159.0022337418789,
+    "sigma_t_ns": 0.0
+  },
+  "W36": {
+    "C_sim": 0.13806004124698118,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W360": {
+    "C_sim": 0.12134320551270321,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 127.7340221513134,
+    "sigma_t_ns": 0.0
+  },
+  "W361": {
+    "C_sim": 0.12523365839407516,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W362": {
+    "C_sim": 0.11422696414220017,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 167.9471312791358,
+    "sigma_t_ns": 0.0
+  },
+  "W363": {
+    "C_sim": 0.11128078326737767,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 193.8028569862568,
+    "sigma_t_ns": 0.0
+  },
+  "W364": {
+    "C_sim": 0.11283319892083365,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 141.91596840435614,
+    "sigma_t_ns": 0.0
+  },
+  "W365": {
+    "C_sim": 0.12222900911230022,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W366": {
+    "C_sim": 0.10696171643510455,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W367": {
+    "C_sim": 0.11551116819002248,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 159.1902875845547,
+    "sigma_t_ns": 0.0
+  },
+  "W368": {
+    "C_sim": 0.12499095924469439,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 125.98990344226775,
+    "sigma_t_ns": 0.0
+  },
+  "W369": {
+    "C_sim": 0.11709179139308233,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 158.67921216212437,
+    "sigma_t_ns": 0.0
+  },
+  "W37": {
+    "C_sim": 0.13151982637964593,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W370": {
+    "C_sim": 0.104998700966182,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W371": {
+    "C_sim": 0.13439157841733604,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W372": {
+    "C_sim": 0.1288813454317067,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W373": {
+    "C_sim": 0.12626778747253073,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W374": {
+    "C_sim": 0.12822081004884647,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W375": {
+    "C_sim": 0.12470027768383347,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W376": {
+    "C_sim": 0.12239243919761764,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W377": {
+    "C_sim": 0.11662459673359105,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W378": {
+    "C_sim": 0.11577486898410053,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 109.27589074569424,
+    "sigma_t_ns": 0.0
+  },
+  "W379": {
+    "C_sim": 0.12320071536974148,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 94.10355482272914,
+    "sigma_t_ns": 0.0
+  },
+  "W38": {
+    "C_sim": 0.13503494209689185,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W380": {
+    "C_sim": 0.12164795508515407,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 151.3830267136842,
+    "sigma_t_ns": 0.0
+  },
+  "W381": {
+    "C_sim": 0.11432815683884995,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 177.381150256458,
+    "sigma_t_ns": 0.0
+  },
+  "W382": {
+    "C_sim": 0.11686731718805267,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 153.23984255912885,
+    "sigma_t_ns": 0.0
+  },
+  "W383": {
+    "C_sim": 0.12038242120029023,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 157.63886373761673,
+    "sigma_t_ns": 0.0
+  },
+  "W384": {
+    "C_sim": 0.11020137680599242,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 65.00839334766654,
+    "sigma_t_ns": 0.0
+  },
+  "W385": {
+    "C_sim": 0.11186538032887701,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 127.23214317085882,
+    "sigma_t_ns": 0.0
+  },
+  "W386": {
+    "C_sim": 0.1229795653169132,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 155.27992671934348,
+    "sigma_t_ns": 0.0
+  },
+  "W387": {
+    "C_sim": 0.11823082049060632,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 66.54724875706736,
+    "sigma_t_ns": 0.0
+  },
+  "W388": {
+    "C_sim": 0.10707869829843786,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 148.3682175657618,
+    "sigma_t_ns": 0.0
+  },
+  "W389": {
+    "C_sim": 0.1085139937453407,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 175.88179420236514,
+    "sigma_t_ns": 0.0
+  },
+  "W39": {
+    "C_sim": 0.11825641411114063,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W390": {
+    "C_sim": 0.11264583761192352,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 151.0870407603836,
+    "sigma_t_ns": 0.0
+  },
+  "W391": {
+    "C_sim": 0.11739174915277628,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 157.18517710435182,
+    "sigma_t_ns": 0.0
+  },
+  "W392": {
+    "C_sim": 0.11106003241156906,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 172.16166224313247,
+    "sigma_t_ns": 0.0
+  },
+  "W393": {
+    "C_sim": 0.11325460370372598,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 146.71422030612027,
+    "sigma_t_ns": 0.0
+  },
+  "W394": {
+    "C_sim": 0.11886951154406482,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 152.47775885850885,
+    "sigma_t_ns": 0.0
+  },
+  "W395": {
+    "C_sim": 0.11111512703606223,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 128.79567295660877,
+    "sigma_t_ns": 0.0
+  },
+  "W396": {
+    "C_sim": 0.11302241923694063,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 80.10652826108426,
+    "sigma_t_ns": 0.0
+  },
+  "W397": {
+    "C_sim": 0.10502732680167694,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 165.06281270411512,
+    "sigma_t_ns": 0.0
+  },
+  "W398": {
+    "C_sim": 0.09158260069121343,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 259.5867652964892,
+    "sigma_t_ns": 0.0
+  },
+  "W399": {
+    "C_sim": 0.1314723594173699,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 138.43535176166893,
+    "sigma_t_ns": 0.0
+  },
+  "W4": {
+    "C_sim": 0.13158227317656562,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W40": {
+    "C_sim": 0.12254432336920157,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W400": {
+    "C_sim": 0.12421095737276132,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 156.3168345478172,
+    "sigma_t_ns": 0.0
+  },
+  "W401": {
+    "C_sim": 0.11564435305495906,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 165.62491812460334,
+    "sigma_t_ns": 0.0
+  },
+  "W402": {
+    "C_sim": 0.10754913785601874,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 179.5312591994258,
+    "sigma_t_ns": 0.0
+  },
+  "W403": {
+    "C_sim": 0.11424814285185159,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 127.65145002030782,
+    "sigma_t_ns": 0.0
+  },
+  "W404": {
+    "C_sim": 0.11908953827709533,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 99.5181077663709,
+    "sigma_t_ns": 0.0
+  },
+  "W405": {
+    "C_sim": 0.12848504692936613,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W406": {
+    "C_sim": 0.13382471778593732,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W407": {
+    "C_sim": 0.13139320453047482,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W408": {
+    "C_sim": 0.13647140124357854,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W409": {
+    "C_sim": 0.12456721976836126,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W41": {
+    "C_sim": 0.13058357697951523,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W410": {
+    "C_sim": 0.1225810604111657,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W411": {
+    "C_sim": 0.11195677940905614,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W412": {
+    "C_sim": 0.1181209302072238,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 92.8274739140867,
+    "sigma_t_ns": 0.0
+  },
+  "W413": {
+    "C_sim": 0.11504808084111197,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 154.131383732505,
+    "sigma_t_ns": 0.0
+  },
+  "W414": {
+    "C_sim": 0.11937381715916295,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 106.05634193861165,
+    "sigma_t_ns": 0.0
+  },
+  "W415": {
+    "C_sim": 0.11208987158717859,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 181.81874258157754,
+    "sigma_t_ns": 0.0
+  },
+  "W416": {
+    "C_sim": 0.10054153440438497,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 183.07492864599735,
+    "sigma_t_ns": 0.0
+  },
+  "W417": {
+    "C_sim": 0.16621088309917162,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 106.01454794034744,
+    "sigma_t_ns": 0.0
+  },
+  "W418": {
+    "C_sim": 0.10018124926825958,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 217.71646472503383,
+    "sigma_t_ns": 0.0
+  },
+  "W419": {
+    "C_sim": 0.10613650672020356,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 176.78944511255372,
+    "sigma_t_ns": 0.0
+  },
+  "W42": {
+    "C_sim": 0.13581782867280437,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W420": {
+    "C_sim": 0.10696181724836093,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 74.7995691314705,
+    "sigma_t_ns": 0.0
+  },
+  "W421": {
+    "C_sim": 0.10973291238061846,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 157.84861717309585,
+    "sigma_t_ns": 0.0
+  },
+  "W422": {
+    "C_sim": 0.10261094127603977,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 202.75874512862723,
+    "sigma_t_ns": 0.0
+  },
+  "W423": {
+    "C_sim": 0.10649696801361282,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 171.8064426287028,
+    "sigma_t_ns": 0.0
+  },
+  "W424": {
+    "C_sim": 0.11904667564939422,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 161.10960422484192,
+    "sigma_t_ns": 0.0
+  },
+  "W425": {
+    "C_sim": 0.12296301850780199,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 167.59410116110178,
+    "sigma_t_ns": 0.0
+  },
+  "W426": {
+    "C_sim": 0.126889623738078,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 143.21988845912065,
+    "sigma_t_ns": 0.0
+  },
+  "W427": {
+    "C_sim": 0.1255001644056607,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 185.9901638004797,
+    "sigma_t_ns": 0.0
+  },
+  "W428": {
+    "C_sim": 0.10451769859961721,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 192.09704913933024,
+    "sigma_t_ns": 0.0
+  },
+  "W429": {
+    "C_sim": 0.11435173724525872,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 158.88709327391132,
+    "sigma_t_ns": 0.0
+  },
+  "W43": {
+    "C_sim": 0.13260228841718816,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W430": {
+    "C_sim": 0.13458538226609731,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 115.56274977172522,
+    "sigma_t_ns": 0.0
+  },
+  "W431": {
+    "C_sim": 0.11101092959658487,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 154.411200575299,
+    "sigma_t_ns": 0.0
+  },
+  "W432": {
+    "C_sim": 0.11194457994995728,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 123.63780579862781,
+    "sigma_t_ns": 0.0
+  },
+  "W433": {
+    "C_sim": 0.11646849165773938,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 115.3055989296814,
+    "sigma_t_ns": 0.0
+  },
+  "W434": {
+    "C_sim": 0.117329070964697,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 144.13066690834685,
+    "sigma_t_ns": 0.0
+  },
+  "W435": {
+    "C_sim": 0.11711090772046542,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 140.62898010117095,
+    "sigma_t_ns": 0.0
+  },
+  "W436": {
+    "C_sim": 0.12766549147988462,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 181.76346929452185,
+    "sigma_t_ns": 0.0
+  },
+  "W437": {
+    "C_sim": 0.11717574709339316,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 134.32734974173633,
+    "sigma_t_ns": 0.0
+  },
+  "W438": {
+    "C_sim": 0.12682692763586137,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 183.7338205255441,
+    "sigma_t_ns": 0.0
+  },
+  "W439": {
+    "C_sim": 0.1157736185121678,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 230.18826718810516,
+    "sigma_t_ns": 0.0
+  },
+  "W44": {
+    "C_sim": 0.1209947637856859,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W440": {
+    "C_sim": 0.11591129102755021,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W441": {
+    "C_sim": 0.1292878426825042,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W442": {
+    "C_sim": 0.1491249088743499,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W443": {
+    "C_sim": 0.12724838678689915,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W444": {
+    "C_sim": 0.1219361413109267,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W445": {
+    "C_sim": 0.12151243074047527,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W446": {
+    "C_sim": 0.1082897556673051,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 175.58539925548158,
+    "sigma_t_ns": 0.0
+  },
+  "W447": {
+    "C_sim": 0.11625984884787476,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 182.2742614392449,
+    "sigma_t_ns": 0.0
+  },
+  "W448": {
+    "C_sim": 0.1173230176792445,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 153.79003632835017,
+    "sigma_t_ns": 0.0
+  },
+  "W449": {
+    "C_sim": 0.10989502757207302,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 163.01106914608323,
+    "sigma_t_ns": 0.0
+  },
+  "W45": {
+    "C_sim": 0.13035560521890582,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W450": {
+    "C_sim": 0.11671921276564445,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 157.5202438388181,
+    "sigma_t_ns": 0.0
+  },
+  "W451": {
+    "C_sim": 0.11920648557903901,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 92.77209930258108,
+    "sigma_t_ns": 0.0
+  },
+  "W452": {
+    "C_sim": 0.10739530164478245,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 77.6491429777041,
+    "sigma_t_ns": 0.0
+  },
+  "W453": {
+    "C_sim": 0.13070516189379197,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 107.52434456272881,
+    "sigma_t_ns": 0.0
+  },
+  "W454": {
+    "C_sim": 0.1140862949122797,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 181.52101612653098,
+    "sigma_t_ns": 0.0
+  },
+  "W455": {
+    "C_sim": 0.11459539008175074,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 152.94577248761536,
+    "sigma_t_ns": 0.0
+  },
+  "W456": {
+    "C_sim": 0.11979231303293628,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 156.83028233838152,
+    "sigma_t_ns": 0.0
+  },
+  "W457": {
+    "C_sim": 0.12235046663681498,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 144.08939442284364,
+    "sigma_t_ns": 0.0
+  },
+  "W458": {
+    "C_sim": 0.12101890362877855,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 169.23792957076398,
+    "sigma_t_ns": 0.0
+  },
+  "W459": {
+    "C_sim": 0.13014004918046482,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 136.2692101794735,
+    "sigma_t_ns": 0.0
+  },
+  "W46": {
+    "C_sim": 0.1350835397532895,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W460": {
+    "C_sim": 0.123637317584532,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 163.921829089853,
+    "sigma_t_ns": 0.0
+  },
+  "W461": {
+    "C_sim": 0.133059387270789,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 174.63393524420493,
+    "sigma_t_ns": 0.0
+  },
+  "W462": {
+    "C_sim": 0.12542835231996446,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 174.4528040792588,
+    "sigma_t_ns": 0.0
+  },
+  "W463": {
+    "C_sim": 0.11982238200789892,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 151.1564697340666,
+    "sigma_t_ns": 0.0
+  },
+  "W464": {
+    "C_sim": 0.10966536415697949,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 148.88327776898672,
+    "sigma_t_ns": 0.0
+  },
+  "W465": {
+    "C_sim": 0.1122036519235656,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 166.861426900046,
+    "sigma_t_ns": 0.0
+  },
+  "W466": {
+    "C_sim": 0.10699380771450755,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 196.6196694933945,
+    "sigma_t_ns": 0.0
+  },
+  "W467": {
+    "C_sim": 0.12440533052746745,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 120.79257723828908,
+    "sigma_t_ns": 0.0
+  },
+  "W468": {
+    "C_sim": 0.14468328336365469,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 137.2928446991643,
+    "sigma_t_ns": 0.0
+  },
+  "W469": {
+    "C_sim": 0.13209076556366947,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 38.47411267331885,
+    "sigma_t_ns": 0.0
+  },
+  "W47": {
+    "C_sim": 0.13249695914020435,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W470": {
+    "C_sim": 0.11791973520690373,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 118.73215349843464,
+    "sigma_t_ns": 0.0
+  },
+  "W471": {
+    "C_sim": 0.11487659308435057,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 185.54309554139877,
+    "sigma_t_ns": 0.0
+  },
+  "W472": {
+    "C_sim": 0.1173584735703955,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 114.9307688564234,
+    "sigma_t_ns": 0.0
+  },
+  "W473": {
+    "C_sim": 0.11438714636668991,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 133.5994880407145,
+    "sigma_t_ns": 0.0
+  },
+  "W474": {
+    "C_sim": 0.11729130688398327,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W475": {
+    "C_sim": 0.1485219687485673,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W476": {
+    "C_sim": 0.13521185300613853,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W477": {
+    "C_sim": 0.17983327515570083,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W478": {
+    "C_sim": 0.12436663757902325,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W479": {
+    "C_sim": 0.10852215978183466,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 93.33572234025189,
+    "sigma_t_ns": 0.0
+  },
+  "W48": {
+    "C_sim": 0.145697254322913,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W480": {
+    "C_sim": 0.11890986320628327,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 302.0366388754371,
+    "sigma_t_ns": 0.0
+  },
+  "W481": {
+    "C_sim": 0.13092655840337117,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 122.88595090105477,
+    "sigma_t_ns": 0.0
+  },
+  "W482": {
+    "C_sim": 0.12220008645250312,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 82.78134927203247,
+    "sigma_t_ns": 0.0
+  },
+  "W483": {
+    "C_sim": 0.13069659501486294,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 135.81548067457715,
+    "sigma_t_ns": 0.0
+  },
+  "W484": {
+    "C_sim": 0.12441662215266705,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 131.44849894852857,
+    "sigma_t_ns": 0.0
+  },
+  "W485": {
+    "C_sim": 0.10774474031394271,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 146.49384510911855,
+    "sigma_t_ns": 0.0
+  },
+  "W486": {
+    "C_sim": 0.10636354865789781,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 89.98052930028689,
+    "sigma_t_ns": 0.0
+  },
+  "W487": {
+    "C_sim": 0.10903064147085914,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 205.3569858867305,
+    "sigma_t_ns": 0.0
+  },
+  "W488": {
+    "C_sim": 0.09669856541652828,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 167.66282284394842,
+    "sigma_t_ns": 0.0
+  },
+  "W489": {
+    "C_sim": 0.11178174270273068,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 178.8231518850118,
+    "sigma_t_ns": 0.0
+  },
+  "W49": {
+    "C_sim": 0.15259712310272777,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W490": {
+    "C_sim": 0.11252647754477078,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 181.37542811789083,
+    "sigma_t_ns": 0.0
+  },
+  "W491": {
+    "C_sim": 0.11427719709135656,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 164.36366863102728,
+    "sigma_t_ns": 0.0
+  },
+  "W492": {
+    "C_sim": 0.12658093924254665,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 67.46003243223271,
+    "sigma_t_ns": 0.0
+  },
+  "W493": {
+    "C_sim": 0.13504012387122946,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 134.71591761492002,
+    "sigma_t_ns": 0.0
+  },
+  "W494": {
+    "C_sim": 0.13388466762056656,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 114.42349575927778,
+    "sigma_t_ns": 0.0
+  },
+  "W495": {
+    "C_sim": 0.11585954043589904,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 77.41124912546047,
+    "sigma_t_ns": 0.0
+  },
+  "W496": {
+    "C_sim": 0.10782204157244026,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 188.18320457853468,
+    "sigma_t_ns": 0.0
+  },
+  "W497": {
+    "C_sim": 0.12465033783939057,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 159.57104596759686,
+    "sigma_t_ns": 0.0
+  },
+  "W498": {
+    "C_sim": 0.11837174201787179,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 130.62754589194788,
+    "sigma_t_ns": 0.0
+  },
+  "W499": {
+    "C_sim": 0.1373049196149835,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 135.86248127999724,
+    "sigma_t_ns": 0.0
+  },
+  "W5": {
+    "C_sim": 0.1352468682470523,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W50": {
+    "C_sim": 0.16868676433527963,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W500": {
+    "C_sim": 0.10967434373466244,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 179.0848928797268,
+    "sigma_t_ns": 0.0
+  },
+  "W501": {
+    "C_sim": 0.11796979864031215,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 166.1273059804202,
+    "sigma_t_ns": 0.0
+  },
+  "W502": {
+    "C_sim": 0.11193718750198538,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 172.39225106043884,
+    "sigma_t_ns": 0.0
+  },
+  "W503": {
+    "C_sim": 0.12213740033464668,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 193.15590880741013,
+    "sigma_t_ns": 0.0
+  },
+  "W504": {
+    "C_sim": 0.1208609332690892,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 148.66149635064758,
+    "sigma_t_ns": 0.0
+  },
+  "W505": {
+    "C_sim": 0.11905667843376874,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 116.33613403467058,
+    "sigma_t_ns": 0.0
+  },
+  "W506": {
+    "C_sim": 0.11367812078909494,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 208.12730785351565,
+    "sigma_t_ns": 0.0
+  },
+  "W507": {
+    "C_sim": 0.12632952694298918,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 150.1971744893878,
+    "sigma_t_ns": 0.0
+  },
+  "W508": {
+    "C_sim": 0.11630532862580985,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W509": {
+    "C_sim": 0.11980376031085226,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W51": {
+    "C_sim": 0.13550236762807272,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W510": {
+    "C_sim": 0.13117009376923816,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W511": {
+    "C_sim": 0.1273384259778202,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W512": {
+    "C_sim": 0.1767647188865154,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W513": {
+    "C_sim": 0.11880805136911761,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 137.45263457958322,
+    "sigma_t_ns": 0.0
+  },
+  "W514": {
+    "C_sim": 0.12696394387520496,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 186.03587615291184,
+    "sigma_t_ns": 0.0
+  },
+  "W515": {
+    "C_sim": 0.12455116799585557,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 144.2296485239424,
+    "sigma_t_ns": 0.0
+  },
+  "W516": {
+    "C_sim": 0.13448745125525813,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 131.59966512267061,
+    "sigma_t_ns": 0.0
+  },
+  "W517": {
+    "C_sim": 0.12156802719991139,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 149.61914152139846,
+    "sigma_t_ns": 0.0
+  },
+  "W518": {
+    "C_sim": 0.12705651421631609,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 143.33612440380438,
+    "sigma_t_ns": 0.0
+  },
+  "W519": {
+    "C_sim": 0.12393547923238225,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 137.01955998062823,
+    "sigma_t_ns": 0.0
+  },
+  "W52": {
+    "C_sim": 0.15079351082516332,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W520": {
+    "C_sim": 0.12137334250015087,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 177.0581590833924,
+    "sigma_t_ns": 0.0
+  },
+  "W521": {
+    "C_sim": 0.10896916447784905,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 147.7427325397082,
+    "sigma_t_ns": 0.0
+  },
+  "W522": {
+    "C_sim": 0.1325746488780028,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 150.43409974310907,
+    "sigma_t_ns": 0.0
+  },
+  "W523": {
+    "C_sim": 0.13070467509430045,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 113.91204572692683,
+    "sigma_t_ns": 0.0
+  },
+  "W524": {
+    "C_sim": 0.1232046870665894,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 165.00183710765236,
+    "sigma_t_ns": 0.0
+  },
+  "W525": {
+    "C_sim": 0.18009076992793568,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 43.76421865057937,
+    "sigma_t_ns": 0.0
+  },
+  "W526": {
+    "C_sim": 0.10642402401510812,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W527": {
+    "C_sim": 0.13573914700549083,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 507.09110947516893,
+    "sigma_t_ns": 0.0
+  },
+  "W528": {
+    "C_sim": 0.14121250724377415,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 349.8904105203239,
+    "sigma_t_ns": 0.0
+  },
+  "W529": {
+    "C_sim": 0.1196717573461663,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 149.16379491940688,
+    "sigma_t_ns": 0.0
+  },
+  "W53": {
+    "C_sim": 0.13891966919574378,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W530": {
+    "C_sim": 0.11941951314886966,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 84.91163651774178,
+    "sigma_t_ns": 0.0
+  },
+  "W531": {
+    "C_sim": 0.12239590355877963,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 170.17273587340583,
+    "sigma_t_ns": 0.0
+  },
+  "W532": {
+    "C_sim": 0.12487203554514657,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 147.87628742027775,
+    "sigma_t_ns": 0.0
+  },
+  "W533": {
+    "C_sim": 0.14214332971385737,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 138.09710344246812,
+    "sigma_t_ns": 0.0
+  },
+  "W534": {
+    "C_sim": 0.11625659132936451,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 175.44570008620968,
+    "sigma_t_ns": 0.0
+  },
+  "W535": {
+    "C_sim": 0.11156719085483043,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 138.2085619539852,
+    "sigma_t_ns": 0.0
+  },
+  "W536": {
+    "C_sim": 0.12129889550919096,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 104.8231585244763,
+    "sigma_t_ns": 0.0
+  },
+  "W537": {
+    "C_sim": 0.12396773454126492,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 141.20696246941748,
+    "sigma_t_ns": 0.0
+  },
+  "W538": {
+    "C_sim": 0.11679225486183643,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 155.040104771207,
+    "sigma_t_ns": 0.0
+  },
+  "W539": {
+    "C_sim": 0.12013608601711123,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 142.4587190636765,
+    "sigma_t_ns": 0.0
+  },
+  "W54": {
+    "C_sim": 0.13188903625293577,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W540": {
+    "C_sim": 0.12974718054020515,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 132.1691187553571,
+    "sigma_t_ns": 0.0
+  },
+  "W541": {
+    "C_sim": 0.10531620881733465,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 176.01559893067252,
+    "sigma_t_ns": 0.0
+  },
+  "W542": {
+    "C_sim": 0.11510994017594264,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W543": {
+    "C_sim": 0.1343468429068029,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W544": {
+    "C_sim": 0.13528588522978474,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W545": {
+    "C_sim": 0.1333720522049851,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W546": {
+    "C_sim": 0.1398649156073108,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W547": {
+    "C_sim": 0.12066048333170883,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W548": {
+    "C_sim": 0.12437832366781519,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 149.60074754395373,
+    "sigma_t_ns": 0.0
+  },
+  "W549": {
+    "C_sim": 0.10950435034799458,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 144.74358520629133,
+    "sigma_t_ns": 0.0
+  },
+  "W55": {
+    "C_sim": 0.12792666241193845,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W550": {
+    "C_sim": 0.1279860540247302,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 147.43594398423326,
+    "sigma_t_ns": 0.0
+  },
+  "W551": {
+    "C_sim": 0.13624568198165452,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 126.25701043020891,
+    "sigma_t_ns": 0.0
+  },
+  "W552": {
+    "C_sim": 0.14361670470377388,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 146.45381552598823,
+    "sigma_t_ns": 0.0
+  },
+  "W553": {
+    "C_sim": 0.1213938568323957,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 107.60327794711277,
+    "sigma_t_ns": 0.0
+  },
+  "W554": {
+    "C_sim": 0.11165533869009686,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 78.52683763536992,
+    "sigma_t_ns": 0.0
+  },
+  "W555": {
+    "C_sim": 0.09872950515309116,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 188.67257263336813,
+    "sigma_t_ns": 0.0
+  },
+  "W556": {
+    "C_sim": 0.1173997902521169,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 160.17105485082942,
+    "sigma_t_ns": 0.0
+  },
+  "W557": {
+    "C_sim": 0.12061336029619232,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 135.63553814232054,
+    "sigma_t_ns": 0.0
+  },
+  "W558": {
+    "C_sim": 0.12453892344957432,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 116.29597442620722,
+    "sigma_t_ns": 0.0
+  },
+  "W559": {
+    "C_sim": 0.13887326329130475,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 131.98838373106963,
+    "sigma_t_ns": 0.0
+  },
+  "W56": {
+    "C_sim": 0.11582866818918439,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W560": {
+    "C_sim": 0.11324261632599769,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 398.3354610929845,
+    "sigma_t_ns": 0.0
+  },
+  "W563": {
+    "C_sim": 0.11500969022897768,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 380.33926022372276,
+    "sigma_t_ns": 0.0
+  },
+  "W564": {
+    "C_sim": 0.1426647106423104,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 152.8302268313093,
+    "sigma_t_ns": 0.0
+  },
+  "W565": {
+    "C_sim": 0.1357211991270825,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 139.87845957994887,
+    "sigma_t_ns": 0.0
+  },
+  "W566": {
+    "C_sim": 0.11993661986011611,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 184.66932191606787,
+    "sigma_t_ns": 0.0
+  },
+  "W567": {
+    "C_sim": 0.13968400845872644,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 132.52676330402232,
+    "sigma_t_ns": 0.0
+  },
+  "W568": {
+    "C_sim": 0.13066471357983403,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 164.657794812482,
+    "sigma_t_ns": 0.0
+  },
+  "W569": {
+    "C_sim": 0.11795907239333539,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 72.65563270226147,
+    "sigma_t_ns": 0.0
+  },
+  "W57": {
+    "C_sim": 0.12534346190275958,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W570": {
+    "C_sim": 0.12712495894296855,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 121.2560893572732,
+    "sigma_t_ns": 0.0
+  },
+  "W571": {
+    "C_sim": 0.119148858247928,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 127.08945684876251,
+    "sigma_t_ns": 0.0
+  },
+  "W572": {
+    "C_sim": 0.1168435973439393,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 176.02705892680513,
+    "sigma_t_ns": 0.0
+  },
+  "W573": {
+    "C_sim": 0.11662156659944023,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 124.91409115796051,
+    "sigma_t_ns": 0.0
+  },
+  "W574": {
+    "C_sim": 0.12268257084311923,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 145.38399930185813,
+    "sigma_t_ns": 0.0
+  },
+  "W575": {
+    "C_sim": 0.133345676343234,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 189.71418583265267,
+    "sigma_t_ns": 0.0
+  },
+  "W576": {
+    "C_sim": 0.10881097001711082,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W577": {
+    "C_sim": 0.16122499158488285,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W578": {
+    "C_sim": 0.12493137827386416,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W579": {
+    "C_sim": 0.13074090695918114,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W58": {
+    "C_sim": 0.1453548520953242,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W580": {
+    "C_sim": 0.13585820976188703,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W581": {
+    "C_sim": 0.12137668646475577,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W582": {
+    "C_sim": 0.12274434496628554,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 234.41921566219295,
+    "sigma_t_ns": 0.0
+  },
+  "W583": {
+    "C_sim": 0.11751827267799027,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 160.43758794729357,
+    "sigma_t_ns": 0.0
+  },
+  "W584": {
+    "C_sim": 0.1316896037305327,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 99.35107798304527,
+    "sigma_t_ns": 0.0
+  },
+  "W585": {
+    "C_sim": 0.12423522359353464,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 127.53941521766319,
+    "sigma_t_ns": 0.0
+  },
+  "W586": {
+    "C_sim": 0.11696548907885153,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 141.20232685572986,
+    "sigma_t_ns": 0.0
+  },
+  "W587": {
+    "C_sim": 0.13284021715429398,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 96.69980824397878,
+    "sigma_t_ns": 0.0
+  },
+  "W588": {
+    "C_sim": 0.12174981381531902,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 131.03185977116428,
+    "sigma_t_ns": 0.0
+  },
+  "W589": {
+    "C_sim": 0.1339855951710456,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 159.1055603754974,
+    "sigma_t_ns": 0.0
+  },
+  "W59": {
+    "C_sim": 0.12623057032566395,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W590": {
+    "C_sim": 0.13063329312976765,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 158.2890951807797,
+    "sigma_t_ns": 0.0
+  },
+  "W591": {
+    "C_sim": 0.14254455910312896,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 120.48509136604875,
+    "sigma_t_ns": 0.0
+  },
+  "W592": {
+    "C_sim": 0.13023647657751203,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 145.00616254089937,
+    "sigma_t_ns": 0.0
+  },
+  "W593": {
+    "C_sim": 0.14667521051865545,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 143.21510987548461,
+    "sigma_t_ns": 0.0
+  },
+  "W594": {
+    "C_sim": 0.12360442532008335,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 372.9879413407461,
+    "sigma_t_ns": 0.0
+  },
+  "W597": {
+    "C_sim": 0.14134165914073094,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 320.18650924411025,
+    "sigma_t_ns": 0.0
+  },
+  "W598": {
+    "C_sim": 0.123412133902232,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 152.41734904564842,
+    "sigma_t_ns": 0.0
+  },
+  "W599": {
+    "C_sim": 0.1271521780944847,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 180.91125264755374,
+    "sigma_t_ns": 0.0
+  },
+  "W6": {
+    "C_sim": 0.1186176301193893,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W60": {
+    "C_sim": 0.12233913618759074,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W600": {
+    "C_sim": 0.12623951150856091,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 150.55563932601814,
+    "sigma_t_ns": 0.0
+  },
+  "W601": {
+    "C_sim": 0.1248774984605043,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 179.39526032485887,
+    "sigma_t_ns": 0.0
+  },
+  "W602": {
+    "C_sim": 0.11728583344206502,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 160.38889153013415,
+    "sigma_t_ns": 0.0
+  },
+  "W603": {
+    "C_sim": 0.10668378923012656,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 165.37870883234535,
+    "sigma_t_ns": 0.0
+  },
+  "W604": {
+    "C_sim": 0.11618939734400056,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 163.93977808964215,
+    "sigma_t_ns": 0.0
+  },
+  "W605": {
+    "C_sim": 0.14422564282963107,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 142.2220464723231,
+    "sigma_t_ns": 0.0
+  },
+  "W606": {
+    "C_sim": 0.13262167543488368,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 139.615572518841,
+    "sigma_t_ns": 0.0
+  },
+  "W607": {
+    "C_sim": 0.1254453919080779,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 166.57700491400132,
+    "sigma_t_ns": 0.0
+  },
+  "W608": {
+    "C_sim": 0.12715456466403435,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 184.94658017972037,
+    "sigma_t_ns": 0.0
+  },
+  "W609": {
+    "C_sim": 0.1201519694995779,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 153.5040660928778,
+    "sigma_t_ns": 0.0
+  },
+  "W61": {
+    "C_sim": 0.13604842433880834,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W610": {
+    "C_sim": 0.11958967890758217,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W611": {
+    "C_sim": 0.13692058013531294,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W612": {
+    "C_sim": 0.14052916744775382,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W613": {
+    "C_sim": 0.13013664394455543,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W614": {
+    "C_sim": 0.1292936303602488,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W615": {
+    "C_sim": 0.11105199216636663,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W616": {
+    "C_sim": 0.11710015583462448,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 130.51532153044226,
+    "sigma_t_ns": 0.0
+  },
+  "W617": {
+    "C_sim": 0.1153231537936109,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 170.39875294430263,
+    "sigma_t_ns": 0.0
+  },
+  "W618": {
+    "C_sim": 0.13626000357905632,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 137.19221378801186,
+    "sigma_t_ns": 0.0
+  },
+  "W619": {
+    "C_sim": 0.11671029124966882,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 126.54344465704452,
+    "sigma_t_ns": 0.0
+  },
+  "W62": {
+    "C_sim": 0.1464311671867228,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W620": {
+    "C_sim": 0.12057098609438224,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 165.18757885634045,
+    "sigma_t_ns": 0.0
+  },
+  "W621": {
+    "C_sim": 0.10495706855916234,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 89.82132985713538,
+    "sigma_t_ns": 0.0
+  },
+  "W622": {
+    "C_sim": 0.11160634053464193,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 182.30306409364772,
+    "sigma_t_ns": 0.0
+  },
+  "W623": {
+    "C_sim": 0.12797326245034538,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 150.31278568339775,
+    "sigma_t_ns": 0.0
+  },
+  "W624": {
+    "C_sim": 0.12437413083704688,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 165.51193312066815,
+    "sigma_t_ns": 0.0
+  },
+  "W625": {
+    "C_sim": 0.1389240978490806,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 128.9426381880647,
+    "sigma_t_ns": 0.0
+  },
+  "W626": {
+    "C_sim": 0.12239831639620102,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 157.28293764729858,
+    "sigma_t_ns": 0.0
+  },
+  "W627": {
+    "C_sim": 0.14749872568232333,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 116.63237140724532,
+    "sigma_t_ns": 0.0
+  },
+  "W628": {
+    "C_sim": 0.09909610868353473,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W629": {
+    "C_sim": 0.12983119378944205,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 265.9162367303401,
+    "sigma_t_ns": 0.0
+  },
+  "W63": {
+    "C_sim": 0.13955780695089884,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W630": {
+    "C_sim": 0.1362509150108112,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 281.8212014428152,
+    "sigma_t_ns": 0.0
+  },
+  "W631": {
+    "C_sim": 0.11732743880578375,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 197.26356265314098,
+    "sigma_t_ns": 0.0
+  },
+  "W632": {
+    "C_sim": 0.12038573196046778,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 138.16333689837353,
+    "sigma_t_ns": 0.0
+  },
+  "W633": {
+    "C_sim": 0.127685776275356,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 157.56347685402707,
+    "sigma_t_ns": 0.0
+  },
+  "W634": {
+    "C_sim": 0.12900013237426305,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 161.65672756362756,
+    "sigma_t_ns": 0.0
+  },
+  "W635": {
+    "C_sim": 0.13297247641487914,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 140.80636285948498,
+    "sigma_t_ns": 0.0
+  },
+  "W636": {
+    "C_sim": 0.1300448287166734,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 134.53194833466944,
+    "sigma_t_ns": 0.0
+  },
+  "W637": {
+    "C_sim": 0.12344438766769228,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 150.14453883831646,
+    "sigma_t_ns": 0.0
+  },
+  "W638": {
+    "C_sim": 0.13383664491954933,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 133.57989056032494,
+    "sigma_t_ns": 0.0
+  },
+  "W639": {
+    "C_sim": 0.1343050143889964,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 115.75920025151227,
+    "sigma_t_ns": 0.0
+  },
+  "W64": {
+    "C_sim": 0.12346788316207523,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W640": {
+    "C_sim": 0.13413054248914646,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 147.36704601791644,
+    "sigma_t_ns": 0.0
+  },
+  "W641": {
+    "C_sim": 0.12154823254685054,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 146.86278558053746,
+    "sigma_t_ns": 0.0
+  },
+  "W642": {
+    "C_sim": 0.12918217069983684,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 197.6473968583342,
+    "sigma_t_ns": 0.0
+  },
+  "W643": {
+    "C_sim": 0.1193795807129228,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 116.44234626829075,
+    "sigma_t_ns": 0.0
+  },
+  "W644": {
+    "C_sim": 0.1196009622914507,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 142.2518144579083,
+    "sigma_t_ns": 0.0
+  },
+  "W645": {
+    "C_sim": 0.14775447835783123,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W646": {
+    "C_sim": 0.13327801127224537,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W647": {
+    "C_sim": 0.15765462156093724,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W648": {
+    "C_sim": 0.14127388581944653,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W649": {
+    "C_sim": 0.12536150633949839,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 113.66373695088893,
+    "sigma_t_ns": 0.0
+  },
+  "W65": {
+    "C_sim": 0.13023406978009558,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W650": {
+    "C_sim": 0.12373380949756621,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 145.68446570016104,
+    "sigma_t_ns": 0.0
+  },
+  "W651": {
+    "C_sim": 0.11995268524654733,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 174.58025500054325,
+    "sigma_t_ns": 0.0
+  },
+  "W652": {
+    "C_sim": 0.12124856190382693,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 118.52695937441689,
+    "sigma_t_ns": 0.0
+  },
+  "W653": {
+    "C_sim": 0.11441885845624102,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 185.688033447999,
+    "sigma_t_ns": 0.0
+  },
+  "W654": {
+    "C_sim": 0.1037814183047402,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 136.3612932029582,
+    "sigma_t_ns": 0.0
+  },
+  "W655": {
+    "C_sim": 0.11663016999941321,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 149.7378716130867,
+    "sigma_t_ns": 0.0
+  },
+  "W656": {
+    "C_sim": 0.1270815034767749,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 82.47526701068972,
+    "sigma_t_ns": 0.0
+  },
+  "W657": {
+    "C_sim": 0.1351841659628438,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 129.80269840507282,
+    "sigma_t_ns": 0.0
+  },
+  "W658": {
+    "C_sim": 0.09417857980258795,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 252.11078037685806,
+    "sigma_t_ns": 0.0
+  },
+  "W659": {
+    "C_sim": 0.12084257717881405,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 154.76713528051607,
+    "sigma_t_ns": 0.0
+  },
+  "W66": {
+    "C_sim": 0.13300275806154224,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W660": {
+    "C_sim": 0.1344783071354151,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 147.5871411222736,
+    "sigma_t_ns": 0.0
+  },
+  "W661": {
+    "C_sim": 0.12712495776183905,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 146.22833854400298,
+    "sigma_t_ns": 0.0
+  },
+  "W662": {
+    "C_sim": 0.11607902346377157,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W663": {
+    "C_sim": 0.13094055582467817,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 144.92164270183446,
+    "sigma_t_ns": 0.0
+  },
+  "W664": {
+    "C_sim": 0.1490334267785444,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 146.38318950164813,
+    "sigma_t_ns": 0.0
+  },
+  "W665": {
+    "C_sim": 0.13425530889944773,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 101.54159995767965,
+    "sigma_t_ns": 0.0
+  },
+  "W666": {
+    "C_sim": 0.12825466569147534,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 178.02681498885298,
+    "sigma_t_ns": 0.0
+  },
+  "W667": {
+    "C_sim": 0.12780226414806822,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 159.76671684106003,
+    "sigma_t_ns": 0.0
+  },
+  "W668": {
+    "C_sim": 0.12287535771815523,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 143.83333596114124,
+    "sigma_t_ns": 0.0
+  },
+  "W669": {
+    "C_sim": 0.13096574052259277,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 146.37989138592985,
+    "sigma_t_ns": 0.0
+  },
+  "W67": {
+    "C_sim": 0.15443341538276759,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W670": {
+    "C_sim": 0.13215819438206416,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 162.52639733160436,
+    "sigma_t_ns": 0.0
+  },
+  "W671": {
+    "C_sim": 0.12988044234471402,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 131.5136617902459,
+    "sigma_t_ns": 0.0
+  },
+  "W672": {
+    "C_sim": 0.13011825425137044,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 114.34923445819844,
+    "sigma_t_ns": 0.0
+  },
+  "W673": {
+    "C_sim": 0.12993793057365446,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 140.83754932041754,
+    "sigma_t_ns": 0.0
+  },
+  "W674": {
+    "C_sim": 0.1408817278672563,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 122.36868309130863,
+    "sigma_t_ns": 0.0
+  },
+  "W675": {
+    "C_sim": 0.1374157519359597,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 132.11254336910122,
+    "sigma_t_ns": 0.0
+  },
+  "W676": {
+    "C_sim": 0.12616677767739604,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 157.44130837057304,
+    "sigma_t_ns": 0.0
+  },
+  "W677": {
+    "C_sim": 0.12578313188722343,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 108.97600486317239,
+    "sigma_t_ns": 0.0
+  },
+  "W678": {
+    "C_sim": 0.12344275849552454,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 88.64688003187341,
+    "sigma_t_ns": 0.0
+  },
+  "W679": {
+    "C_sim": 0.13095731169961652,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W68": {
+    "C_sim": 0.11977013176317873,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W680": {
+    "C_sim": 0.14330337496357679,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W681": {
+    "C_sim": 0.15639307245258785,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W682": {
+    "C_sim": 0.1440987689999018,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W683": {
+    "C_sim": 0.12248550295160042,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 93.85407253966113,
+    "sigma_t_ns": 0.0
+  },
+  "W684": {
+    "C_sim": 0.12266019776172461,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 109.72940281413791,
+    "sigma_t_ns": 0.0
+  },
+  "W685": {
+    "C_sim": 0.12370414170194499,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 134.37838564916672,
+    "sigma_t_ns": 0.0
+  },
+  "W686": {
+    "C_sim": 0.12338626352963461,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 158.4460617923427,
+    "sigma_t_ns": 0.0
+  },
+  "W687": {
+    "C_sim": 0.1261789365516386,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 150.32388264875937,
+    "sigma_t_ns": 0.0
+  },
+  "W688": {
+    "C_sim": 0.12280552915750502,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 185.16157023808609,
+    "sigma_t_ns": 0.0
+  },
+  "W689": {
+    "C_sim": 0.11742540051819292,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 107.44425517030506,
+    "sigma_t_ns": 0.0
+  },
+  "W69": {
+    "C_sim": 0.12183803184799881,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W690": {
+    "C_sim": 0.12173250984278637,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 194.82230493697574,
+    "sigma_t_ns": 0.0
+  },
+  "W691": {
+    "C_sim": 0.14878463788968951,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 145.51961864973438,
+    "sigma_t_ns": 0.0
+  },
+  "W692": {
+    "C_sim": 0.1255432684740904,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 143.3491604295661,
+    "sigma_t_ns": 0.0
+  },
+  "W693": {
+    "C_sim": 0.10907964549417672,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 130.71314719061704,
+    "sigma_t_ns": 0.0
+  },
+  "W694": {
+    "C_sim": 0.13079892402708362,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 158.62201029674898,
+    "sigma_t_ns": 0.0
+  },
+  "W695": {
+    "C_sim": 0.13127476444326422,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 156.85268549311292,
+    "sigma_t_ns": 0.0
+  },
+  "W696": {
+    "C_sim": 0.10599061020695477,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 202.59997023908852,
+    "sigma_t_ns": 0.0
+  },
+  "W697": {
+    "C_sim": 0.2214209576972585,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 111.88560986390632,
+    "sigma_t_ns": 0.0
+  },
+  "W698": {
+    "C_sim": 0.11180347950111587,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 164.40827823939264,
+    "sigma_t_ns": 0.0
+  },
+  "W699": {
+    "C_sim": 0.12378859728874046,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 195.0245347368185,
+    "sigma_t_ns": 0.0
+  },
+  "W7": {
+    "C_sim": 0.11611053886996543,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W70": {
+    "C_sim": 0.14616591750746735,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W700": {
+    "C_sim": 0.1200637735380125,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 159.55761522972298,
+    "sigma_t_ns": 0.0
+  },
+  "W701": {
+    "C_sim": 0.13190330618021182,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 166.56456028948605,
+    "sigma_t_ns": 0.0
+  },
+  "W702": {
+    "C_sim": 0.1261129482499938,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 139.54025937308128,
+    "sigma_t_ns": 0.0
+  },
+  "W703": {
+    "C_sim": 0.12555341854517355,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 173.72374943355422,
+    "sigma_t_ns": 0.0
+  },
+  "W704": {
+    "C_sim": 0.11965370653733325,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 184.57025592504584,
+    "sigma_t_ns": 0.0
+  },
+  "W705": {
+    "C_sim": 0.11562459870324912,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 171.68317363341072,
+    "sigma_t_ns": 0.0
+  },
+  "W706": {
+    "C_sim": 0.12902530609051915,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 116.48211281937579,
+    "sigma_t_ns": 0.0
+  },
+  "W707": {
+    "C_sim": 0.12224667708987952,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 153.30948541841957,
+    "sigma_t_ns": 0.0
+  },
+  "W708": {
+    "C_sim": 0.12087708590145388,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 155.8785462764916,
+    "sigma_t_ns": 0.0
+  },
+  "W709": {
+    "C_sim": 0.13258524905845562,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 160.66271390447767,
+    "sigma_t_ns": 0.0
+  },
+  "W71": {
+    "C_sim": 0.1336605870836652,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W710": {
+    "C_sim": 0.1453100665212592,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 153.0449898531078,
+    "sigma_t_ns": 0.0
+  },
+  "W711": {
+    "C_sim": 0.12538920406350873,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 104.32181643950179,
+    "sigma_t_ns": 0.0
+  },
+  "W712": {
+    "C_sim": 0.12892813795569935,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 101.52309616121597,
+    "sigma_t_ns": 0.0
+  },
+  "W713": {
+    "C_sim": 0.1321135719577228,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W714": {
+    "C_sim": 0.14747519080958532,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W715": {
+    "C_sim": 0.13435247895056987,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W716": {
+    "C_sim": 0.1373640860540234,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W717": {
+    "C_sim": 0.12357268077857815,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 202.99419600359616,
+    "sigma_t_ns": 0.0
+  },
+  "W718": {
+    "C_sim": 0.13004816907842123,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 119.89684739687657,
+    "sigma_t_ns": 0.0
+  },
+  "W719": {
+    "C_sim": 0.14368825580954467,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 132.54910273113705,
+    "sigma_t_ns": 0.0
+  },
+  "W72": {
+    "C_sim": 0.12169433475349628,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W720": {
+    "C_sim": 0.13645614781993942,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 107.01521963971066,
+    "sigma_t_ns": 0.0
+  },
+  "W721": {
+    "C_sim": 0.12167800232843672,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 175.76913659606006,
+    "sigma_t_ns": 0.0
+  },
+  "W722": {
+    "C_sim": 0.1241534853447252,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 136.62435732696756,
+    "sigma_t_ns": 0.0
+  },
+  "W723": {
+    "C_sim": 0.14025158152652342,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 128.3936662017926,
+    "sigma_t_ns": 0.0
+  },
+  "W724": {
+    "C_sim": 0.1363035071732835,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 103.11652660665101,
+    "sigma_t_ns": 0.0
+  },
+  "W725": {
+    "C_sim": 0.11497182236165104,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 184.85058090740026,
+    "sigma_t_ns": 0.0
+  },
+  "W726": {
+    "C_sim": 0.11481920092571793,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 162.32865215189548,
+    "sigma_t_ns": 0.0
+  },
+  "W727": {
+    "C_sim": 0.15248874944611,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 111.3849784842517,
+    "sigma_t_ns": 0.0
+  },
+  "W728": {
+    "C_sim": 0.12279674067116535,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 179.2936686913603,
+    "sigma_t_ns": 0.0
+  },
+  "W729": {
+    "C_sim": 0.12736321082320975,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 169.6415600643217,
+    "sigma_t_ns": 0.0
+  },
+  "W73": {
+    "C_sim": 0.12321081001946356,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W730": {
+    "C_sim": 0.13553457406932093,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 156.0332828447968,
+    "sigma_t_ns": 0.0
+  },
+  "W731": {
+    "C_sim": 0.11494521458036874,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 151.01001052290417,
+    "sigma_t_ns": 0.0
+  },
+  "W732": {
+    "C_sim": 0.14589393182752708,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 162.71848100888897,
+    "sigma_t_ns": 0.0
+  },
+  "W733": {
+    "C_sim": 0.11408668025329281,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 180.2343434798575,
+    "sigma_t_ns": 0.0
+  },
+  "W734": {
+    "C_sim": 0.1311672591654379,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 164.7226937571397,
+    "sigma_t_ns": 0.0
+  },
+  "W735": {
+    "C_sim": 0.1185319724033202,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 161.82532102804112,
+    "sigma_t_ns": 0.0
+  },
+  "W736": {
+    "C_sim": 0.1317564964136772,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 136.8200197320635,
+    "sigma_t_ns": 0.0
+  },
+  "W737": {
+    "C_sim": 0.11383011438519842,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 203.68506961754264,
+    "sigma_t_ns": 0.0
+  },
+  "W738": {
+    "C_sim": 0.12256984690206667,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 163.22702590456848,
+    "sigma_t_ns": 0.0
+  },
+  "W739": {
+    "C_sim": 0.14498833229407912,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 143.15218633754546,
+    "sigma_t_ns": 0.0
+  },
+  "W74": {
+    "C_sim": 0.12906499762995918,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W740": {
+    "C_sim": 0.13100509158092746,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 136.84406234982234,
+    "sigma_t_ns": 0.0
+  },
+  "W741": {
+    "C_sim": 0.1310623717876892,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 121.58026702206645,
+    "sigma_t_ns": 0.0
+  },
+  "W742": {
+    "C_sim": 0.12602070562104883,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 114.95482782852501,
+    "sigma_t_ns": 0.0
+  },
+  "W743": {
+    "C_sim": 0.12807642651390883,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 151.5259395853297,
+    "sigma_t_ns": 0.0
+  },
+  "W744": {
+    "C_sim": 0.1241626954274681,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 119.86351121198577,
+    "sigma_t_ns": 0.0
+  },
+  "W745": {
+    "C_sim": 0.12878803937056935,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 218.8508166302548,
+    "sigma_t_ns": 0.0
+  },
+  "W746": {
+    "C_sim": 0.1215780137468379,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 104.23924495478326,
+    "sigma_t_ns": 0.0
+  },
+  "W747": {
+    "C_sim": 0.13239062823071285,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W748": {
+    "C_sim": 0.1512058146200808,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W749": {
+    "C_sim": 0.12661511114408777,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W75": {
+    "C_sim": 0.1237179294622661,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W750": {
+    "C_sim": 0.1417628499578047,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W751": {
+    "C_sim": 0.14613949120796965,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 121.0610343342732,
+    "sigma_t_ns": 0.0
+  },
+  "W752": {
+    "C_sim": 0.11961191458105074,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W753": {
+    "C_sim": 0.13206120473279986,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 154.95827513187942,
+    "sigma_t_ns": 0.0
+  },
+  "W754": {
+    "C_sim": 0.13098753358456072,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 83.05759313050626,
+    "sigma_t_ns": 0.0
+  },
+  "W755": {
+    "C_sim": 0.12383315023763278,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 193.87700995991003,
+    "sigma_t_ns": 0.0
+  },
+  "W756": {
+    "C_sim": 0.13965063224466198,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 111.93064245787231,
+    "sigma_t_ns": 0.0
+  },
+  "W757": {
+    "C_sim": 0.1284668717408152,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 128.28173945994683,
+    "sigma_t_ns": 0.0
+  },
+  "W758": {
+    "C_sim": 0.13083204999654083,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 169.49927841250965,
+    "sigma_t_ns": 0.0
+  },
+  "W759": {
+    "C_sim": 0.12823115907434565,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 157.33343497770028,
+    "sigma_t_ns": 0.0
+  },
+  "W76": {
+    "C_sim": 0.1274688976749676,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W760": {
+    "C_sim": 0.10435356877918477,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 208.76700389108186,
+    "sigma_t_ns": 0.0
+  },
+  "W761": {
+    "C_sim": 0.11650824732296916,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 42.31850333980461,
+    "sigma_t_ns": 0.0
+  },
+  "W762": {
+    "C_sim": 0.11567060455868368,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 166.36541603916592,
+    "sigma_t_ns": 0.0
+  },
+  "W763": {
+    "C_sim": 0.1282696456021856,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 161.21127624550317,
+    "sigma_t_ns": 0.0
+  },
+  "W764": {
+    "C_sim": 0.11565411805517649,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 170.70869702020977,
+    "sigma_t_ns": 0.0
+  },
+  "W765": {
+    "C_sim": 0.12652946745183627,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 175.3202792484276,
+    "sigma_t_ns": 0.0
+  },
+  "W766": {
+    "C_sim": 0.11433827149666234,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 93.60949009432433,
+    "sigma_t_ns": 0.0
+  },
+  "W767": {
+    "C_sim": 0.11583034961526156,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 155.37409998144835,
+    "sigma_t_ns": 0.0
+  },
+  "W768": {
+    "C_sim": 0.12834043179111965,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 172.79315976054875,
+    "sigma_t_ns": 0.0
+  },
+  "W769": {
+    "C_sim": 0.12525206622237395,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 174.78038657652647,
+    "sigma_t_ns": 0.0
+  },
+  "W77": {
+    "C_sim": 0.14195477976244503,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W770": {
+    "C_sim": 0.11930437158605763,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 116.23096949503092,
+    "sigma_t_ns": 0.0
+  },
+  "W771": {
+    "C_sim": 0.11767548625155852,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 112.13249218759462,
+    "sigma_t_ns": 0.0
+  },
+  "W772": {
+    "C_sim": 0.12118774473810887,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 179.51225157360795,
+    "sigma_t_ns": 0.0
+  },
+  "W773": {
+    "C_sim": 0.1155400003495328,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 176.15985032270558,
+    "sigma_t_ns": 0.0
+  },
+  "W774": {
+    "C_sim": 0.1273942288914314,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 167.41206598586183,
+    "sigma_t_ns": 0.0
+  },
+  "W775": {
+    "C_sim": 0.13661953890749964,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 128.0355670203582,
+    "sigma_t_ns": 0.0
+  },
+  "W776": {
+    "C_sim": 0.12636930387543205,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 104.05711785539809,
+    "sigma_t_ns": 0.0
+  },
+  "W777": {
+    "C_sim": 0.13896926147739763,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 140.81219569725806,
+    "sigma_t_ns": 0.0
+  },
+  "W778": {
+    "C_sim": 0.12071265225343512,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 143.6167884890503,
+    "sigma_t_ns": 0.0
+  },
+  "W779": {
+    "C_sim": 0.11774674963387415,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 137.59892270803456,
+    "sigma_t_ns": 0.0
+  },
+  "W78": {
+    "C_sim": 0.1397723796966142,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W780": {
+    "C_sim": 0.12029993773369925,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 154.98713425393524,
+    "sigma_t_ns": 0.0
+  },
+  "W781": {
+    "C_sim": 0.14489507693986559,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W782": {
+    "C_sim": 0.12409301336284373,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W783": {
+    "C_sim": 0.11532919877986168,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W784": {
+    "C_sim": 0.09794323761920118,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W785": {
+    "C_sim": 0.10794061582661496,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W786": {
+    "C_sim": 0.09597218134077541,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W787": {
+    "C_sim": 0.10700983426280337,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 158.146712315165,
+    "sigma_t_ns": 0.0
+  },
+  "W788": {
+    "C_sim": 0.10766141212873721,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 143.54883255879676,
+    "sigma_t_ns": 0.0
+  },
+  "W789": {
+    "C_sim": 0.11441219213366993,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 141.1719401491119,
+    "sigma_t_ns": 0.0
+  },
+  "W79": {
+    "C_sim": 0.15714578388279699,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W790": {
+    "C_sim": 0.11617060586114948,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 153.0582746689514,
+    "sigma_t_ns": 0.0
+  },
+  "W791": {
+    "C_sim": 0.1514212171546993,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 143.3942910128451,
+    "sigma_t_ns": 0.0
+  },
+  "W792": {
+    "C_sim": 0.09907708364981957,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 194.23942837931645,
+    "sigma_t_ns": 0.0
+  },
+  "W793": {
+    "C_sim": 0.10350294984540077,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 242.69268005812935,
+    "sigma_t_ns": 0.0
+  },
+  "W794": {
+    "C_sim": 0.09785221951472398,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 215.349111464764,
+    "sigma_t_ns": 0.0
+  },
+  "W795": {
+    "C_sim": 0.10792414602634541,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 149.20373382017019,
+    "sigma_t_ns": 0.0
+  },
+  "W796": {
+    "C_sim": 0.10846527601643738,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 129.29770424127506,
+    "sigma_t_ns": 0.0
+  },
+  "W797": {
+    "C_sim": 0.10983554503079553,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 161.01367884560293,
+    "sigma_t_ns": 0.0
+  },
+  "W798": {
+    "C_sim": 0.11078180151706982,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 177.31067883524705,
+    "sigma_t_ns": 0.0
+  },
+  "W799": {
+    "C_sim": 0.10387604336695827,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 111.62505951069488,
+    "sigma_t_ns": 0.0
+  },
+  "W8": {
+    "C_sim": 0.15037745406360714,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W80": {
+    "C_sim": 0.15790344645216264,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W800": {
+    "C_sim": 0.10332888947879582,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 170.31626601233026,
+    "sigma_t_ns": 0.0
+  },
+  "W801": {
+    "C_sim": 0.10278379382040752,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 125.01462925783454,
+    "sigma_t_ns": 0.0
+  },
+  "W802": {
+    "C_sim": 0.1089706235115901,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 139.09239930995054,
+    "sigma_t_ns": 0.0
+  },
+  "W803": {
+    "C_sim": 0.1269904906066743,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 106.57076026688296,
+    "sigma_t_ns": 0.0
+  },
+  "W804": {
+    "C_sim": 0.10688565189796531,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 200.93926538843817,
+    "sigma_t_ns": 0.0
+  },
+  "W805": {
+    "C_sim": 0.11328901322851233,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 156.07753386031067,
+    "sigma_t_ns": 0.0
+  },
+  "W806": {
+    "C_sim": 0.12673183487725762,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 189.51428330713054,
+    "sigma_t_ns": 0.0
+  },
+  "W807": {
+    "C_sim": 0.12976843818312472,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 159.0085313553893,
+    "sigma_t_ns": 0.0
+  },
+  "W808": {
+    "C_sim": 0.11310991521882849,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 194.3307980075728,
+    "sigma_t_ns": 0.0
+  },
+  "W809": {
+    "C_sim": 0.13500022145040477,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 188.8623044121308,
+    "sigma_t_ns": 0.0
+  },
+  "W81": {
+    "C_sim": 0.13165397761832476,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W810": {
+    "C_sim": 0.1069003752003271,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 200.19598475383404,
+    "sigma_t_ns": 0.0
+  },
+  "W811": {
+    "C_sim": 0.13891777484470783,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 125.69633474047471,
+    "sigma_t_ns": 0.0
+  },
+  "W812": {
+    "C_sim": 0.11510209181610133,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 161.49562173283348,
+    "sigma_t_ns": 0.0
+  },
+  "W813": {
+    "C_sim": 0.14921985705475468,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W814": {
+    "C_sim": 0.13849257939400017,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W815": {
+    "C_sim": 0.11865240420391865,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W816": {
+    "C_sim": 0.13356713711864737,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W817": {
+    "C_sim": 0.126950257021405,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W818": {
+    "C_sim": 0.12073966938492005,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W819": {
+    "C_sim": 0.11996973007623593,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W82": {
+    "C_sim": 0.127446356542842,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W820": {
+    "C_sim": 0.11217995786164833,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 186.31107561742252,
+    "sigma_t_ns": 0.0
+  },
+  "W821": {
+    "C_sim": 0.11399065284905628,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 189.64608942736385,
+    "sigma_t_ns": 0.0
+  },
+  "W822": {
+    "C_sim": 0.1145202462986595,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 247.96636844884807,
+    "sigma_t_ns": 0.0
+  },
+  "W823": {
+    "C_sim": 0.11884067452362627,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 185.63688178152486,
+    "sigma_t_ns": 0.0
+  },
+  "W824": {
+    "C_sim": 0.1140089345550841,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 259.58862797280545,
+    "sigma_t_ns": 0.0
+  },
+  "W825": {
+    "C_sim": 0.14095936704058953,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 114.63763438246853,
+    "sigma_t_ns": 0.0
+  },
+  "W826": {
+    "C_sim": 0.11807335369248388,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 208.7667842289068,
+    "sigma_t_ns": 0.0
+  },
+  "W827": {
+    "C_sim": 0.12197660646027607,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 188.0245328081748,
+    "sigma_t_ns": 0.0
+  },
+  "W828": {
+    "C_sim": 0.10714226616758803,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 178.14084224971137,
+    "sigma_t_ns": 0.0
+  },
+  "W829": {
+    "C_sim": 0.13640819670252913,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 129.1128223853385,
+    "sigma_t_ns": 0.0
+  },
+  "W83": {
+    "C_sim": 0.12451135849040769,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W830": {
+    "C_sim": 0.13010465746947017,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 133.97606170671511,
+    "sigma_t_ns": 0.0
+  },
+  "W831": {
+    "C_sim": 0.1031241003605056,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 210.64319213527563,
+    "sigma_t_ns": 0.0
+  },
+  "W832": {
+    "C_sim": 0.11106932144484873,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 163.74773849568936,
+    "sigma_t_ns": 0.0
+  },
+  "W833": {
+    "C_sim": 0.11004004267333918,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 141.59976559750766,
+    "sigma_t_ns": 0.0
+  },
+  "W834": {
+    "C_sim": 0.1165124968640609,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 165.60076229290271,
+    "sigma_t_ns": 0.0
+  },
+  "W835": {
+    "C_sim": 0.10698750584385544,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 101.30702577596355,
+    "sigma_t_ns": 0.0
+  },
+  "W836": {
+    "C_sim": 0.11689070573300075,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 173.35476464078744,
+    "sigma_t_ns": 0.0
+  },
+  "W837": {
+    "C_sim": 0.11522265472027549,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 159.71833855802248,
+    "sigma_t_ns": 0.0
+  },
+  "W838": {
+    "C_sim": 0.12401780987518211,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 183.27689599416678,
+    "sigma_t_ns": 0.0
+  },
+  "W839": {
+    "C_sim": 0.10219723215478714,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 167.03034273274864,
+    "sigma_t_ns": 0.0
+  },
+  "W84": {
+    "C_sim": 0.12163545134891171,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 136.6273589239227,
+    "sigma_t_ns": 0.0
+  },
+  "W840": {
+    "C_sim": 0.11658836667924757,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 188.57196984478196,
+    "sigma_t_ns": 0.0
+  },
+  "W841": {
+    "C_sim": 0.11958411790134857,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 190.95826248391324,
+    "sigma_t_ns": 0.0
+  },
+  "W842": {
+    "C_sim": 0.1261928879911776,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 151.34452271523082,
+    "sigma_t_ns": 0.0
+  },
+  "W843": {
+    "C_sim": 0.11282317402676297,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 210.37788122006427,
+    "sigma_t_ns": 0.0
+  },
+  "W844": {
+    "C_sim": 0.12765370857867747,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 218.44848816104673,
+    "sigma_t_ns": 0.0
+  },
+  "W845": {
+    "C_sim": 0.11544896663576931,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 169.6191162855741,
+    "sigma_t_ns": 0.0
+  },
+  "W846": {
+    "C_sim": 0.10808761039744683,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 168.8478562335037,
+    "sigma_t_ns": 0.0
+  },
+  "W847": {
+    "C_sim": 0.1361035237537555,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 193.40687509248914,
+    "sigma_t_ns": 0.0
+  },
+  "W848": {
+    "C_sim": 0.12035918749759832,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W849": {
+    "C_sim": 0.12238693054030018,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W85": {
+    "C_sim": 0.11759322737663819,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W850": {
+    "C_sim": 0.12327065541909815,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W851": {
+    "C_sim": 0.1481384795160371,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W852": {
+    "C_sim": 0.14636018810800064,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W853": {
+    "C_sim": 0.12643935751081467,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W854": {
+    "C_sim": 0.11817707812600646,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W855": {
+    "C_sim": 0.10621958061283594,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 105.27783572263736,
+    "sigma_t_ns": 0.0
+  },
+  "W856": {
+    "C_sim": 0.11223978929314814,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 220.67817356584686,
+    "sigma_t_ns": 0.0
+  },
+  "W857": {
+    "C_sim": 0.1111185181842738,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 251.3392599314562,
+    "sigma_t_ns": 0.0
+  },
+  "W858": {
+    "C_sim": 0.11312070602372305,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 119.35361847214455,
+    "sigma_t_ns": 0.0
+  },
+  "W859": {
+    "C_sim": 0.15084565256261956,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 113.55160006112524,
+    "sigma_t_ns": 0.0
+  },
+  "W86": {
+    "C_sim": 0.13722431158622647,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 77.10370374689785,
+    "sigma_t_ns": 0.0
+  },
+  "W860": {
+    "C_sim": 0.11266244792845934,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 169.54525086284212,
+    "sigma_t_ns": 0.0
+  },
+  "W861": {
+    "C_sim": 0.13139292946091036,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 136.84952966055098,
+    "sigma_t_ns": 0.0
+  },
+  "W862": {
+    "C_sim": 0.11780184336601644,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 188.22900534095052,
+    "sigma_t_ns": 0.0
+  },
+  "W863": {
+    "C_sim": 0.13831264149534142,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 88.20164673235698,
+    "sigma_t_ns": 0.0
+  },
+  "W864": {
+    "C_sim": 0.1516744274772946,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 103.65409132311595,
+    "sigma_t_ns": 0.0
+  },
+  "W865": {
+    "C_sim": 0.13070144605701903,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 181.33539104899378,
+    "sigma_t_ns": 0.0
+  },
+  "W866": {
+    "C_sim": 0.11619225491104444,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 158.78223618055486,
+    "sigma_t_ns": 0.0
+  },
+  "W867": {
+    "C_sim": 0.11410171774341084,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 173.2417024827265,
+    "sigma_t_ns": 0.0
+  },
+  "W868": {
+    "C_sim": 0.10821278659997133,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 204.3262453488736,
+    "sigma_t_ns": 0.0
+  },
+  "W869": {
+    "C_sim": 0.1343798700715182,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 123.13727722091899,
+    "sigma_t_ns": 0.0
+  },
+  "W87": {
+    "C_sim": 0.1180792686593725,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W870": {
+    "C_sim": 0.12774141731926764,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 149.14209653410634,
+    "sigma_t_ns": 0.0
+  },
+  "W871": {
+    "C_sim": 0.12995282531456936,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 185.5158341011909,
+    "sigma_t_ns": 0.0
+  },
+  "W872": {
+    "C_sim": 0.13114494811450617,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 63.483412707474066,
+    "sigma_t_ns": 0.0
+  },
+  "W873": {
+    "C_sim": 0.12730322251052242,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 149.12523251401842,
+    "sigma_t_ns": 0.0
+  },
+  "W874": {
+    "C_sim": 0.11519266106046348,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 161.37875053358755,
+    "sigma_t_ns": 0.0
+  },
+  "W875": {
+    "C_sim": 0.11398015042422438,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 172.65057132300873,
+    "sigma_t_ns": 0.0
+  },
+  "W876": {
+    "C_sim": 0.10974721743724734,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 162.79153053908348,
+    "sigma_t_ns": 0.0
+  },
+  "W877": {
+    "C_sim": 0.12746681056580153,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 174.36579676761758,
+    "sigma_t_ns": 0.0
+  },
+  "W878": {
+    "C_sim": 0.12135371113977342,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 141.71746558807254,
+    "sigma_t_ns": 0.0
+  },
+  "W879": {
+    "C_sim": 0.1307590303555586,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 218.19002333793316,
+    "sigma_t_ns": 0.0
+  },
+  "W88": {
+    "C_sim": 0.12472088080226638,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W880": {
+    "C_sim": 0.12436989127830295,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W881": {
+    "C_sim": 0.12976361123894928,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W882": {
+    "C_sim": 0.14634734076258907,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W883": {
+    "C_sim": 0.13550927342436042,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W884": {
+    "C_sim": 0.14154560986970696,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W885": {
+    "C_sim": 0.1339583073814266,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W886": {
+    "C_sim": 0.11856231341537395,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W887": {
+    "C_sim": 0.1225201033097498,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W888": {
+    "C_sim": 0.11766560093148587,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W889": {
+    "C_sim": 0.12528195634912165,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 253.60841652606962,
+    "sigma_t_ns": 0.0
+  },
+  "W89": {
+    "C_sim": 0.1044473302041786,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W890": {
+    "C_sim": 0.12753237791066324,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 129.52658994099656,
+    "sigma_t_ns": 0.0
+  },
+  "W891": {
+    "C_sim": 0.11565086961311478,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 356.8525746071157,
+    "sigma_t_ns": 0.0
+  },
+  "W892": {
+    "C_sim": 0.11371106029110038,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 159.2310709385921,
+    "sigma_t_ns": 0.0
+  },
+  "W893": {
+    "C_sim": 0.13992036584439954,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 140.9218202267765,
+    "sigma_t_ns": 0.0
+  },
+  "W894": {
+    "C_sim": 0.13467140323953358,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 141.57321409332485,
+    "sigma_t_ns": 0.0
+  },
+  "W895": {
+    "C_sim": 0.13335544679108674,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 164.7197437628352,
+    "sigma_t_ns": 0.0
+  },
+  "W896": {
+    "C_sim": 0.14864402946831912,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 139.03502210011607,
+    "sigma_t_ns": 0.0
+  },
+  "W897": {
+    "C_sim": 0.1489024418739396,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 162.67870149625725,
+    "sigma_t_ns": 0.0
+  },
+  "W898": {
+    "C_sim": 0.14891585540836905,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 133.18875464310568,
+    "sigma_t_ns": 0.0
+  },
+  "W899": {
+    "C_sim": 0.1324125813732821,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 188.8780835211853,
+    "sigma_t_ns": 0.0
+  },
+  "W9": {
+    "C_sim": 0.13985187264493656,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W90": {
+    "C_sim": 0.1199751478741571,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 112.98581306914636,
+    "sigma_t_ns": 0.0
+  },
+  "W900": {
+    "C_sim": 0.12537891663751727,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 119.62713188480993,
+    "sigma_t_ns": 0.0
+  },
+  "W901": {
+    "C_sim": 0.13359499781231957,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 151.89344053337382,
+    "sigma_t_ns": 0.0
+  },
+  "W902": {
+    "C_sim": 0.13013973043867516,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 140.55914104639828,
+    "sigma_t_ns": 0.0
+  },
+  "W903": {
+    "C_sim": 0.13129619599748663,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 126.2783952513911,
+    "sigma_t_ns": 0.0
+  },
+  "W904": {
+    "C_sim": 0.13310178124883945,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 126.36517671161833,
+    "sigma_t_ns": 0.0
+  },
+  "W905": {
+    "C_sim": 0.1196219590592351,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 154.49388165048464,
+    "sigma_t_ns": 0.0
+  },
+  "W906": {
+    "C_sim": 0.12437029170885912,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 208.30548948388957,
+    "sigma_t_ns": 0.0
+  },
+  "W907": {
+    "C_sim": 0.1221881027577287,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 140.44861602643985,
+    "sigma_t_ns": 0.0
+  },
+  "W908": {
+    "C_sim": 0.14262362332084555,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 160.68010260924945,
+    "sigma_t_ns": 0.0
+  },
+  "W909": {
+    "C_sim": 0.11283910324859672,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 205.2348665275933,
+    "sigma_t_ns": 0.0
+  },
+  "W91": {
+    "C_sim": 0.13601135230791278,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 165.932269958455,
+    "sigma_t_ns": 0.0
+  },
+  "W910": {
+    "C_sim": 0.12318713981208528,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 195.4267377807352,
+    "sigma_t_ns": 0.0
+  },
+  "W911": {
+    "C_sim": 0.12657397568066847,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 208.64086377045933,
+    "sigma_t_ns": 0.0
+  },
+  "W912": {
+    "C_sim": 0.11862070097328886,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 182.24222482388254,
+    "sigma_t_ns": 0.0
+  },
+  "W913": {
+    "C_sim": 0.1241021943332829,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 145.67792388917684,
+    "sigma_t_ns": 0.0
+  },
+  "W914": {
+    "C_sim": 0.10732651013866339,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 210.87433373412284,
+    "sigma_t_ns": 0.0
+  },
+  "W915": {
+    "C_sim": 0.12238122241642753,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W916": {
+    "C_sim": 0.12642559270087003,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W917": {
+    "C_sim": 0.12525271980993988,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W918": {
+    "C_sim": 0.14097436122508566,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W919": {
+    "C_sim": 0.13561202718800988,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W92": {
+    "C_sim": 0.12933422147825516,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W920": {
+    "C_sim": 0.11999764658570101,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W921": {
+    "C_sim": 0.12056779187909158,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W922": {
+    "C_sim": 0.13185594736811063,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W923": {
+    "C_sim": 0.11633403790193382,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W924": {
+    "C_sim": 0.11861969984904118,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 181.51967317982064,
+    "sigma_t_ns": 0.0
+  },
+  "W925": {
+    "C_sim": 0.1175530258919355,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 210.08717439460202,
+    "sigma_t_ns": 0.0
+  },
+  "W926": {
+    "C_sim": 0.11658798598946525,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 180.1617500183321,
+    "sigma_t_ns": 0.0
+  },
+  "W927": {
+    "C_sim": 0.13211874293858347,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 154.4377750366434,
+    "sigma_t_ns": 0.0
+  },
+  "W928": {
+    "C_sim": 0.1371870267859299,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 167.73934311345488,
+    "sigma_t_ns": 0.0
+  },
+  "W929": {
+    "C_sim": 0.1452547573837438,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 136.947436585697,
+    "sigma_t_ns": 0.0
+  },
+  "W93": {
+    "C_sim": 0.13696277516153646,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W930": {
+    "C_sim": 0.13879208634623344,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 134.78368886687932,
+    "sigma_t_ns": 0.0
+  },
+  "W931": {
+    "C_sim": 0.13329965285770648,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 131.61682148511292,
+    "sigma_t_ns": 0.0
+  },
+  "W932": {
+    "C_sim": 0.1379836979824828,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 134.10708097666034,
+    "sigma_t_ns": 0.0
+  },
+  "W933": {
+    "C_sim": 0.1237478062968108,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 167.40275230048678,
+    "sigma_t_ns": 0.0
+  },
+  "W934": {
+    "C_sim": 0.11612540635405605,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 201.5747680833064,
+    "sigma_t_ns": 0.0
+  },
+  "W935": {
+    "C_sim": 0.11003931456273336,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 171.1421246068006,
+    "sigma_t_ns": 0.0
+  },
+  "W936": {
+    "C_sim": 0.1200361678245767,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 126.44324397818093,
+    "sigma_t_ns": 0.0
+  },
+  "W937": {
+    "C_sim": 0.11636027440820922,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 151.8660783064729,
+    "sigma_t_ns": 0.0
+  },
+  "W938": {
+    "C_sim": 0.16124496385271933,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 137.56023564313813,
+    "sigma_t_ns": 0.0
+  },
+  "W939": {
+    "C_sim": 0.12114692865101871,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 168.5051268724998,
+    "sigma_t_ns": 0.0
+  },
+  "W94": {
+    "C_sim": 0.15293851802016165,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W940": {
+    "C_sim": 0.12846851609929014,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 98.979961169653,
+    "sigma_t_ns": 0.0
+  },
+  "W941": {
+    "C_sim": 0.11024233045898117,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 159.95939034094542,
+    "sigma_t_ns": 0.0
+  },
+  "W942": {
+    "C_sim": 0.12301466964830556,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 160.53158027982872,
+    "sigma_t_ns": 0.0
+  },
+  "W943": {
+    "C_sim": 0.12301085296198,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 219.61753399609137,
+    "sigma_t_ns": 0.0
+  },
+  "W944": {
+    "C_sim": 0.10460195680168394,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 167.48881223490912,
+    "sigma_t_ns": 0.0
+  },
+  "W945": {
+    "C_sim": 0.10786846369381,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 207.6582583046127,
+    "sigma_t_ns": 0.0
+  },
+  "W946": {
+    "C_sim": 0.1062905235700616,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 97.28349853472896,
+    "sigma_t_ns": 0.0
+  },
+  "W947": {
+    "C_sim": 0.12809102251421214,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W948": {
+    "C_sim": 0.12327288504677678,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W949": {
+    "C_sim": 0.12136957409632246,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W95": {
+    "C_sim": 0.12550947921911243,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W950": {
+    "C_sim": 0.12142975670509235,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W951": {
+    "C_sim": 0.10577490512935135,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W952": {
+    "C_sim": 0.11824146638843026,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W953": {
+    "C_sim": 0.12212015464621809,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W954": {
+    "C_sim": 0.11766875670563441,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W955": {
+    "C_sim": 0.10872255605999209,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W956": {
+    "C_sim": 0.11123970356870798,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W957": {
+    "C_sim": 0.12612205487462114,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W958": {
+    "C_sim": 0.12525341454365785,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W959": {
+    "C_sim": 0.10956095079679264,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W96": {
+    "C_sim": 0.13500094879822458,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W960": {
+    "C_sim": 0.1038077065581036,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W961": {
+    "C_sim": 0.10608318200949002,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 244.58122184983435,
+    "sigma_t_ns": 0.0
+  },
+  "W962": {
+    "C_sim": 0.1118781914717627,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 90.8782830171818,
+    "sigma_t_ns": 0.0
+  },
+  "W963": {
+    "C_sim": 0.10450757547369102,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 256.80378306538734,
+    "sigma_t_ns": 0.0
+  },
+  "W964": {
+    "C_sim": 0.10533944182266053,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 191.48904900309904,
+    "sigma_t_ns": 0.0
+  },
+  "W965": {
+    "C_sim": 0.10952903874470354,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 145.5121278028614,
+    "sigma_t_ns": 0.0
+  },
+  "W966": {
+    "C_sim": 0.11218482894647186,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 78.00159908281996,
+    "sigma_t_ns": 0.0
+  },
+  "W967": {
+    "C_sim": 0.10820699804479046,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 175.72065178747906,
+    "sigma_t_ns": 0.0
+  },
+  "W968": {
+    "C_sim": 0.10940316245744797,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 190.3771525277055,
+    "sigma_t_ns": 0.0
+  },
+  "W969": {
+    "C_sim": 0.106949795735784,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 200.9632295779355,
+    "sigma_t_ns": 0.0
+  },
+  "W97": {
+    "C_sim": 0.14002696511713786,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W970": {
+    "C_sim": 0.1105539552491836,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 127.52835825034735,
+    "sigma_t_ns": 0.0
+  },
+  "W971": {
+    "C_sim": 0.11213694585718689,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 153.50986873147463,
+    "sigma_t_ns": 0.0
+  },
+  "W972": {
+    "C_sim": 0.10423029225646917,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 175.36094991661787,
+    "sigma_t_ns": 0.0
+  },
+  "W973": {
+    "C_sim": 0.11911433247909499,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 178.6092770860502,
+    "sigma_t_ns": 0.0
+  },
+  "W974": {
+    "C_sim": 0.11000019449121072,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 177.9886487259945,
+    "sigma_t_ns": 0.0
+  },
+  "W975": {
+    "C_sim": 0.10228572259840356,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 149.14583261970586,
+    "sigma_t_ns": 0.0
+  },
+  "W976": {
+    "C_sim": 0.11124830951576788,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 111.03434515812431,
+    "sigma_t_ns": 0.0
+  },
+  "W977": {
+    "C_sim": 0.11596720829774111,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 137.32137192399884,
+    "sigma_t_ns": 0.0
+  },
+  "W978": {
+    "C_sim": 0.11495051750861059,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 187.3404402639736,
+    "sigma_t_ns": 0.0
+  },
+  "W979": {
+    "C_sim": 0.09590745048263827,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W98": {
+    "C_sim": 0.13143678683744228,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W980": {
+    "C_sim": 0.11279530658825167,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 199.9030924174749,
+    "sigma_t_ns": 0.0
+  },
+  "W981": {
+    "C_sim": 0.12785645852837496,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W982": {
+    "C_sim": 0.1240794774931697,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W983": {
+    "C_sim": 0.12256444475252927,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W984": {
+    "C_sim": 0.14016870677855076,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W985": {
+    "C_sim": 0.11879465133117487,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W986": {
+    "C_sim": 0.1546743243414505,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W987": {
+    "C_sim": 0.1111893968684028,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W988": {
+    "C_sim": 0.11123327993681233,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W989": {
+    "C_sim": 0.11943450427556634,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W99": {
+    "C_sim": 0.14007826367956913,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W990": {
+    "C_sim": 0.11694809795871883,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W991": {
+    "C_sim": 0.11074085540534914,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W992": {
+    "C_sim": 0.12314200738017901,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W993": {
+    "C_sim": 0.11876284496142418,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W994": {
+    "C_sim": 0.1235316835850863,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W995": {
+    "C_sim": 0.1049980512131991,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W996": {
+    "C_sim": 0.11776337668141597,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 0.0,
+    "sigma_t_ns": 0.0
+  },
+  "W997": {
+    "C_sim": 0.09679255745914507,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 172.74583987997622,
+    "sigma_t_ns": 0.0
+  },
+  "W998": {
+    "C_sim": 0.10850682134890664,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 173.4686362847564,
+    "sigma_t_ns": 0.0
+  },
+  "W999": {
+    "C_sim": 0.1131651643642246,
+    "delta_wave_ns_before_ADC_offset": 128.9,
+    "sigma_I_1GeV": 150.5756853095957,
+    "sigma_t_ns": 0.0
+  }
+}

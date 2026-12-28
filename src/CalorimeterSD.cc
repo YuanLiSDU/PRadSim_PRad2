@@ -63,6 +63,7 @@
 
 #include <iostream>
 #include <fstream>
+#include <cmath>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -282,6 +283,7 @@ G4bool CalorimeterSD::ProcessHits(G4Step *aStep, G4TouchableHistory *)
     CalorimeterHit *aCalorHit = (*fCalorHitsCollection)[DetectorID];
 
     aCalorHit->Add(Edep, StepLength);
+    if (Edep > 0) aCalorHit->AddTime(Time);
 
     G4int nSecondaries = aStep->GetNumberOfSecondariesInCurrentStep();
 
@@ -307,7 +309,6 @@ void CalorimeterSD::EndOfEvent(G4HCofThisEvent *HCE)
 
     int NHits = fHitsCollection->GetSize();
 
-    if (NHits <= 0) return;
 
     fN = NHits;
 
@@ -345,6 +346,8 @@ void CalorimeterSD::EndOfEvent(G4HCofThisEvent *HCE)
 
         fModuleEdep[i] = aCalorHit->GetEdep();
         fModuleTrackL[i] = aCalorHit->GetTrackLength();
+        const auto firstTime = aCalorHit->GetFirstTime();
+        fModuleFirstTime[i] = std::isfinite(firstTime) ? firstTime / ns : 0.;
         fTotalEdep += fModuleEdep[i];
         fTotalTrackL += fModuleTrackL[i];
     }
@@ -363,6 +366,7 @@ void CalorimeterSD::Register(TTree *tree)
     tree->Branch(Form("%s.TotalTrackL", abbr), &fTotalTrackL, Form("%s.TotalTrackL/D", abbr));
     tree->Branch(Form("%s.ModuleEdep", abbr), fModuleEdep, Form("%s.ModuleEdep[%d]/D", abbr, NModules));
     tree->Branch(Form("%s.ModuleTrackL", abbr), fModuleTrackL, Form("%s.ModuleTrackL[%d]/D", abbr, NModules));
+    tree->Branch(Form("%s.ModuleFirstTime", abbr), fModuleFirstTime, Form("%s.ModuleFirstTime[%d]/D", abbr, NModules));
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -370,6 +374,7 @@ void CalorimeterSD::Register(TTree *tree)
 void CalorimeterSD::Clear()
 {
     StandardDetectorSD::Clear();
+    std::fill_n(fModuleFirstTime, NModules, 0.);
 
     fTotalEdep = 0;
     fTotalTrackL = 0;

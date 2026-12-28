@@ -28,3 +28,10 @@ output/
 __pycache__/
 *.py[cod]
 *.swp
+
+# HyCal waveform digitizer runtime data and local build products
+!/hycal-digitize-raw/data/2p2GeV/templates.root
+!/hycal-digitize-raw/data/3p5GeV/templates.root
+/hycal-digitize-raw/hycal_digitize
+/hycal-digitize-raw/.hycal_digitize.build
+/hycal-digitize-raw/viewer_repo.txt
