@@ -68,9 +68,11 @@ PrimaryGeneratorMessenger::PrimaryGeneratorMessenger(PrimaryGeneratorAction *act
 
     EventTypeCmd = new G4UIcmdWithAString("/pradsim/gun/evtype", this);
     EventTypeCmd->SetGuidance("Choose a type of model.");
-    EventTypeCmd->SetGuidance("  Choice : elastic, disintegration, moller, inelastic");
+    EventTypeCmd->SetGuidance("  Choice : elastic, disintegration, moller, inelastic, x17, x17gg");
+    EventTypeCmd->SetGuidance("x17: file input with e-, e-, e+; independent of geometry.");
+    EventTypeCmd->SetGuidance("x17gg: file input with e-, gamma, gamma; independent of geometry.");
     EventTypeCmd->SetParameterName("evtype", false);
-    EventTypeCmd->SetCandidates("elastic disintegration moller inelastic");
+    EventTypeCmd->SetCandidates("elastic disintegration moller inelastic x17 x17gg");
 
     RecoilCmd = new G4UIcmdWithAString("/pradsim/gun/recoil", this);
     RecoilCmd->SetGuidance("Choose a type of recoil particle.");
@@ -129,6 +131,13 @@ PrimaryGeneratorMessenger::PrimaryGeneratorMessenger(PrimaryGeneratorAction *act
     TargetProfileCmd = new G4UIcmdWithAString("/pradsim/gun/target", this);
     TargetProfileCmd->SetGuidance("Choose path of target profile");
     TargetProfileCmd->SetParameterName("target", false);
+
+    // Gun settings may change before initialization or between beamOn runs.
+    G4UIcommand *commands[] = {GunTypeCmd, GunPointPIDCmd, EventTypeCmd, RecoilCmd,
+        EBeamCmd, PosCmd, ThetaCmd, PhiCmd, ThetaLowCmd, ThetaHighCmd, EnpLowCmd,
+        EnpHighCmd, EventFileCmd, PileUpProfileCmd, TargetProfileCmd};
+    for (auto *command : commands)
+        command->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -52,10 +52,12 @@
 #include "TH2D.h"
 #include "TRandom2.h"
 #include "TTree.h"
+#include "TBranch.h"
 #include "Math/InterpolationTypes.h"
 #include "Math/Interpolator.h"
 
 #include "G4Event.hh"
+#include "G4Exception.hh"
 #include "G4LogicalVolume.hh"
 #include "G4LogicalVolumeStore.hh"
 #include "G4Material.hh"
@@ -78,7 +80,19 @@
 
 #include <cmath>
 #include <fstream>
+#include <stdexcept>
 #include <vector>
+
+namespace {
+void BindGunBranch(TTree *tree, const char *name, void *address, const char *leaf)
+{
+    // Reuse branches when a gun command replaces the generator between runs.
+    if (auto *branch = tree->GetBranch(name))
+        branch->SetAddress(address);
+    else
+        tree->Branch(name, address, leaf);
+}
+}
 
 static double me = 0.510998928 * MeV;
 static double mmu = 105.6583745 * MeV;
@@ -326,15 +340,15 @@ void PrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
 
 void PrimaryGenerator::Register(TTree *tree)
 {
-    tree->Branch("GUN.N", &fN, "GUN.N/I");
-    tree->Branch("GUN.PID", fPID, "GUN.PID[GUN.N]/I");
-    tree->Branch("GUN.X", fX, "GUN.X[GUN.N]/D");
-    tree->Branch("GUN.Y", fY, "GUN.Y[GUN.N]/D");
-    tree->Branch("GUN.Z", fZ, "GUN.Z[GUN.N]/D");
-    tree->Branch("GUN.E", fE, "GUN.E[GUN.N]/D");
-    tree->Branch("GUN.P", fMomentum, "GUN.P[GUN.N]/D");
-    tree->Branch("GUN.Theta", fTheta, "GUN.Theta[GUN.N]/D");
-    tree->Branch("GUN.Phi", fPhi, "GUN.Phi[GUN.N]/D");
+    BindGunBranch(tree, "GUN.N", &fN, "GUN.N/I");
+    BindGunBranch(tree, "GUN.PID", fPID, "GUN.PID[GUN.N]/I");
+    BindGunBranch(tree, "GUN.X", fX, "GUN.X[GUN.N]/D");
+    BindGunBranch(tree, "GUN.Y", fY, "GUN.Y[GUN.N]/D");
+    BindGunBranch(tree, "GUN.Z", fZ, "GUN.Z[GUN.N]/D");
+    BindGunBranch(tree, "GUN.E", fE, "GUN.E[GUN.N]/D");
+    BindGunBranch(tree, "GUN.P", fMomentum, "GUN.P[GUN.N]/D");
+    BindGunBranch(tree, "GUN.Theta", fTheta, "GUN.Theta[GUN.N]/D");
+    BindGunBranch(tree, "GUN.Phi", fPhi, "GUN.Phi[GUN.N]/D");
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -380,7 +394,7 @@ void PrimaryGenerator::Clear()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PRadPrimaryGenerator::PRadPrimaryGenerator(G4String type, G4bool rec, G4String par) : PrimaryGenerator(), fEventType(type), fRecoilOn(rec), fRecoilParticle(par), fTargetProfile(NULL), fZGenerator(NULL), fPseRan(NULL), fFoamI(NULL)
+PRadPrimaryGenerator::PRadPrimaryGenerator(G4String type, G4bool rec, G4String par) : PrimaryGenerator(), fEventType(type), fRecoilOn(rec), fRecoilParticle(par), fPileUpProfile(NULL), fTargetProfile(NULL), fZGenerator(NULL), fPseRan(NULL), fFoamI(NULL)
 {
     //
 }
@@ -505,12 +519,57 @@ void PRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
     double e_h = 0, theta_h = 0, phi_h = 0;
     double e_p = 0, theta_p = 0, phi_p = 0;
 
+    const bool photonPair = fEventType == "x17gg";
+    const bool x17 = fEventType == "x17" || photonPair;
+    bool haveEvent = false;
     while (fParser.ParseLine()) {
-        if (!fParser.CheckElements(9))
+        if (!fParser.CheckElements(9)) {
+            if (x17) {
+                G4Exception("PRadPrimaryGenerator::GeneratePrimaryVertex", "X17Input",
+                            RunMustBeAborted, "X17 events require nine values: (E, theta, phi) for the electron and two decay particles.");
+                return;
+            }
             continue;
-        else {
+        }
+        if (x17) {
+            double *values[] = {&e_l, &theta_l, &phi_l, &e_h, &theta_h, &phi_h, &e_p, &theta_p, &phi_p};
+            try {
+                for (auto *value : values) {
+                    const auto token = fParser.TakeFirst().String();
+                    std::size_t end = 0;
+                    *value = std::stod(token, &end);
+                    if (end != token.size()) throw std::invalid_argument("trailing characters");
+                }
+            } catch (const std::exception &) {
+                G4Exception("PRadPrimaryGenerator::GeneratePrimaryVertex", "X17Input",
+                            RunMustBeAborted, "X17 event values must be valid numbers.");
+                return;
+            }
+        } else {
             fParser >> e_l >> theta_l >> phi_l >> e_h >> theta_h >> phi_h >> e_p >> theta_p >> phi_p;
-            break;
+        }
+        haveEvent = true;
+        break;
+    }
+    if (!haveEvent) {
+        G4Exception("PRadPrimaryGenerator::GeneratePrimaryVertex", "EventEOF",
+                    RunMustBeAborted, "Event input exhausted; reduce /run/beamOn or provide more events.");
+        return;
+    }
+    if (x17) {
+        // X17 input uses total energies (MeV) and Geant4 angles (rad), not kinetic energies.
+        const double mass = particleTable->FindParticle("e-")->GetPDGMass();
+        const double values[3][3] = {{e_l, theta_l, phi_l}, {e_h, theta_h, phi_h}, {e_p, theta_p, phi_p}};
+        for (int i = 0; i < 3; ++i) {
+            const auto &v = values[i];
+            // Photons need positive energy; charged leptons need at least their rest energy.
+            const bool invalidEnergy = (photonPair && i > 0) ? v[0] <= 0 : v[0] < mass;
+            if (!std::isfinite(v[0]) || invalidEnergy || !std::isfinite(v[1]) ||
+                v[1] < 0 || v[1] > pi || !std::isfinite(v[2])) {
+                G4Exception("PRadPrimaryGenerator::GeneratePrimaryVertex", "X17Kinematics",
+                            RunMustBeAborted, "Invalid X17 total energy or direction angle.");
+                return;
+            }
         }
     }
 
@@ -541,11 +600,13 @@ void PRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
     fPhi[fN] = phi_l;
     fN++;
 
-    if (fRecoilOn || fEventType == "moller") {
+    if (x17 || fRecoilOn || fEventType == "moller") {
         G4PrimaryVertex *vertexH = new G4PrimaryVertex(x, y, z, 0);
         G4PrimaryParticle *particleH = NULL;
 
-        if (fEventType == "moller")
+        if (photonPair)
+            particleH = new G4PrimaryParticle(particleTable->FindParticle("gamma"));
+        else if (x17 || fEventType == "moller")
             particleH = new G4PrimaryParticle(particleTable->FindParticle("e-"));
         else
             particleH = new G4PrimaryParticle(particleTable->FindParticle(fRecoilParticle));
@@ -572,9 +633,9 @@ void PRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
         fN++;
     }
 
-    if (e_p > 0) {
+    if (x17 || e_p > 0) {
         G4PrimaryVertex *vertexP = new G4PrimaryVertex(x, y, z, 0);
-        G4PrimaryParticle *particleP = new G4PrimaryParticle(particleTable->FindParticle("gamma"));
+        G4PrimaryParticle *particleP = new G4PrimaryParticle(particleTable->FindParticle(x17 && !photonPair ? "e+" : "gamma"));
         double kx_p = sin(theta_p) * cos(phi_p);
         double ky_p = sin(theta_p) * sin(phi_p);
         double kz_p = cos(theta_p);
@@ -589,7 +650,8 @@ void PRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
         fY[fN] = y;
         fZ[fN] = z - outputTargetZ;
         fE[fN] = e_p;
-        fMomentum[fN] = e_p;
+        const double m_p = particleP->GetParticleDefinition()->GetPDGMass();
+        fMomentum[fN] = sqrt(e_p * e_p - m_p * m_p);
         fTheta[fN] = theta_p;
         fPhi[fN] = phi_p;
         fN++;
@@ -1184,15 +1246,15 @@ void CosmicsGenerator::GeneratePrimaryVertex(G4Event *anEvent)
 
 void CosmicsGenerator::Register(TTree *tree)
 {
-    tree->Branch("GUN.N", &fN, "GUN.N/I");
-    tree->Branch("GUN.PID", fPID, "GUN.PID[GUN.N]/I");
-    tree->Branch("GUN.X", fX, "GUN.X[GUN.N]/D");
-    tree->Branch("GUN.Y", fY, "GUN.Y[GUN.N]/D");
-    tree->Branch("GUN.Z", fZ, "GUN.Z[GUN.N]/D");
-    tree->Branch("GUN.E", fE, "GUN.E[GUN.N]/D");
-    tree->Branch("GUN.P", fMomentum, "GUN.P[GUN.N]/D");
-    tree->Branch("GUN.Theta", fTheta, "GUN.Theta[GUN.N]/D");
-    tree->Branch("GUN.Phi", fPhi, "GUN.Phi[GUN.N]/D");
+    BindGunBranch(tree, "GUN.N", &fN, "GUN.N/I");
+    BindGunBranch(tree, "GUN.PID", fPID, "GUN.PID[GUN.N]/I");
+    BindGunBranch(tree, "GUN.X", fX, "GUN.X[GUN.N]/D");
+    BindGunBranch(tree, "GUN.Y", fY, "GUN.Y[GUN.N]/D");
+    BindGunBranch(tree, "GUN.Z", fZ, "GUN.Z[GUN.N]/D");
+    BindGunBranch(tree, "GUN.E", fE, "GUN.E[GUN.N]/D");
+    BindGunBranch(tree, "GUN.P", fMomentum, "GUN.P[GUN.N]/D");
+    BindGunBranch(tree, "GUN.Theta", fTheta, "GUN.Theta[GUN.N]/D");
+    BindGunBranch(tree, "GUN.Phi", fPhi, "GUN.Phi[GUN.N]/D");
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

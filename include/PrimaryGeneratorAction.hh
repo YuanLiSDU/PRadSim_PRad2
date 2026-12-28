@@ -75,6 +75,8 @@ public:
     inline void SetPointPID(G4String val);
 
 private:
+    void ResetGenerator();
+
     G4String fConfig;
 
     G4String fGunType;
@@ -100,31 +102,37 @@ private:
 
 inline void PrimaryGeneratorAction::SetGunType(G4String val)
 {
+    ResetGenerator();
     fGunType = val;
 }
 
 inline void PrimaryGeneratorAction::SetPointPID(G4String val)
 {
+    ResetGenerator();
     fPointPID = val;
 }
 
 inline void PrimaryGeneratorAction::SetEventType(G4String val)
 {
+    ResetGenerator();
     fEventType = val;
 }
 
 inline void PrimaryGeneratorAction::SetRecoilParticle(G4String val)
 {
+    ResetGenerator();
     fRecoilParticle = val;
 }
 
 inline void PrimaryGeneratorAction::SetBeamEnergy(G4double val)
 {
+    ResetGenerator();
     fE = val;
 }
 
 inline void PrimaryGeneratorAction::SetPosition(G4ThreeVector xyz)
 {
+    ResetGenerator();
     fX = xyz.x();
     fY = xyz.y();
     fZ = xyz.z();
@@ -132,16 +140,19 @@ inline void PrimaryGeneratorAction::SetPosition(G4ThreeVector xyz)
 
 inline void PrimaryGeneratorAction::SetTheta(G4double theta)
 {
+    ResetGenerator();
     fTheta = theta;
 }
 
 inline void PrimaryGeneratorAction::SetPhi(G4double phi)
 {
+    ResetGenerator();
     fPhi = phi;
 }
 
 inline void PrimaryGeneratorAction::SetThetaRange(G4double lo, G4double hi)
 {
+    ResetGenerator();
     if (lo > -9999) fThetaLo = lo;
 
     if (hi > -9999) fThetaHi = hi;
@@ -149,6 +160,7 @@ inline void PrimaryGeneratorAction::SetThetaRange(G4double lo, G4double hi)
 
 inline void PrimaryGeneratorAction::SetEnpRange(G4double lo, G4double hi)
 {
+    ResetGenerator();
     if (lo > -9999) fEnpLo = lo;
 
     if (hi > -9999) fEnpHi = hi;
@@ -156,16 +168,19 @@ inline void PrimaryGeneratorAction::SetEnpRange(G4double lo, G4double hi)
 
 inline void PrimaryGeneratorAction::SetEventFile(G4String path)
 {
+    ResetGenerator();
     fEventFile = path;
 }
 
 inline void PrimaryGeneratorAction::SetPileUpProfile(G4String profile)
 {
+    ResetGenerator();
     fPileUpProfile = profile;
 }
 
 inline void PrimaryGeneratorAction::SetTargetProfile(G4String profile)
 {
+    ResetGenerator();
     fTargetProfile = profile;
 }
 

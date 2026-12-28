@@ -42,6 +42,7 @@
 #include "PrimaryGeneratorMessenger.hh"
 
 #include "G4Event.hh"
+#include "G4Exception.hh"
 #include "G4VUserPrimaryGeneratorAction.hh"
 
 #include "G4String.hh"
@@ -83,6 +84,19 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event *anEvent)
             G4RunManager::GetRunManager()->GetUserDetectorConstruction());
         if (detector) fConfig = (detector->GetConfig() == "drad") ? "drad" : "prad";
 
+        // Signal format is explicit and independent of detector geometry.
+        const bool x17 = fEventType == "x17" || fEventType == "x17gg";
+        if (x17 && (fGunType != "file" || fConfig == "drad")) {
+            G4Exception("PrimaryGeneratorAction::GeneratePrimaries", "GeneratorMode",
+                        RunMustBeAborted, "evtype x17/x17gg requires gun/type file and a non-DRad geometry.");
+            return;
+        }
+        if (x17 && fEventFile.empty()) {
+            G4Exception("PrimaryGeneratorAction::GeneratePrimaries", "X17Path",
+                        RunMustBeAborted, "Set /pradsim/gun/path for X17 event input.");
+            return;
+        }
+
         bool recoilon = false;
 
         if (!fRecoilParticle.empty() && fRecoilParticle != "none") recoilon = true;
@@ -118,3 +132,10 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event *anEvent)
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+// Rebuild on the next event when a gun command changes settings between runs.
+void PrimaryGeneratorAction::ResetGenerator()
+{
+    delete fPrimaryGenerator;
+    fPrimaryGenerator = nullptr;
+}

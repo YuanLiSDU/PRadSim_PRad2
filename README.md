@@ -57,10 +57,9 @@ before `/run/initialize`; no live geometry switching is supported.
 Each of the four `run_*.mac` examples documents every project detector command,
 its choices/units and mode restrictions, plus generator and event settings.
 The ordinary examples use `file` input; replace `output/prad2_events.dat` or
-`output/x17_events.dat` with an existing PRad-format event file. The `_bot`
-examples use a `point` electron beam incident on the target.
-They start with 100 events; edit `/run/beamOn` for larger samples. The X17
-ordinary example is a transport example, not an X17 signal generator.
+`output/x17_events.dat` with an existing event file in the corresponding format.
+The `_bot` examples use a `point` electron beam incident on the target.
+They start with 100 events; edit `/run/beamOn` for larger samples.
 
 The following commands require the **current** detector config to be `x17`:
 
@@ -80,10 +79,72 @@ PRad2 target-area scintillator recording is controlled by
 recording leaves the scintillator geometry in place. This option is rejected
 in other modes.
 
-This stage selects geometry only: X17 uses the existing PRad event generator.
-X17 three-particle file input will be merged separately. `drad` and `test`
-remain available. Legacy `PRadRec` uses a configurable target-relative HyCal
-front position, described below.
+`drad` and `test` remain available. Legacy `PRadRec` uses a configurable
+target-relative HyCal front position, described below.
+
+### X17 primary events
+
+Select the event format separately from the geometry:
+
+```text
+/pradsim/det/config x17
+/pradsim/gun/type file
+/pradsim/gun/evtype x17
+/pradsim/gun/path output/x17_events.dat
+```
+
+Each non-comment row contains nine values:
+
+```text
+E_scattered  theta_scattered  phi_scattered  E_decay_electron  theta_decay_electron  phi_decay_electron  E_positron  theta_positron  phi_positron
+```
+
+Energies are **total energies in MeV**, including rest mass; angles are in
+radians in the Geant4 right-handed frame. Example row:
+
+```text
+1000 0.04 0.2 600 0.05 1.5 400 0.06 -1.0
+```
+
+`evtype x17` creates `e-, e-, e+` (PDG `11, 11, -11`) in that order.
+For the two-photon channel, select:
+
+```text
+/pradsim/gun/evtype x17gg
+/pradsim/gun/path output/x17_gg_events.dat
+```
+
+`x17gg` uses the same nine-column format, ordered scattered `e-`, first
+`gamma`, second `gamma` (PDG `11, 22, 22`). Each photon must have positive
+energy and has momentum magnitude `P = E`; the electron energy must include
+its rest mass. Both channels read their kinematics from the supplied file.
+All three particles share a vertex with Gaussian X/Y width 0.08 mm and Z
+sampled inside the actual target. `/pradsim/gun/target` optionally supplies the existing longitudinal
+profile; `/pradsim/gun/pileup` optionally adds background photons. Without a
+profile, Z is uniform through the configured target thickness. ROOT positions
+use the output convention below; input angles are not reflected.
+
+The source X17 project used `evtype elastic` for this three-lepton format;
+use **`evtype x17`** after merging. `elastic`, `moller` and `inelastic` retain
+the PRad formats, including when used with X17 geometry. Conversely, `x17`/`x17gg`
+file events may be transported through PRad2 geometry. Both X17 event types are
+rejected for `point`, `ring`, `cosmics`, or DRad geometry. Beam-on-target
+examples remain `point`/`elastic`; ring mode uses PRad scattering kinematics.
+The file supplies signal kinematics; the simulator does not generate an X17
+production or decay model internally. `/pradsim/gun/ebeam`, `gunpid`, `pos`,
+`theta`, `phi` and `recoil` do not override the three input particles.
+
+Provide at least as many event rows as `/run/beamOn` requests. Exhausted input,
+malformed X17 rows, charged-lepton energies below rest mass, nonpositive photon
+energies, and non-finite or out-of-range polar angles abort the run. Gun commands
+can be changed between runs; the generator is rebuilt on the next event.
+
+After building and loading the Geant4/ROOT runtime environment, run the
+integration checks (Python packages `uproot` and `numpy` required):
+
+```sh
+python3 tests/check_primary_generators.py
+```
 
 ### ROOT position coordinates
 

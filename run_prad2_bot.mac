@@ -71,7 +71,7 @@
 # point: incident beam; ring: target vertices with sampled scattering angles.
 # X17 currently selects geometry only; three-particle signal input is not merged.
 /pradsim/gun/type point
-# Event type: elastic | moller | inelastic (file) | disintegration (DRad).
+# Event type: elastic | moller | inelastic (file) | x17/x17gg (file) | disintegration (DRad).
 # ring/elastic uses PRad elastic kinematics, not a Ta cross section or X17 decay.
 /pradsim/gun/evtype elastic
 # Beam total energy; MeV or GeV.

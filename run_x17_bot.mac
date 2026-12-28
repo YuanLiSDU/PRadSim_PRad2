@@ -69,9 +69,9 @@
 
 # Generator type: point | ring | cosmics | file.
 # point: incident beam; ring: target vertices with sampled scattering angles.
-# X17 currently selects geometry only; three-particle signal input is not merged.
+# file: x17 = e-/e-/e+; x17gg = e-/gamma/gamma. point/ring use PRad kinematics.
 /pradsim/gun/type point
-# Event type: elastic | moller | inelastic (file) | disintegration (DRad).
+# Event type: x17/x17gg (file) | elastic | moller | inelastic (file) | disintegration (DRad).
 # ring/elastic uses PRad elastic kinematics, not a Ta cross section or X17 decay.
 /pradsim/gun/evtype elastic
 # Beam total energy; MeV or GeV.
@@ -93,12 +93,15 @@
 #/pradsim/gun/enphigh 1 MeV
 
 # Optional file input: replace type and provide an existing event file.
-# Current PRad format: three (E, theta, phi) groups for electron, recoil, photon.
-# Units: MeV and rad. For moller, the second group is the other electron.
-# This is not the X17 e-/e-/e+ format.
+# X17 format: (E, theta, phi) for scattered e-, decay e-, decay e+.
+# Total energies in MeV; angles in rad, using the Geant4 right-handed frame.
+# All three particles share one sampled target vertex; no recoil is added.
 #/pradsim/gun/type file
-#/pradsim/gun/evtype elastic
-#/pradsim/gun/path output/events.dat
+#/pradsim/gun/evtype x17
+#/pradsim/gun/path output/x17_events.dat
+# Two-photon channel: use the same nine-column format, ordered e-, gamma, gamma.
+#/pradsim/gun/evtype x17gg
+#/pradsim/gun/path output/x17_gg_events.dat
 # Optional target-position and pileup profiles for file input.
 #/pradsim/gun/target database/a34p51_extended.dat
 #/pradsim/gun/pileup output/pileup_profile.root
