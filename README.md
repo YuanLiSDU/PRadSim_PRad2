@@ -79,21 +79,69 @@ in other modes.
 
 This stage selects geometry only: X17 uses the existing PRad event generator.
 X17 three-particle file input will be merged separately. `drad` and `test`
-remain available. The standalone legacy `PRadRec` program retains its separate
-reconstruction geometry and is not updated by this geometry merge.
+remain available. Legacy `PRadRec` uses a configurable target-relative HyCal
+front position, described below.
 
 ### ROOT position coordinates
 
-All written position Z values are relative to the actual target center:
-`z_output = z_world - z_target`. This includes detector `Z`, `Zout`,
-vertex `VZ`, generator `GUN.Z`, and optional tracking `TR.Z`. Units remain mm;
-X/Y, momenta, energy and time are unchanged. The tree user-info entry
-`PositionZFrame` identifies this convention. Existing ROOT files are unchanged.
+Simulation positions are written in a left-handed, target-centered frame (mm):
 
-Geometry and gun-position commands still use the global configuration frame.
-For the default X17 geometry, the HyCal front is therefore at 7506.464 mm in
-target-relative output, while its configured global position is 6225.522 mm.
-The output origin follows `/pradsim/det/z/target` overrides automatically.
+```text
+X_output = -X_Geant4
+Y_output =  Y_Geant4
+Z_output =  Z_Geant4 - Z_target_center
+```
+
+This applies to detector hit positions, `Xout/Yout/Zout`, vertex `VX/VY/VZ`,
+`GUN.X/Y/Z`, and optional `TR.X/Y/Z`. Geometry, transport and macro inputs stay
+in Geant4's right-handed global frame. Energy, time, momentum magnitude and
+angles are unchanged; `Theta/Phi` still describe the Geant4 momentum direction.
+If a left-handed azimuth is needed, use `atan2(sin(Phi), -cos(Phi))`.
+
+The origin is read from the actual target container, including target-position
+overrides. X17's HyCal crystal front is at 7506.464 mm in output, while its
+global geometry Z remains 6225.522 mm. Tree user info `PositionFrame` records
+the position convention; `PositionZFrame` retains the Z-origin description.
+Existing ROOT files are not rewritten.
+
+### Module order and digitizers
+
+`HC.ModuleEdep`, `HC.ModuleTrackL`, `HC.ModuleFirstTime`, and detector IDs retain
+the original order in `database/hycal_module.txt`: 576 PbGlass modules followed
+by 1152 PbWO4 modules. Coordinate reflection never permutes those arrays.
+W1 is MC index 576 at output `(X,Y)=(-342.705,+342.375)` mm; W34 is index 609
+at `(+342.705,+342.375)` mm. G1 is index 0 at `(-543.435,+562.575)` mm.
+
+Both digitizers preserve these names/indices and use left-handed module XY
+without another reflection. Legacy `PRadDig` loads and validates the explicit
+module order. `hycal-digitize-raw` uses the generated mapping; check or rebuild it
+from the simulation database with:
+
+```sh
+python3 database/generate_hycal_mapping.py --check
+python3 database/generate_hycal_mapping.py
+```
+
+The old waveform mapping renamed W1 to W34 across the horizontal axis. Re-run
+waveform digitization to correct previously produced raw files; reflecting
+position fields alone does not fix their channel assignments. Input energy/time
+arrays from older simulation files remain usable because their order did not change.
+
+Legacy EVIO does not carry the simulation target position. When running
+`PRadRec`, set its target-relative PbWO4 front Z explicitly if the default
+PRad2 distance is not appropriate:
+
+```sh
+./build/PRadRec --hycal-z=6225.522 --mc-nonlinearity=0 /path/to/prad2.evio
+./build/PRadRec --hycal-z=7506.464 --mc-nonlinearity=0 /path/to/x17.evio
+```
+
+Its reconstructed X/Y already use the left-handed module coordinates. The
+examples disable the optional MC nonlinearity tables, which are absent from
+this checkout. Omit that flag to apply a supplied table; missing tables now
+produce an error rather than an empty output reported as success. Module
+calibration from `config/hycal.conf` remains enabled; its variable syntax is
+`${...}`, as required by the linked PRadAnalyzer library.
 
 ### HyCal waveform digitization
 

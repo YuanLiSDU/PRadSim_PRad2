@@ -59,6 +59,7 @@ void StandardDigiBase::RegisterData(TChain *t)
     t->SetBranchAddress(Form("%s.PID", fAbbrev), fPID);
     t->SetBranchAddress(Form("%s.TID", fAbbrev), fTID);
     t->SetBranchAddress(Form("%s.PTID", fAbbrev), fPTID);
+    // Simulation positions are already left-handed and target-relative; do not flip again.
     t->SetBranchAddress(Form("%s.X", fAbbrev), fX);
     t->SetBranchAddress(Form("%s.Y", fAbbrev), fY);
     t->SetBranchAddress(Form("%s.Z", fAbbrev), fZ);

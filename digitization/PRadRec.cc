@@ -50,6 +50,8 @@ void usage(int, char **argv)
 {
     printf("usage: %s [options] FILE_NAME\n", argv[0]);
     printf("  -h, --help                 Print usage\n");
+    printf("      --hycal-z=6225.522      Target-relative PbWO4 front Z (mm); X17: 7506.464\n");
+    printf("      --mc-nonlinearity=1     Apply optional MC nonlinearity table (0 disables it)\n");
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -60,6 +62,7 @@ void usage(int, char **argv)
 double nonlinConst[T_BLOCKS][3];
 int    smearMode;
 int    doSShapeCorr = 0;
+bool   doMCNonlinearity = true;
 TH2D* moduleECorrHist[T_BLOCKS];
 vector<HyCalModule> moduleList;
 TFile* moduleECorrFile;
@@ -87,10 +90,13 @@ int main(int argc, char **argv)
 {
     std::string filename;
     double ei = 2142;
+    double hycalFrontZ = 6225.522; // Target-relative; EVIO does not carry the simulation origin.
     smearMode = 0;
     while (1) {
         static struct option long_options[] = {
             {"help",  no_argument, 0, 'h'},
+            {"hycal-z", required_argument, 0, 'z'},
+            {"mc-nonlinearity", required_argument, 0, 'n'},
             {"smear", required_argument, 0, 's'},
             {"energy",  required_argument, 0, 'e'},
 	    {"s_shape_corr", required_argument, 0, 'd'},
@@ -119,6 +125,29 @@ int main(int argc, char **argv)
 
             break;
             
+        case 'n':
+            if (std::string(optarg) != "0" && std::string(optarg) != "1") {
+                std::cerr << "--mc-nonlinearity must be 0 or 1" << std::endl;
+                return 1;
+            }
+            doMCNonlinearity = std::string(optarg) == "1";
+            break;
+
+        case 'z':
+            try {
+                std::size_t end = 0;
+                const std::string value(optarg);
+                hycalFrontZ = std::stod(value, &end);
+                if (end != value.size()) hycalFrontZ = 0;
+            } catch (const std::exception &) {
+                hycalFrontZ = 0;
+            }
+            if (!std::isfinite(hycalFrontZ) || hycalFrontZ <= 0) {
+                std::cerr << "--hycal-z must be a positive distance in mm" << std::endl;
+                return 1;
+            }
+            break;
+
         case 's':
             smearMode = stoi(optarg);
 	    cout<<"smear mode: "<<smearMode<<endl;
@@ -210,7 +239,8 @@ int main(int argc, char **argv)
 
             X[j] = hits[j].x;
             Y[j] = hits[j].y;
-            Z[j] = 5646.12 - 3000.0 + 88.9 + hits[j].z;
+            // Module X/Y are already left-handed; z is depth relative to the PbWO4 front.
+            Z[j] = hycalFrontZ + hits[j].z;
             Flag[j] = hits[j].flag;
             NModule[j] = hits[j].nblocks;
             CID[j] = hits[j].cid;
@@ -241,19 +271,23 @@ void LoadConst(double e)
 
     if (e<1500) fileName = "./database/calibration/1GeV_nonlin_const_LA_1.125.txt";
     
-    cout<<"using calibration file "<<fileName<<endl;
-    
-    if (!parser.ReadFile(fileName)){
-        std::cout<<"cannot find mc calibration file"<<std::endl;
-        exit(0);
+    if (doMCNonlinearity) {
+        cout << "using calibration file " << fileName << endl;
+        if (!parser.ReadFile(fileName)) {
+            std::cerr << "Missing MC nonlinearity table: " << fileName
+                      << "; use --mc-nonlinearity=0 to disable this correction." << std::endl;
+            exit(1);
+        }
+        int count = 0;
+        while (parser.ParseLine()) {
+            if (count >= T_BLOCKS) {
+                std::cerr << "Too many MC nonlinearity rows" << std::endl;
+                exit(1);
+            }
+            for (int i = 0; i < 3; i++) nonlinConst[count][i] = parser.TakeFirst().Double();
+            count++;
+        }
     }
-    
-    int count = 0;
-    while(parser.ParseLine()){
-        for (int i=0; i<3; i++)   nonlinConst[count][i] = parser.TakeFirst().Double();
-        count++;
-    }
-    //parser.CloseFile();
 
     if (!doSShapeCorr) return;
 
@@ -352,7 +386,7 @@ double GetModuleECorr(double x, double y)
 double EnergyCorrect(Double_t energy, Short_t cid)
 {
 
-    if (cid <= 0) return energy;
+    if (!doMCNonlinearity || cid <= 0 || cid > T_BLOCKS || energy <= 0) return energy;
 
     double factor = (nonlinConst[cid-1][0] + nonlinConst[cid-1][1]/sqrt(energy/1000.) + nonlinConst[cid-1][2]/(energy/1000.));
     if (fabs(factor-1.) > 0.1) return energy;

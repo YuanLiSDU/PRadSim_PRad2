@@ -323,10 +323,10 @@ void CalorimeterSD::EndOfEvent(G4HCofThisEvent *HCE)
         fTID[i] = aHit->GetTrackID();
         fPTID[i] = aHit->GetParentTrackID();
         fDID[i] = aHit->GetDetectorID();
-        fX[i] = aHit->GetInPos().x();
+        fX[i] = OutputCoordinates::X(aHit->GetInPos().x());
         fY[i] = aHit->GetInPos().y();
         fZ[i] = aHit->GetInPos().z() - targetCenterZ;
-        fVX[i] = aHit->GetVertexPos().x();
+        fVX[i] = OutputCoordinates::X(aHit->GetVertexPos().x());
         fVY[i] = aHit->GetVertexPos().y();
         fVZ[i] = aHit->GetVertexPos().z() - targetCenterZ;
         fMomentum[i] = aHit->GetInMom().mag();

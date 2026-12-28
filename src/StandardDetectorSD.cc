@@ -242,10 +242,10 @@ void StandardDetectorSD::EndOfEvent(G4HCofThisEvent *HCE)
         fTID[i] = aHit->GetTrackID();
         fPTID[i] = aHit->GetParentTrackID();
         fDID[i] = aHit->GetDetectorID();
-        fX[i] = aHit->GetInPos().x();
+        fX[i] = OutputCoordinates::X(aHit->GetInPos().x());
         fY[i] = aHit->GetInPos().y();
         fZ[i] = aHit->GetInPos().z() - targetCenterZ;
-        fXOut[i] = aHit->GetOutPos().x();
+        fXOut[i] = OutputCoordinates::X(aHit->GetOutPos().x());
         fYOut[i] = aHit->GetOutPos().y();
         fZOut[i] = aHit->GetOutPos().z() - targetCenterZ;
         fMomentum[i] = aHit->GetInMom().mag();
@@ -254,7 +254,7 @@ void StandardDetectorSD::EndOfEvent(G4HCofThisEvent *HCE)
         fTime[i] = aHit->GetTime();
         fEdep[i] = aHit->GetEdep();
         fTrackL[i] = aHit->GetTrackLength();
-        fVX[i] = aHit->GetVertexPos().x();
+        fVX[i] = OutputCoordinates::X(aHit->GetVertexPos().x());
         fVY[i] = aHit->GetVertexPos().y();
         fVZ[i] = aHit->GetVertexPos().z() - targetCenterZ;
     }

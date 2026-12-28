@@ -122,6 +122,11 @@ void Digitizer::loadModules(const Settings &settings)
     for (const auto &row : mapping) {
         const int index = row.at("mc_index");
         const std::string name = row.at("name");
+        // Array order is unchanged: index 576 is W1, not its X-mirrored neighbor W34.
+        if (row.at("viewer_index").get<int>() != index ||
+            std::abs(row.at("mc_x").get<double>() - row.at("viewer_x").get<double>()) > 1.0 ||
+            std::abs(row.at("mc_y").get<double>() - row.at("viewer_y").get<double>()) > 1.0)
+            throw std::runtime_error("Expected original module order and left-handed XY in MC mapping");
         auto &module = modules_.at(index);
         module.detector = pipeline_.hycal.module_by_name(name);
         if (!indices.insert(index).second || !module.detector ||

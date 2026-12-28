@@ -305,6 +305,7 @@ int run(Options options)
     const auto database = fs::absolute(options.output / "replay_database");
     prepareReplayDatabase(settings, database);
     fs::copy_file(bowl, options.output / "waveform_bowl.json");
+    fs::copy_file(settings.mapping, options.output / "mc_mapping.json");
     const Digitizer digitizer(settings, database);
 
     // Buffer one group of shards so each ROOT file has its own writer.
@@ -373,6 +374,8 @@ int run(Options options)
                     {"trigger_bits", prad2::TBIT_sum},
                     {"parameter_directory", settings.parameters.string()},
                     {"waveform_bowl_table", bowl.string()},
+                    {"module_order", "original G/W order; W1 at MC index 576"},
+                    {"module_position_frame", "left-handed XY"},
                     {"min_total_module_edep_MeV", options.minEnergy},
                     {"max_total_module_edep_MeV", std::isfinite(options.maxEnergy) ? Json(options.maxEnergy) : Json(nullptr)}
                     }.dump(2) << '\n';

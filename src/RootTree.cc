@@ -26,6 +26,8 @@ RootTree::RootTree(const char *filename)
 {
     fFile = new TFile(filename, "RECREATE");
     fTree = new TTree("T", "Simulation Results");
+    fTree->GetUserInfo()->Add(new TNamed("PositionFrame",
+        "left-handed positions (mm): X=-world_X, Y=world_Y, Z=world_Z-target_center_Z; angles remain Geant4"));
     fTree->GetUserInfo()->Add(new TNamed("PositionZFrame",
         "target-centered: z = world_z - target_center_z; unit mm"));
 }

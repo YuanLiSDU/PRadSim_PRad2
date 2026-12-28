@@ -111,7 +111,7 @@ void TrackingAction::PreUserTrackingAction(const G4Track *aTrack)
                 fPID[fN] = aTrack->GetParticleDefinition()->GetPDGEncoding();
                 fTID[fN] = aTrack->GetTrackID();
                 fPTID[fN] = aTrack->GetParentID();
-                fX[fN] = thePosition.x();
+                fX[fN] = OutputCoordinates::X(thePosition.x());
                 fY[fN] = thePosition.y();
                 fZ[fN] = thePosition.z() - OutputCoordinates::TargetCenterZ();
                 fProcessID[fN] = (int)theProcessType * 1000 + theProcessSubType;

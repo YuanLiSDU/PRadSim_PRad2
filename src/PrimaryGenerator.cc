@@ -250,7 +250,7 @@ void PrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
     anEvent->AddPrimaryVertex(vertexL);
 
     fPID[fN] = particleL->GetPDGcode();
-    fX[fN] = x;
+    fX[fN] = OutputCoordinates::X(x);
     fY[fN] = y;
     fZ[fN] = z - outputTargetZ;
     fE[fN] = e_l;
@@ -277,7 +277,7 @@ void PrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
         anEvent->AddPrimaryVertex(vertexL2);
 
         fPID[fN] = particleL2->GetPDGcode();
-        fX[fN] = x;
+        fX[fN] = OutputCoordinates::X(x);
         fY[fN] = y;
         fZ[fN] = z - outputTargetZ;
         fE[fN] = e_l2;
@@ -311,7 +311,7 @@ void PrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
         anEvent->AddPrimaryVertex(vertexH);
 
         fPID[fN] = particleH->GetPDGcode();
-        fX[fN] = x;
+        fX[fN] = OutputCoordinates::X(x);
         fY[fN] = y;
         fZ[fN] = z - outputTargetZ;
         fE[fN] = e_h;
@@ -488,7 +488,7 @@ void PRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
             anEvent->AddPrimaryVertex(vertexL);
 
             fPID[fN] = pid[i];
-            fX[fN] = x;
+            fX[fN] = OutputCoordinates::X(x);
             fY[fN] = y;
             fZ[fN] = z - outputTargetZ;
             fE[fN] = particleL->GetTotalEnergy();
@@ -532,7 +532,7 @@ void PRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
     anEvent->AddPrimaryVertex(vertexL);
 
     fPID[fN] = particleL->GetPDGcode();
-    fX[fN] = x;
+    fX[fN] = OutputCoordinates::X(x);
     fY[fN] = y;
     fZ[fN] = z - outputTargetZ;
     fE[fN] = e_l;
@@ -562,7 +562,7 @@ void PRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
         anEvent->AddPrimaryVertex(vertexH);
 
         fPID[fN] = particleH->GetPDGcode();
-        fX[fN] = x;
+        fX[fN] = OutputCoordinates::X(x);
         fY[fN] = y;
         fZ[fN] = z - outputTargetZ;
         fE[fN] = e_h;
@@ -585,7 +585,7 @@ void PRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
         anEvent->AddPrimaryVertex(vertexP);
 
         fPID[fN] = particleP->GetPDGcode();
-        fX[fN] = x;
+        fX[fN] = OutputCoordinates::X(x);
         fY[fN] = y;
         fZ[fN] = z - outputTargetZ;
         fE[fN] = e_p;
@@ -621,7 +621,7 @@ void PRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
             anEvent->AddPrimaryVertex(vertexA);
 
             fPID[fN] = particleA->GetPDGcode();
-            fX[fN] = x;
+            fX[fN] = OutputCoordinates::X(x);
             fY[fN] = y;
             fZ[fN] = z - outputTargetZ;
             fE[fN] = e_add;
@@ -807,7 +807,7 @@ void DRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
     anEvent->AddPrimaryVertex(vertexL);
 
     fPID[fN] = particleL->GetPDGcode();
-    fX[fN] = x;
+    fX[fN] = OutputCoordinates::X(x);
     fY[fN] = y;
     fZ[fN] = z - outputTargetZ;
     fE[fN] = e_l;
@@ -839,7 +839,7 @@ void DRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
         anEvent->AddPrimaryVertex(vertexH);
 
         fPID[fN] = particleH->GetPDGcode();
-        fX[fN] = x;
+        fX[fN] = OutputCoordinates::X(x);
         fY[fN] = y;
         fZ[fN] = z - outputTargetZ;
         fE[fN] = e_h;
@@ -869,7 +869,7 @@ void DRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
         anEvent->AddPrimaryVertex(vertexP);
 
         fPID[fN] = particleP->GetPDGcode();
-        fX[fN] = x;
+        fX[fN] = OutputCoordinates::X(x);
         fY[fN] = y;
         fZ[fN] = z - outputTargetZ;
         fE[fN] = e_p;
@@ -974,7 +974,7 @@ void DeuteronDisintegration::GeneratePrimaryVertex(G4Event *anEvent)
     anEvent->AddPrimaryVertex(vertexL);
 
     fPID[fN] = particleL->GetPDGcode();
-    fX[fN] = x;
+    fX[fN] = OutputCoordinates::X(x);
     fY[fN] = y;
     fZ[fN] = z - outputTargetZ;
     fE[fN] = e_l;
@@ -1032,7 +1032,7 @@ void DeuteronDisintegration::GeneratePrimaryVertex(G4Event *anEvent)
     anEvent->AddPrimaryVertex(vertexP);
 
     fPID[fN] = particleP->GetPDGcode();
-    fX[fN] = x;
+    fX[fN] = OutputCoordinates::X(x);
     fY[fN] = y;
     fZ[fN] = z - outputTargetZ;
     fE[fN] = e_p;
@@ -1058,7 +1058,7 @@ void DeuteronDisintegration::GeneratePrimaryVertex(G4Event *anEvent)
     anEvent->AddPrimaryVertex(vertexN);
 
     fPID[fN] = particleN->GetPDGcode();
-    fX[fN] = x;
+    fX[fN] = OutputCoordinates::X(x);
     fY[fN] = y;
     fZ[fN] = z - outputTargetZ;
     fE[fN] = e_n;
@@ -1169,7 +1169,7 @@ void CosmicsGenerator::GeneratePrimaryVertex(G4Event *anEvent)
     anEvent->AddPrimaryVertex(vertexL);
 
     fPID[fN] = particleL->GetPDGcode();
-    fX[fN] = x;
+    fX[fN] = OutputCoordinates::X(x);
     fY[fN] = y;
     fZ[fN] = z - outputTargetZ;
     fE[fN] = e_l;

@@ -6,6 +6,12 @@
 #include "G4VPhysicalVolume.hh"
 
 namespace OutputCoordinates {
+// ROOT positions use a left-handed frame; transport and input macros stay in Geant4.
+inline G4double X(G4double worldX)
+{
+    return -worldX;
+}
+
 // The target container is placed directly in the world in every geometry mode.
 inline G4double TargetCenterZ()
 {

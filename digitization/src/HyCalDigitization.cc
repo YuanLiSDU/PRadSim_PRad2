@@ -29,6 +29,10 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+#include <fstream>
+#include <sstream>
+#include <map>
+#include <stdexcept>
 
 Double_t asyGaussian(Double_t* x, Double_t* par)
 {
@@ -47,10 +51,38 @@ static TRandom2 *RandGen = new TRandom2();
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-bool SortForID(PRadHyCalModule* a, PRadHyCalModule* b){
-    return a->GetID() < b->GetID();
+namespace {
+std::vector<PRadHyCalModule *> OrderMCModules(const std::vector<PRadHyCalModule *> &modules)
+{
+    // MC arrays keep the original G/W file order; output X is already left-handed.
+    std::map<std::string, PRadHyCalModule *> byName;
+    for (auto *module : modules) {
+        if (!byName.emplace(module->GetName(), module).second)
+            throw std::runtime_error("Duplicate HyCal module " + module->GetName());
+    }
+    std::ifstream names("database/hycal_module.txt");
+    std::ifstream geometry("database/hycal_module_shuffled.dat");
+    if (!names || !geometry) throw std::runtime_error("Cannot read HyCal MC module order/geometry");
+    std::vector<PRadHyCalModule *> ordered;
+    std::string line, name, type;
+    while (std::getline(names, line)) {
+        std::istringstream row(line);
+        if (!(row >> name) || name[0] == '#') continue;
+        double sx, sy, sz, x, y, z, mcSx, mcSy, worldX, worldY;
+        if (!(row >> type >> sx >> sy >> sz >> x >> y >> z) ||
+            !(geometry >> mcSx >> mcSy >> worldX >> worldY))
+            throw std::runtime_error("Invalid HyCal module/geometry row " + name);
+        auto found = byName.find(name);
+        if (found == byName.end() || std::abs(-worldX - x) > 1.0 || std::abs(worldY - y) > 1.0)
+            throw std::runtime_error("HyCal MC module order/position mismatch at " + name);
+        ordered.push_back(found->second);
+        byName.erase(found);
+    }
+    if (ordered.size() != NModules || !byName.empty())
+        throw std::runtime_error("Expected 1728 HyCal modules in MC order");
+    return ordered;
 }
-
+}
 
 HyCalDigitization::HyCalDigitization(const std::string &abbrev, const std::string &path, double ebeam, int smearMode, int pedData) 
 : StandardDigiBase(abbrev), fDMethod(0), fBeamEnergy(ebeam), fSmearMode(smearMode), fPedData(pedData)
@@ -63,8 +95,7 @@ HyCalDigitization::HyCalDigitization(const std::string &abbrev, const std::strin
 
     fHyCal = new PRadHyCalSystem(path);
 
-    fModuleList = fHyCal->GetModuleList();
-    std::sort(fModuleList.begin(), fModuleList.end(), SortForID);
+    fModuleList = OrderMCModules(fHyCal->GetModuleList());
 
     if (fModuleList.size() != NModules)
         std::cout << "ERROR: number of modules do not match" << std::endl;

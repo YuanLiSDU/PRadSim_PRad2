@@ -125,10 +125,10 @@ G4bool StepRecordSD::ProcessHits(G4Step *aStep, G4TouchableHistory *)
     fPID.push_back(PID);
     fTID.push_back(TrackID);
     fPTID.push_back(ParentTrackID);
-    fX.push_back(InPos.x());
+    fX.push_back(OutputCoordinates::X(InPos.x()));
     fY.push_back(InPos.y());
     fZ.push_back(InPos.z() - fOutputTargetZ);
-    fXOut.push_back(OutPos.x());
+    fXOut.push_back(OutputCoordinates::X(OutPos.x()));
     fYOut.push_back(OutPos.y());
     fZOut.push_back(OutPos.z() - fOutputTargetZ);
     fMomentum.push_back(InMom.mag());
