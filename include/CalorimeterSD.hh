@@ -80,6 +80,7 @@ protected:
     double fTotalTrackL;
     double fModuleEdep[NModules];
     double fModuleTrackL[NModules];
+    double fModuleFirstTime[NModules] = {};
 
     ROOT::Math::Interpolator *fInterpolator;
 };

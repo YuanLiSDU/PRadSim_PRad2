@@ -40,6 +40,9 @@
 #include "G4Allocator.hh"
 #include "G4THitsCollection.hh"
 
+#include <algorithm>
+#include <limits>
+
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 class CalorimeterHit : public G4VHit
@@ -57,12 +60,15 @@ public:
 
     G4double GetEdep() const;
     G4double GetTrackLength() const;
+    G4double GetFirstTime() const { return fFirstTime; }
+    void AddTime(G4double time) { fFirstTime = std::min(time, fFirstTime); }
 
     inline void Add(G4double &de, G4double &dl);
 
 private:
     G4double fEdep;
     G4double fTrackLen;
+    G4double fFirstTime = std::numeric_limits<G4double>::infinity();
 };
 
 typedef G4THitsCollection<CalorimeterHit> CalorimeterHitsCollection;

@@ -7,6 +7,13 @@ This package is developed with [ROOT](https://root.cern.ch/) and [Geant4](http:/
 
 The digitization part also depends on the [EVIO](https://coda.jlab.org/drupal/content/event-io-evio) package and [PRadAnalyzer](https://github.com/JeffersonLab/PRadAnalyzer) package.
 
+### HyCal waveform digitization
+
+The [HyCal waveform digitizer](hycal-digitize-raw/README.md) converts
+PRadSim events to PRad2 raw ROOT files with simulated ADC samples. Build it
+against a separate `prad2evviewer` checkout. The existing EVIO digitization
+program is available in `digitization/`.
+
 ### Authors:
 Chao Peng, Mexime Levillain, Chao Gu
 
