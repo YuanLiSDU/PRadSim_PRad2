@@ -63,6 +63,8 @@
 #include "G4Sphere.hh"
 #include "G4SubtractionSolid.hh"
 #include "G4Tubs.hh"
+#include "G4Trd.hh"
+#include "G4Exception.hh"
 #include "G4UnionSolid.hh"
 #include "G4UserLimits.hh"
 #include "G4VPhysicalVolume.hh"
@@ -83,23 +85,41 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+namespace {
+// Fixed PRad2 survey reference for the downstream apparatus, independent of the target.
+const G4double BeamlineReferenceZ = 0.0 * mm;
+const G4double HyCalCrystalFrontZ = BeamlineReferenceZ + 6225.522 * mm;
+const G4double X17TargetToHyCal = 7506.464 * mm;
+}
+
 DetectorConstruction::DetectorConstruction(G4String conf) : G4VUserDetectorConstruction(), fConfig(conf)
 {
-    if (fConfig != "prad" && fConfig != "drad" && fConfig != "test")
-        fConfig = "prad";
-
     fVisAtts.clear();
+    SetConfig(conf);
+    detectorMessenger = new DetectorMessenger(this);
+}
+
+void DetectorConstruction::SetConfig(G4String conf)
+{
+    if (conf == "prad2") conf = "prad";
+    if (conf != "prad" && conf != "x17" && conf != "drad" && conf != "test") {
+        G4Exception("DetectorConstruction::SetConfig", "InvalidConfiguration",
+                    FatalException, "Expected prad2 (or prad), x17, drad, or test.");
+        return;
+    }
+    fConfig = conf;
 
     fWorldSizeXY = 150.0 * cm;
-    fWorldSizeZ = 600.0 * cm;
+    fWorldSizeZ = 900.0 * cm; // Enclose the translated downstream beam pipe.
 
-    fTargetCenter = -300.0 * cm + 89.0 * mm; // PRad survey
+    // Preserve X17's original flight distance in the common PRad2 coordinate frame.
+    fTargetCenter = (fConfig == "x17") ? HyCalCrystalFrontZ - X17TargetToHyCal : BeamlineReferenceZ;
     fTargetR = 25.0 * mm;
     fTargetHalfL = 20.0 * mm;
     fTargetMat = "D2Gas";
     fTargetDensityRatio = 1.0;
 
-    ScintillatorHouseCenter = fTargetCenter + 308.38 * mm;
+    ScintillatorHouseCenter = BeamlineReferenceZ + 308.38 * mm;
 
     fRecoilDetNSeg = 20;
     fRecoilDetCenter = fTargetCenter;
@@ -108,17 +128,21 @@ DetectorConstruction::DetectorConstruction(G4String conf) : G4VUserDetectorConst
     fRecoilDetL1Thickness = 200 * um;
     fRecoilDetL2Thickness = 300 * um;
 
-    fDownChamberCenter = fTargetCenter + 74.0 * mm + 71.0 * cm / 2.0;
-    fVacBoxCenter = fTargetCenter + 74.0 * mm + 71.0 * cm + 425.17 * cm / 2.0;
+    fDownChamberCenter = BeamlineReferenceZ + 74.0 * mm + 71.0 * cm / 2.0;
+    fVacBoxCenter = BeamlineReferenceZ + 74.0 * mm + 71.0 * cm + 425.17 * cm / 2.0;
 
-    fGEMCenter[0] =  5407. * mm + fTargetCenter;
-    fGEMCenter[1] =  5807. * mm + fTargetCenter;
+    fGEMCenter[0] = BeamlineReferenceZ + 5407. * mm;
+    fGEMCenter[1] = BeamlineReferenceZ + 5807. * mm;
 
-    fSciPlaneCenter = 262.5 * cm;
+    fSciPlaneCenter = 5536.0 * mm;
 
-    fCrystalSurf = 6225.522 * mm + fTargetCenter;
+    fCrystalSurf = HyCalCrystalFrontZ;
 
     fExtDensityRatio = 1.0;
+
+    fSciVirtualSDOn = false;
+    fTubeOption = "CFRPTube_PRadWin";
+    fUseShielding = false;
 
     if (fConfig == "drad") {
         fTargetSDOn = false;
@@ -135,14 +159,12 @@ DetectorConstruction::DetectorConstruction(G4String conf) : G4VUserDetectorConst
         fSciPlaneSDOn = false;
         fHyCalSDOn = true;
         fVirtualSDOn = true;
-        fSciDetectorSDOn = true;
+        fSciDetectorSDOn = (fConfig == "prad");
         fSciVirtualSDOn = false;
     }
 
     fAttenuationLG = 0.0;
     fReflectanceLG = 1.0;
-
-    detectorMessenger = new DetectorMessenger(this);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -154,8 +176,29 @@ DetectorConstruction::~DetectorConstruction()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+void DetectorConstruction::SetTubeOption(G4String value)
+{
+    fTubeOption = value;
+}
+
+void DetectorConstruction::SetUseShielding(G4bool value)
+{
+    fUseShielding = value;
+}
+
 G4VPhysicalVolume *DetectorConstruction::Construct()
 {
+    const auto outputPrecision = G4cout.precision(12);
+    G4cout << "Geometry configuration: " << fConfig
+           << "; target z = " << fTargetCenter / mm << " mm"
+           << "; GEM z = " << fGEMCenter[0] / mm << ", " << fGEMCenter[1] / mm
+           << " mm; HyCal crystal front z = " << fCrystalSurf / mm
+           << " mm; target-to-HyCal = " << (fCrystalSurf - fTargetCenter) / mm << " mm" << G4endl;
+    if (fConfig == "x17")
+        G4cout << "X17 tube: " << fTubeOption << "; GEM shielding: " << fUseShielding << G4endl;
+
+    G4cout.precision(outputPrecision);
+
     // Define materials
     DefineMaterials();
 
@@ -217,11 +260,11 @@ void DetectorConstruction::DefineMaterials()
     G4Element *Ta = pNM->FindOrBuildElement(z = 73);
     G4Element *W  = pNM->FindOrBuildElement(z = 74);
     G4Element *Pb = pNM->FindOrBuildElement(z = 82);
-    
-    
+
+
     //G4Material* H2LiquidG4 = pNM->FindOrBuildMaterial("G4_lH2", false, false);
     //G4cout<<H2Liquid->GetName()<<" "<<H2Liquid->GetDensity()<<" "<<H2Liquid->GetTemperature()<<" "<<H2Liquid->GetPressure()<<" "<<H2Liquid->GetRadlen()<<" "<<H2Liquid->GetNumberOfElements()<<G4endl;
-    
+
 
     // Define isotopes
     G4Isotope *H2 = new G4Isotope("H2", z = 1, n = 2, a = 2.0141 * g / mole);
@@ -256,7 +299,7 @@ void DetectorConstruction::DefineMaterials()
     CarbonTarget->AddElement(C, natoms = 1);
     fVisAtts[CarbonTarget->GetName()] = new G4VisAttributes(G4Colour::Gray());
     fVisAtts[CarbonTarget->GetName()]->SetForceSolid(true);
-    
+
     // Hydrogen liquid
     G4Material *H2Liquid = new G4Material("H2Liquid", density = fTargetDensityRatio * 70.80 * mg / cm3, ncomponents = 1, kStateLiquid, 20.0 * kelvin, fTargetDensityRatio * 1.135 * atmosphere);
     H2Liquid->AddElement(H, natoms = 2);
@@ -320,12 +363,12 @@ void DetectorConstruction::DefineMaterials()
     Aluminum->AddElement(Al, natoms = 1);
     fVisAtts[Aluminum->GetName()] = new G4VisAttributes(G4Colour::Grey());
     fVisAtts[Aluminum->GetName()]->SetForceSolid(true);
-    
+
     //Tantalum
-    G4Material *Tantalum = new G4Material("Tantalum", density = fExtDensityRatio * 16.65 * g / cm3, ncomponents = 1);
+    G4Material *Tantalum = new G4Material("Tantalum", density = fTargetDensityRatio * 16.65 * g / cm3, ncomponents = 1);
     Tantalum->AddElement(Ta, natoms = 1);
     fVisAtts[Tantalum->GetName()] = new G4VisAttributes(G4Colour::Red());
-    
+
     // Tedlar
     G4Material *Tedlar = new G4Material("Tedlar", density = 1.545 * g / cm3, ncomponents = 3);
     Tedlar->AddElement(H, natoms = 3);
@@ -464,6 +507,26 @@ void DetectorConstruction::DefineMaterials()
     VirtualDetM->AddElement(H, fractionmass = 1.0);
     fVisAtts[VirtualDetM->GetName()] = new G4VisAttributes(G4Colour::Cyan());
 
+    //polymethacrylimide(PMI), Rohacell
+    G4Material *PMI = new G4Material("PMI", density = 0.110 * g / cm3, ncomponents = 4);
+    PMI->AddElement(C, natoms = 4);
+    PMI->AddElement(H, natoms = 7);
+    PMI->AddElement(N, natoms = 1);
+    PMI->AddElement(O, natoms = 1);
+    fVisAtts[PMI->GetName()] = new G4VisAttributes(G4Colour::Green());
+    fVisAtts[PMI->GetName()]->SetForceSolid(true);
+
+
+    // Carbon fiber reinforced polymer (CFRP)
+    G4Material *CFRP = new G4Material("CFRP", density = 1.52 * g / cm3, ncomponents = 4);
+    CFRP->AddElement(C, fractionmass = 0.90);
+    CFRP->AddElement(H, fractionmass = 0.02);
+    CFRP->AddElement(O, fractionmass = 0.04);
+    CFRP->AddElement(N, fractionmass = 0.04);
+    fVisAtts[CFRP->GetName()] = new G4VisAttributes(G4Colour::Gray());
+    fVisAtts[CFRP->GetName()]->SetForceSolid(true);
+
+
     // Print out material table
     G4cout << *(G4Material::GetMaterialTable()) << G4endl;
 }
@@ -550,7 +613,7 @@ G4VPhysicalVolume *DetectorConstruction::DefinePRadVolumes()
     G4double UCollimatorHalfL = 11.8 * 2.54 / 2.0 * cm;
     G4double UCollimatorOR = 3.9 * 2.54 / 2.0 * cm;
     G4double UCollimatorIR = 12.7 * mm / 2.0;
-    G4double UCollimatorCenter = fTargetCenter - 2.03 * m + UCollimatorHalfL;
+    G4double UCollimatorCenter = fTargetCenter - ((fConfig == "x17") ? 75.773 * cm : 2.03 * m) + UCollimatorHalfL;
     G4VSolid *solidUCollimator = new G4Tubs("UCollimatorS", UCollimatorIR, UCollimatorOR, UCollimatorHalfL, 0, twopi);
     G4LogicalVolume *logicUCollimator = new G4LogicalVolume(solidUCollimator, UCollimatorM, "UCollimatorLV");
     new G4PVPlacement(0, G4ThreeVector(0, 0, UCollimatorCenter), logicUCollimator, "Upstream Collimator", logicWorld, false, 0);
@@ -559,7 +622,7 @@ G4VPhysicalVolume *DetectorConstruction::DefinePRadVolumes()
     // Dimension from PRad target drawings and PRad beam line drawings
     G4double UBeamPipeIR = 1.87 * 2.54 / 2.0 * cm;
     G4double UBeamPipeOR = 2.0 * 2.54 / 2.0 * cm;
-    G4double UBeamPipeHalfL = 0.79 * m;
+    G4double UBeamPipeHalfL = (fConfig == "x17") ? 0.79 * m - 63.6165 * cm : 0.79 * m;
     G4double UBeamPipeOffset = 0.105 * m;
     G4double UBeamPipeCenter = fTargetCenter - UBeamPipeOffset - UBeamPipeHalfL - 4 * cm; // subtract 4cm for target length
     G4VSolid *solidUBeamPipe = new G4Tubs("UBeamPipeS", UBeamPipeIR, UBeamPipeOR, UBeamPipeHalfL, 0, 2 * pi);
@@ -568,60 +631,57 @@ G4VPhysicalVolume *DetectorConstruction::DefinePRadVolumes()
 
     AddVaccumBox(logicWorld);
 
-    //PRad Housing
-    //imported from CAD
-    auto HOUSING = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/PRad_Housing.stl");
-	HOUSING->SetScale(1);											
-	HOUSING->SetOffset(0, 0, 0);										
-    G4LogicalVolume *logicalHOUSING = new G4LogicalVolume(HOUSING->GetSolid(), HouseM, "HOUSING_LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, ScintillatorHouseCenter), logicalHOUSING, "HOUSING", logicWorld, false, 0);
+    if (fConfig == "prad") {
+        //PRad Housing
+        //imported from CAD
+        auto HOUSING = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/PRad_Housing.stl");
+        HOUSING->SetScale(1);
+        HOUSING->SetOffset(0, 0, 0);
+        G4LogicalVolume *logicalHOUSING = new G4LogicalVolume(HOUSING->GetSolid(), HouseM, "HOUSING_LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, ScintillatorHouseCenter), logicalHOUSING, "HOUSING", logicWorld, false, 0);
 
-    G4double SciPlaneHalfX = 32.5*mm;
-    G4double SciPlaneHalfY = 50.*mm;
-    G4double SciPlaneHalfZ = 1.5*mm;
-    G4double HorizontalCenter = fTargetCenter + 304.880 * mm;
-    G4double VerticalCenter = fTargetCenter + 311.880 * mm;
-    G4double SciPlaneHoleXY = 40.*mm;
-    G4double shiftX = 0. * mm, shiftY = 0. * mm;
+        G4double SciPlaneHalfX = 32.5*mm;
+        G4double SciPlaneHalfY = 50.*mm;
+        G4double SciPlaneHalfZ = 1.5*mm;
+        G4double HorizontalCenter = BeamlineReferenceZ + 304.880 * mm;
+        G4double VerticalCenter = BeamlineReferenceZ + 311.880 * mm;
+        G4double SciPlaneHoleXY = 40.*mm;
+        G4double shiftX = 0. * mm, shiftY = 0. * mm;
 
-    G4Box *SolidSciPlane1 = new G4Box("SciPlane1S", SciPlaneHalfX, SciPlaneHalfY,SciPlaneHalfZ);
-    G4LogicalVolume * logicSciPlane1 = new G4LogicalVolume(SolidSciPlane1, ScintillatorM, "ScintillatorLV1");
-    new G4PVPlacement(0, G4ThreeVector(0.5*SciPlaneHoleXY+SciPlaneHalfX + shiftX, 0 + shiftY, HorizontalCenter), logicSciPlane1, "Scintillator", logicWorld, false, 0);
-    G4Box *SolidSciPlane2 = new G4Box("SciPlane2S", SciPlaneHalfX, SciPlaneHalfY,SciPlaneHalfZ);
-    G4LogicalVolume * logicSciPlane2 = new G4LogicalVolume(SolidSciPlane2, ScintillatorM, "ScintillatorLV2");
-    new G4PVPlacement(0, G4ThreeVector(-0.5*SciPlaneHoleXY-SciPlaneHalfX + shiftX, 0 + shiftY, HorizontalCenter), logicSciPlane2, "Scintillator", logicWorld, false, 0);
-    G4Box *SolidSciPlane3 = new G4Box("SciPlane3S", SciPlaneHalfY, SciPlaneHalfX,SciPlaneHalfZ);
-    G4LogicalVolume * logicSciPlane3 = new G4LogicalVolume(SolidSciPlane3, ScintillatorM, "ScintillatorLV3");
-    new G4PVPlacement(0, G4ThreeVector(0 + shiftX, 0.5*SciPlaneHoleXY+SciPlaneHalfX + shiftY, VerticalCenter), logicSciPlane3, "Scintillator", logicWorld, false, 0);
-    G4Box *SolidSciPlane4 = new G4Box("SciPlane4S", SciPlaneHalfY, SciPlaneHalfX,SciPlaneHalfZ);
-    G4LogicalVolume * logicSciPlane4 = new G4LogicalVolume(SolidSciPlane4, ScintillatorM, "ScintillatorLV4");
-    new G4PVPlacement(0, G4ThreeVector(0 + shiftX, -0.5*SciPlaneHoleXY-SciPlaneHalfX + shiftY, VerticalCenter), logicSciPlane4, "Scintillator", logicWorld, false, 0);
-    
-    G4Box *SolidSciVD1 = new G4Box("SciVD1S", SciPlaneHalfX, SciPlaneHalfY,0.001*mm);
-    G4LogicalVolume * logicSciVD1 = new G4LogicalVolume(SolidSciVD1, VirtualDetM, "SciVDLV1");
-    new G4PVPlacement(0, G4ThreeVector(0.5*SciPlaneHoleXY+SciPlaneHalfX + shiftX, 0 + shiftY, HorizontalCenter - SciPlaneHalfZ - 0.005*mm), logicSciVD1, "SciVD", logicWorld, false, 0);
-    G4Box *SolidSciVD2 = new G4Box("SciVD2S", SciPlaneHalfX, SciPlaneHalfY,0.001*mm);
-    G4LogicalVolume * logicSciVD2 = new G4LogicalVolume(SolidSciVD2, VirtualDetM, "SciVDLV2");
-    new G4PVPlacement(0, G4ThreeVector(-0.5*SciPlaneHoleXY-SciPlaneHalfX + shiftX, 0 + shiftY, HorizontalCenter - SciPlaneHalfZ - 0.005*mm), logicSciVD2, "SciVD", logicWorld, false, 0);
-    G4Box *SolidSciVD3 = new G4Box("SciVD3S", SciPlaneHalfY, SciPlaneHalfX,0.001*mm);
-    G4LogicalVolume * logicSciVD3 = new G4LogicalVolume(SolidSciVD3, VirtualDetM, "SciVDLV3");
-    new G4PVPlacement(0, G4ThreeVector(0 + shiftX, 0.5*SciPlaneHoleXY+SciPlaneHalfX + shiftY, VerticalCenter - SciPlaneHalfZ - 0.005*mm), logicSciVD3, "SciVD", logicWorld, false, 0);
-    G4Box *SolidSciVD4 = new G4Box("SciVD4S", SciPlaneHalfY, SciPlaneHalfX,0.001*mm);
-    G4LogicalVolume * logicSciVD4 = new G4LogicalVolume(SolidSciVD4, VirtualDetM, "SciVDLV4");
-    new G4PVPlacement(0, G4ThreeVector(0 + shiftX, -0.5*SciPlaneHoleXY-SciPlaneHalfX + shiftY, VerticalCenter - SciPlaneHalfZ - 0.005*mm), logicSciVD4, "SciVD", logicWorld, false, 0);
+        G4Box *SolidSciPlane1 = new G4Box("SciPlane1S", SciPlaneHalfX, SciPlaneHalfY,SciPlaneHalfZ);
+        G4LogicalVolume * logicSciPlane1 = new G4LogicalVolume(SolidSciPlane1, ScintillatorM, "ScintillatorLV1");
+        new G4PVPlacement(0, G4ThreeVector(0.5*SciPlaneHoleXY+SciPlaneHalfX + shiftX, 0 + shiftY, HorizontalCenter), logicSciPlane1, "Scintillator", logicWorld, false, 0);
+        G4Box *SolidSciPlane2 = new G4Box("SciPlane2S", SciPlaneHalfX, SciPlaneHalfY,SciPlaneHalfZ);
+        G4LogicalVolume * logicSciPlane2 = new G4LogicalVolume(SolidSciPlane2, ScintillatorM, "ScintillatorLV2");
+        new G4PVPlacement(0, G4ThreeVector(-0.5*SciPlaneHoleXY-SciPlaneHalfX + shiftX, 0 + shiftY, HorizontalCenter), logicSciPlane2, "Scintillator", logicWorld, false, 0);
+        G4Box *SolidSciPlane3 = new G4Box("SciPlane3S", SciPlaneHalfY, SciPlaneHalfX,SciPlaneHalfZ);
+        G4LogicalVolume * logicSciPlane3 = new G4LogicalVolume(SolidSciPlane3, ScintillatorM, "ScintillatorLV3");
+        new G4PVPlacement(0, G4ThreeVector(0 + shiftX, 0.5*SciPlaneHoleXY+SciPlaneHalfX + shiftY, VerticalCenter), logicSciPlane3, "Scintillator", logicWorld, false, 0);
+        G4Box *SolidSciPlane4 = new G4Box("SciPlane4S", SciPlaneHalfY, SciPlaneHalfX,SciPlaneHalfZ);
+        G4LogicalVolume * logicSciPlane4 = new G4LogicalVolume(SolidSciPlane4, ScintillatorM, "ScintillatorLV4");
+        new G4PVPlacement(0, G4ThreeVector(0 + shiftX, -0.5*SciPlaneHoleXY-SciPlaneHalfX + shiftY, VerticalCenter), logicSciPlane4, "Scintillator", logicWorld, false, 0);
 
-    // Center of two GEM should be at -3000.0 + 89.0 + (5226.16 + 5186.45) / 2 + 4.6525 = 2299.9575 mm // (5226.16 + 5186.45) / 2 from Weizhi
-    //fGEMCenter[0] = 229.99575 * cm;
-    //AddGEM(logicWorld, 0, false);
+        G4Box *SolidSciVD1 = new G4Box("SciVD1S", SciPlaneHalfX, SciPlaneHalfY,0.001*mm);
+        G4LogicalVolume * logicSciVD1 = new G4LogicalVolume(SolidSciVD1, VirtualDetM, "SciVDLV1");
+        new G4PVPlacement(0, G4ThreeVector(0.5*SciPlaneHoleXY+SciPlaneHalfX + shiftX, 0 + shiftY, HorizontalCenter - SciPlaneHalfZ - 0.005*mm), logicSciVD1, "SciVD", logicWorld, false, 0);
+        G4Box *SolidSciVD2 = new G4Box("SciVD2S", SciPlaneHalfX, SciPlaneHalfY,0.001*mm);
+        G4LogicalVolume * logicSciVD2 = new G4LogicalVolume(SolidSciVD2, VirtualDetM, "SciVDLV2");
+        new G4PVPlacement(0, G4ThreeVector(-0.5*SciPlaneHoleXY-SciPlaneHalfX + shiftX, 0 + shiftY, HorizontalCenter - SciPlaneHalfZ - 0.005*mm), logicSciVD2, "SciVD", logicWorld, false, 0);
+        G4Box *SolidSciVD3 = new G4Box("SciVD3S", SciPlaneHalfY, SciPlaneHalfX,0.001*mm);
+        G4LogicalVolume * logicSciVD3 = new G4LogicalVolume(SolidSciVD3, VirtualDetM, "SciVDLV3");
+        new G4PVPlacement(0, G4ThreeVector(0 + shiftX, 0.5*SciPlaneHoleXY+SciPlaneHalfX + shiftY, VerticalCenter - SciPlaneHalfZ - 0.005*mm), logicSciVD3, "SciVD", logicWorld, false, 0);
+        G4Box *SolidSciVD4 = new G4Box("SciVD4S", SciPlaneHalfY, SciPlaneHalfX,0.001*mm);
+        G4LogicalVolume * logicSciVD4 = new G4LogicalVolume(SolidSciVD4, VirtualDetM, "SciVDLV4");
+        new G4PVPlacement(0, G4ThreeVector(0 + shiftX, -0.5*SciPlaneHoleXY-SciPlaneHalfX + shiftY, VerticalCenter - SciPlaneHalfZ - 0.005*mm), logicSciVD4, "SciVD", logicWorld, false, 0);
 
+    }
+
+    // GEM and HyCal retain their fixed PRad2 survey coordinates in both modes.
     AddGEM(logicWorld, 0, false);
     AddGEM(logicWorld, 1, false);
-    
-    // The crystal surface should be at -3000.0 + 89.0 + 5646.15 = 2735.15 mm // 5646.15 from Weizhi
-    //fCrystalSurf = 273.515 * cm; // Surface of the PWO
-    
+
     AddHyCal(logicWorld);
-    
+
     // Virtual Detector
     /*G4double VirtualDetR = 100.0 * cm;
     G4double VirtualDetZ = 0.1 * mm;
@@ -665,6 +725,7 @@ void DetectorConstruction::DefinePRadSDs()
 
     if (fHyCalSDOn) {
         CalorimeterSD *HyCalSD = new CalorimeterSD("HyCalSD", "HC", "database/pwo_attenuation.dat");
+        HyCalSD->SetCrystalFrontZ(fCrystalSurf);
         HyCalSD->SetAttenuationLG(fAttenuationLG);
         G4SDManager::GetSDMpointer()->AddNewDetector(HyCalSD);
 
@@ -673,7 +734,7 @@ void DetectorConstruction::DefinePRadSDs()
 
         for (int i = 0; i < 576; i++)
             SetSensitiveDetector(Form("PbGlassAbsorber%04dLV", i), HyCalSD);
-        
+
     }
 
     if (fSciDetectorSDOn) {
@@ -695,7 +756,7 @@ void DetectorConstruction::DefinePRadSDs()
         G4SDManager::GetSDMpointer()->AddNewDetector(VirtualSD);
         SetSensitiveDetector("VirtualDetLV", VirtualSD);
     }
-    
+
     if (fSciVirtualSDOn){
         StandardDetectorSD *SciVirtualSD = new StandardDetectorSD("SciVirtualSD", "SciVD");
         G4SDManager::GetSDMpointer()->AddNewDetector(SciVirtualSD);
@@ -856,6 +917,7 @@ void DetectorConstruction::DefineDRadSDs()
 
     if (fHyCalSDOn) {
         CalorimeterSD *HyCalSD = new CalorimeterSD("HyCalSD", "HC", "database/pwo_attenuation.dat");
+        HyCalSD->SetCrystalFrontZ(fCrystalSurf);
         HyCalSD->SetAttenuationLG(fAttenuationLG);
         G4SDManager::GetSDMpointer()->AddNewDetector(HyCalSD);
 
@@ -958,40 +1020,49 @@ void DetectorConstruction::AddVaccumBox(G4LogicalVolume *mother)
     G4Material *WindowAndTubeM2 = G4Material::GetMaterial("SSteel");
     G4Material *WindowAndTubeM3 = G4Material::GetMaterial("Viton");
 
-    // Target chamber
-    // For now, only built the downstream chamber with window
-    // The downstream chamber window should locate at -3000.0 + 89.0 + 74.0  = -2837.0 mm
-    // The length of the downstream chamber is 381.7 mm
-    // The total length of the downstream chamber and the tube in total is 710.0 mm
-    // Here the downstream chamber and the tube are built together to be the new downstream chamber.
-    // So the center of this geometry should be at -2837.0 + 710.0 / 2 = -2482.0 mm
-    fDownChamberCenter = fTargetCenter + 74.0 * mm + 71.0 * cm / 2.0 + 89.3 * mm / 2.;
-    G4double DownChamberHalfL = 71.0 / 2.0 * cm + 89.3 * mm / 2.;
-    G4double DownChamberUR = 8.00 * cm;
+    if (fConfig == "x17") {
+        const G4double chamberStart = fTargetCenter + 521.865 * mm;
+        const G4double chamberEnd = BeamlineReferenceZ + 5125. * mm - 4251.7 * mm;
+        if (chamberStart >= chamberEnd) {
+            G4Exception("DetectorConstruction::AddVaccumBox", "InvalidTargetPosition",
+                        FatalException, "X17 target chamber must start upstream of the vacuum tank.");
+        }
+        const G4double halfLength = (chamberEnd - chamberStart) / 2.;
+        fDownChamberCenter = (chamberStart + chamberEnd) / 2.;
+        G4VSolid *solid = new G4Tubs("DownstreamChamberS", 17.30 * cm, 17.78 * cm,
+                                    halfLength, 0, twopi);
+        G4LogicalVolume *logical = new G4LogicalVolume(solid, ChamberM, "DownstreamChamberLV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, fDownChamberCenter), logical,
+                          "Downstream Chamber", mother, false, 0);
+    } else {
+        // PRad2 downstream chamber starts 74 mm after the reference target center.
+        fDownChamberCenter = BeamlineReferenceZ + 74.0 * mm + 71.0 * cm / 2.0 + 89.3 * mm / 2.;
+        G4double DownChamberHalfL = 71.0 / 2.0 * cm + 89.3 * mm / 2.;
+        G4double DownChamberUR = 8.00 * cm;
 
-    // Downstream chamber
-    G4double rInnerDC[] = {7.56 * cm, 7.56 * cm, 7.56 * cm, 7.56 * cm, 17.30 * cm, 17.30 * cm};
-    G4double rOuterDC[] = {8.00 * cm, 8.00 * cm, 17.78 * cm, 17.78 * cm, 17.78 * cm, 17.78 * cm};
-    G4double zPlaneDC[] = {0, 32.83 * cm, 32.83 * cm, 35.37 * cm, 35.37 * cm, 71.00 * cm + 89.3 * mm};
-    G4VSolid *solidDownChamber = new G4Polycone("DownstreamChamberS", 0, twopi, 6, zPlaneDC, rInnerDC, rOuterDC);
-    //G4LogicalVolume *logicDownChamber = new G4LogicalVolume(solidDownChamber, ChamberM, "DownstreamChamberLV");
-    G4Tubs *scintillatorTube = new G4Tubs("sTube", 0, 30.*cm, 92.2*mm*0.5+0.1*mm, 0, twopi);
-    G4SubtractionSolid *solidDownChamber2 = new G4SubtractionSolid("DownstreamChamberS1", solidDownChamber, scintillatorTube, 0, G4ThreeVector(0, 0, ScintillatorHouseCenter-fDownChamberCenter+DownChamberHalfL -0.35*mm));
-    G4LogicalVolume *logicDownChamber = new G4LogicalVolume(solidDownChamber2, ChamberM, "DownstreamChamberLV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, fDownChamberCenter - DownChamberHalfL), logicDownChamber, "Downstream Chamber", mother, false, 0);
+        // Downstream chamber
+        G4double rInnerDC[] = {7.56 * cm, 7.56 * cm, 7.56 * cm, 7.56 * cm, 17.30 * cm, 17.30 * cm};
+        G4double rOuterDC[] = {8.00 * cm, 8.00 * cm, 17.78 * cm, 17.78 * cm, 17.78 * cm, 17.78 * cm};
+        G4double zPlaneDC[] = {0, 32.83 * cm, 32.83 * cm, 35.37 * cm, 35.37 * cm, 71.00 * cm + 89.3 * mm};
+        G4VSolid *solidDownChamber = new G4Polycone("DownstreamChamberS", 0, twopi, 6, zPlaneDC, rInnerDC, rOuterDC);
+        G4Tubs *scintillatorTube = new G4Tubs("sTube", 0, 30.*cm, 92.2*mm*0.5+0.1*mm, 0, twopi);
+        G4SubtractionSolid *solidDownChamber2 = new G4SubtractionSolid("DownstreamChamberS1", solidDownChamber, scintillatorTube, 0, G4ThreeVector(0, 0, ScintillatorHouseCenter-fDownChamberCenter+DownChamberHalfL -0.35*mm));
+        G4LogicalVolume *logicDownChamber = new G4LogicalVolume(solidDownChamber2, ChamberM, "DownstreamChamberLV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, fDownChamberCenter - DownChamberHalfL), logicDownChamber, "Downstream Chamber", mother, false, 0);
 
-    // Downstream chamber window
-    G4double DownChamberApertureR = 22.8 * mm;
-    G4double DownChamberWinThickness = 7.5 * um;
-    G4Tubs *solidDownChamberWin = new G4Tubs("DownstreamChamberWindowS", DownChamberApertureR, DownChamberUR, DownChamberWinThickness / 2.0, 0, twopi);
-    G4LogicalVolume *logicDownChamberWin = new G4LogicalVolume(solidDownChamberWin, ChamberWindowM, "DownstreamChamberWindowLV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, fDownChamberCenter - DownChamberHalfL - DownChamberWinThickness / 2.0), logicDownChamberWin, "Downstream Chamber Window", mother, false, 0);
+        // Downstream chamber window
+        G4double DownChamberApertureR = 22.8 * mm;
+        G4double DownChamberWinThickness = 7.5 * um;
+        G4Tubs *solidDownChamberWin = new G4Tubs("DownstreamChamberWindowS", DownChamberApertureR, DownChamberUR, DownChamberWinThickness / 2.0, 0, twopi);
+        G4LogicalVolume *logicDownChamberWin = new G4LogicalVolume(solidDownChamberWin, ChamberWindowM, "DownstreamChamberWindowLV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, fDownChamberCenter - DownChamberHalfL - DownChamberWinThickness / 2.0), logicDownChamberWin, "Downstream Chamber Window", mother, false, 0);
+
+    }
 
     // Vacuum box
     // The length of the vacuum box is 4251.7 mm
-    fVacBoxCenter = fTargetCenter + 5125. * mm - 425.17 * cm / 2.0;
+    fVacBoxCenter = BeamlineReferenceZ + 5125. * mm - 425.17 * cm / 2.0;
     G4double VacBoxHalfL = 425.17 * cm / 2.0;
-    G4double VacBoxMaxR = 78.11 * cm;
     G4double rInner2[] = {17.30 * cm, 17.30 * cm, 50.17 * cm, 50.17 * cm, 78.11 * cm, 78.11 * cm};
     G4double rOuter2[] = {17.78 * cm, 17.78 * cm, 50.80 * cm, 50.80 * cm, 78.74 * cm, 78.74 * cm};
     G4double zPlane2[] = {0, 6.8 * cm, 17.6 * cm, 215.3 * cm, 229.5 * cm, 425.17 * cm};
@@ -999,154 +1070,269 @@ void DetectorConstruction::AddVaccumBox(G4LogicalVolume *mother)
     G4LogicalVolume *logicVacBox = new G4LogicalVolume(solidVacBox, VacuumBoxM, "VacuumBoxLV");
     new G4PVPlacement(0, G4ThreeVector(0, 0, fVacBoxCenter - VacBoxHalfL), logicVacBox, "Vacuum Box", mother, false, 0);
 
-    // Vacuum Tube
-    //dimension from Bob and Eugene
-    G4double VacTubeOR = 1.375 * 2.54 * cm * 0.5;
-    G4double VacTubeIR = VacTubeOR - 0.035 * 2.54 * cm;
-    G4double VacTubeL = 2387.6 * mm;
-    G4VSolid *solidVacTube = new G4Tubs("VacuumTubeS", VacTubeIR, VacTubeOR, VacTubeL / 2.0, 0, twopi);
-    G4LogicalVolume *logicVacTube = new G4LogicalVolume(solidVacTube, VacuumTubeM, "VacuumTubeLV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, fTargetCenter + 6469.06 * mm), logicVacTube, "Vacuum Tube", mother, false, 0);
+    if (fConfig == "x17") {
+        const G4double move = -1280. * mm;
+        auto Window9 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid008.stl");//window adapter, aluminum
+        Window9->SetScale(1);
+        Window9->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow9 = new G4LogicalVolume(Window9->GetSolid(), WindowAndTubeM1, "Window9LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow9, "Window9", mother, false, 0);
 
-    G4double move = -1280. * mm;
+        auto Window10 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid009.stl");//small window flange, aluminum
+        Window10->SetScale(1);
+        Window10->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow10 = new G4LogicalVolume(Window10->GetSolid(), WindowAndTubeM1, "Window10LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow10, "Window10", mother, false, 0);
 
-    auto Window1 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid.stl");//quick disconnect, 304 stainless steel
-    Window1->SetScale(1);
-    Window1->SetOffset(0, 0, fTargetCenter + move);	//2085.7 - 6405.82 = -4959.12 mm
-    G4LogicalVolume *logicalWindow1 = new G4LogicalVolume(Window1->GetSolid(), WindowAndTubeM2, "Window1LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow1, "Window1", mother, false, 0);
+        auto Window11 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid010.stl");//X17 small window, aluminum
+        Window11->SetScale(1);
+        Window11->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow11 = new G4LogicalVolume(Window11->GetSolid(), WindowAndTubeM1, "Window11LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow11, "Window11", mother, false, 0);
 
-    auto Window2 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid001.stl");//quick disconnect, 304 stainless steel
-    Window2->SetScale(1);
-    Window2->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow2 = new G4LogicalVolume(Window2->GetSolid(), WindowAndTubeM2, "Window2LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow2, "Window2", mother, false, 0);
+        AddX17PipeAndShielding(mother);
+    } else {
+        // Vacuum Tube
+        //dimension from Bob and Eugene
+        G4double VacTubeOR = 1.375 * 2.54 * cm * 0.5;
+        G4double VacTubeIR = VacTubeOR - 0.035 * 2.54 * cm;
+        G4double VacTubeL = 2387.6 * mm;
+        G4VSolid *solidVacTube = new G4Tubs("VacuumTubeS", VacTubeIR, VacTubeOR, VacTubeL / 2.0, 0, twopi);
+        G4LogicalVolume *logicVacTube = new G4LogicalVolume(solidVacTube, VacuumTubeM, "VacuumTubeLV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, BeamlineReferenceZ + 6469.06 * mm), logicVacTube, "Vacuum Tube", mother, false, 0);
 
-    auto Window3 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid002.stl");//formed bellows,300 stainless steel
-    Window3->SetScale(1);
-    Window3->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow3 = new G4LogicalVolume(Window3->GetSolid(), WindowAndTubeM2, "Window3LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow3, "Window3", mother, false, 0);
+        G4double move = -1280. * mm;
 
-    auto Window4 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid003.stl");//KF flange Aluminum
-    Window4->SetScale(1);
-    Window4->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow4 = new G4LogicalVolume(Window4->GetSolid(), WindowAndTubeM1, "Window4LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow4, "Window4", mother, false, 0);
+        auto Window1 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid.stl");//quick disconnect, 304 stainless steel
+        Window1->SetScale(1);
+        Window1->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow1 = new G4LogicalVolume(Window1->GetSolid(), WindowAndTubeM2, "Window1LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow1, "Window1", mother, false, 0);
 
-    auto Window5 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid004.stl");//
-    Window5->SetScale(1);
-    Window5->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow5 = new G4LogicalVolume(Window5->GetSolid(), WindowAndTubeM1, "Window5LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow5, "Window5", mother, false, 0);
+        auto Window2 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid001.stl");//quick disconnect, 304 stainless steel
+        Window2->SetScale(1);
+        Window2->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow2 = new G4LogicalVolume(Window2->GetSolid(), WindowAndTubeM2, "Window2LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow2, "Window2", mother, false, 0);
 
-    auto Window7 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid006.stl");//forming clamp,A36 steel
-    Window7->SetScale(1);
-    Window7->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow7 = new G4LogicalVolume(Window7->GetSolid(), WindowAndTubeM2, "Window7LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow7, "Window7", mother, false, 0);
+        auto Window3 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid002.stl");//formed bellows,300 stainless steel
+        Window3->SetScale(1);
+        Window3->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow3 = new G4LogicalVolume(Window3->GetSolid(), WindowAndTubeM2, "Window3LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow3, "Window3", mother, false, 0);
 
-    auto Window9 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid008.stl");//window adapter, aluminum
-    Window9->SetScale(1);
-    Window9->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow9 = new G4LogicalVolume(Window9->GetSolid(), WindowAndTubeM1, "Window9LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow9, "Window9", mother, false, 0);
+        auto Window4 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid003.stl");//KF flange Aluminum
+        Window4->SetScale(1);
+        Window4->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow4 = new G4LogicalVolume(Window4->GetSolid(), WindowAndTubeM1, "Window4LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow4, "Window4", mother, false, 0);
 
-    auto Window10 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid009.stl");//small window flange, aluminum
-    Window10->SetScale(1);
-    Window10->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow10 = new G4LogicalVolume(Window10->GetSolid(), WindowAndTubeM1, "Window10LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow10, "Window10", mother, false, 0);
+        auto Window5 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid004.stl");//
+        Window5->SetScale(1);
+        Window5->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow5 = new G4LogicalVolume(Window5->GetSolid(), WindowAndTubeM1, "Window5LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow5, "Window5", mother, false, 0);
 
-    auto Window11 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid010.stl");//X17 small window, aluminum
-    Window11->SetScale(1);
-    Window11->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow11 = new G4LogicalVolume(Window11->GetSolid(), WindowAndTubeM1, "Window11LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow11, "Window11", mother, false, 0);
+        auto Window7 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid006.stl");//forming clamp,A36 steel
+        Window7->SetScale(1);
+        Window7->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow7 = new G4LogicalVolume(Window7->GetSolid(), WindowAndTubeM2, "Window7LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow7, "Window7", mother, false, 0);
 
-    auto Window12 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid011.stl");//window coupling nipple, aluminum
-    Window12->SetScale(1);
-    Window12->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow12 = new G4LogicalVolume(Window12->GetSolid(), WindowAndTubeM1, "Window12LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow12, "Window12", mother, false, 0);
+        auto Window9 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid008.stl");//window adapter, aluminum
+        Window9->SetScale(1);
+        Window9->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow9 = new G4LogicalVolume(Window9->GetSolid(), WindowAndTubeM1, "Window9LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow9, "Window9", mother, false, 0);
 
-    auto Window13 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid012.stl");//KF flange in window, aluminum
-    Window13->SetScale(1);
-    Window13->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow13 = new G4LogicalVolume(Window13->GetSolid(), WindowAndTubeM1, "Window13LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow13, "Window13", mother, false, 0);
+        auto Window10 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid009.stl");//small window flange, aluminum
+        Window10->SetScale(1);
+        Window10->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow10 = new G4LogicalVolume(Window10->GetSolid(), WindowAndTubeM1, "Window10LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow10, "Window10", mother, false, 0);
 
-    auto Window14 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid013.stl");//window coupling spacers, aluminum
-    Window14->SetScale(1);
-    Window14->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow14 = new G4LogicalVolume(Window14->GetSolid(), WindowAndTubeM1, "Window14LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow14, "Window14", mother, false, 0);
+        auto Window11 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid010.stl");//X17 small window, aluminum
+        Window11->SetScale(1);
+        Window11->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow11 = new G4LogicalVolume(Window11->GetSolid(), WindowAndTubeM1, "Window11LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow11, "Window11", mother, false, 0);
 
-    auto Window15 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid014.stl");//viton
-    Window15->SetScale(1);
-    Window15->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow15 = new G4LogicalVolume(Window15->GetSolid(), WindowAndTubeM3, "Window15LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow15, "Window15", mother, false, 0);
+        auto Window12 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid011.stl");//window coupling nipple, aluminum
+        Window12->SetScale(1);
+        Window12->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow12 = new G4LogicalVolume(Window12->GetSolid(), WindowAndTubeM1, "Window12LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow12, "Window12", mother, false, 0);
 
-    auto Window16 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid015.stl");//window coupling spacers, aluminum
-    Window16->SetScale(1);
-    Window16->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow16 = new G4LogicalVolume(Window16->GetSolid(), WindowAndTubeM1, "Window16LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow16, "Window16", mother, false, 0);
+        auto Window13 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid012.stl");//KF flange in window, aluminum
+        Window13->SetScale(1);
+        Window13->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow13 = new G4LogicalVolume(Window13->GetSolid(), WindowAndTubeM1, "Window13LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow13, "Window13", mother, false, 0);
 
-    auto Window17 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid016.stl");//window coupling nut, aluminum
-    Window17->SetScale(1);
-    Window17->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow17 = new G4LogicalVolume(Window17->GetSolid(), WindowAndTubeM1, "Window17LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow17, "Window17", mother, false, 0);
+        auto Window14 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid013.stl");//window coupling spacers, aluminum
+        Window14->SetScale(1);
+        Window14->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow14 = new G4LogicalVolume(Window14->GetSolid(), WindowAndTubeM1, "Window14LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow14, "Window14", mother, false, 0);
 
-    auto Window18 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid017.stl");//viton in hinged clamp
-    Window18->SetScale(1);
-    Window18->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow18 = new G4LogicalVolume(Window18->GetSolid(), WindowAndTubeM3, "Window18LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow18, "Window18", mother, false, 0);
+        auto Window15 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid014.stl");//viton
+        Window15->SetScale(1);
+        Window15->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow15 = new G4LogicalVolume(Window15->GetSolid(), WindowAndTubeM3, "Window15LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow15, "Window15", mother, false, 0);
 
-    auto Window19 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid018.stl");//hinged KF clamp, aluminum
-    Window19->SetScale(1);
-    Window19->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow19 = new G4LogicalVolume(Window19->GetSolid(), WindowAndTubeM1, "Window19LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow19, "Window19", mother, false, 0);
+        auto Window16 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid015.stl");//window coupling spacers, aluminum
+        Window16->SetScale(1);
+        Window16->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow16 = new G4LogicalVolume(Window16->GetSolid(), WindowAndTubeM1, "Window16LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow16, "Window16", mother, false, 0);
 
-    auto Window20 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid019.stl");//hinged KF clamp, aluminum
-    Window20->SetScale(1);
-    Window20->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow20 = new G4LogicalVolume(Window20->GetSolid(), WindowAndTubeM1, "Window20LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow20, "Window20", mother, false, 0);
+        auto Window17 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid016.stl");//window coupling nut, aluminum
+        Window17->SetScale(1);
+        Window17->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow17 = new G4LogicalVolume(Window17->GetSolid(), WindowAndTubeM1, "Window17LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow17, "Window17", mother, false, 0);
 
-    auto Window21 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid020.stl");//hinged KF clamp, aluminum
-    Window21->SetScale(1);
-    Window21->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow21 = new G4LogicalVolume(Window21->GetSolid(), WindowAndTubeM1, "Window21LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow21, "Window21", mother, false, 0);
+        auto Window18 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid017.stl");//viton in hinged clamp
+        Window18->SetScale(1);
+        Window18->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow18 = new G4LogicalVolume(Window18->GetSolid(), WindowAndTubeM3, "Window18LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow18, "Window18", mother, false, 0);
 
-    auto Window22 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid021.stl");//hinged KF clamp, aluminum
-    Window22->SetScale(1);
-    Window22->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow22 = new G4LogicalVolume(Window22->GetSolid(), WindowAndTubeM1, "Window22LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow22, "Window22", mother, false, 0);
+        auto Window19 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid018.stl");//hinged KF clamp, aluminum
+        Window19->SetScale(1);
+        Window19->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow19 = new G4LogicalVolume(Window19->GetSolid(), WindowAndTubeM1, "Window19LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow19, "Window19", mother, false, 0);
 
-    auto Window23 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid022.stl");//hinged KF clamp, aluminum
-    Window23->SetScale(1);
-    Window23->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow23 = new G4LogicalVolume(Window23->GetSolid(), WindowAndTubeM1, "Window23LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow23, "Window23", mother, false, 0);
+        auto Window20 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid019.stl");//hinged KF clamp, aluminum
+        Window20->SetScale(1);
+        Window20->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow20 = new G4LogicalVolume(Window20->GetSolid(), WindowAndTubeM1, "Window20LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow20, "Window20", mother, false, 0);
 
-    auto Window24 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid023.stl");//hinged KF clamp, aluminum
-    Window24->SetScale(1);
-    Window24->SetOffset(0, 0, fTargetCenter + move);
-    G4LogicalVolume *logicalWindow24 = new G4LogicalVolume(Window24->GetSolid(), WindowAndTubeM1, "Window24LV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow24, "Window24", mother, false, 0);
+        auto Window21 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid020.stl");//hinged KF clamp, aluminum
+        Window21->SetScale(1);
+        Window21->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow21 = new G4LogicalVolume(Window21->GetSolid(), WindowAndTubeM1, "Window21LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow21, "Window21", mother, false, 0);
 
-    G4cout << "Using small vacuum window and aluminum vacuum pipe" << G4endl;
+        auto Window22 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid021.stl");//hinged KF clamp, aluminum
+        Window22->SetScale(1);
+        Window22->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow22 = new G4LogicalVolume(Window22->GetSolid(), WindowAndTubeM1, "Window22LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow22, "Window22", mother, false, 0);
+
+        auto Window23 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid022.stl");//hinged KF clamp, aluminum
+        Window23->SetScale(1);
+        Window23->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow23 = new G4LogicalVolume(Window23->GetSolid(), WindowAndTubeM1, "Window23LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow23, "Window23", mother, false, 0);
+
+        auto Window24 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid023.stl");//hinged KF clamp, aluminum
+        Window24->SetScale(1);
+        Window24->SetOffset(0, 0, BeamlineReferenceZ + move);
+        G4LogicalVolume *logicalWindow24 = new G4LogicalVolume(Window24->GetSolid(), WindowAndTubeM1, "Window24LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow24, "Window24", mother, false, 0);
+
+        G4cout << "Using small vacuum window and aluminum vacuum pipe" << G4endl;
+    }
+
 
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+void DetectorConstruction::AddX17PipeAndShielding(G4LogicalVolume *mother)
+{
+    G4Material *VacuumTubeM = G4Material::GetMaterial("Kapton");
+    G4Material *TubeGasM = G4Material::GetMaterial("HeGas");
+    G4Material *VacuumBoxM = G4Material::GetMaterial("Aluminum");
+    G4Material *CFRPTubeM = G4Material::GetMaterial("CFRP");
+    G4Material *TubeFlangeM = G4Material::GetMaterial("PMI");
+    G4Material *ShieldingM = G4Material::GetMaterial("Aluminum");
+    if (fTubeOption == "HeBag") {
+        //dimension from Bob or Chris
+        G4double VacTubeOR = 1.375 * 2.54 * cm * 0.5;
+        G4double VacTubeIR = VacTubeOR - 0.075 * mm;
+        //G4double VacTubeL = 2387.6 * mm;
+        G4double VacTubeL = 2745. * mm;
+        G4VSolid *solidHeTube = new G4Tubs("VacuumTubeS", VacTubeIR, VacTubeOR, VacTubeL / 2.0, 0, twopi);
+        G4LogicalVolume *logicHeTube = new G4LogicalVolume(solidHeTube, VacuumTubeM, "HeTubeLV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, BeamlineReferenceZ - 1280. * mm + 7736.93 * mm), logicHeTube, "He Tube", mother, false, 0);
+        G4VSolid *solidHeGas = new G4Tubs("HeGasTubeS", 0, VacTubeIR, VacTubeL / 2.0, 0, twopi);
+        G4LogicalVolume *logicHeGas = new G4LogicalVolume(solidHeGas, TubeGasM, "HeGasLV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, BeamlineReferenceZ - 1280. * mm + 7736.93 * mm), logicHeGas, "He Gas", mother, false, 0);
+
+        G4VSolid *solidThickWindow = new G4Tubs("ThickWindowS", 7.5 * mm, 22.* mm, 0.55 * mm / 2.0, 0, twopi);
+        G4LogicalVolume *logicThickWindow = new G4LogicalVolume(solidThickWindow, VacuumBoxM, "Vacuum Window with hole");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, BeamlineReferenceZ - 1280. * mm + 6361.11 * mm), logicThickWindow, "Vacuum Window with hole", mother, false, 0);
+
+        G4VSolid *solidHoleWindow = new G4Tubs("HoleWindowS", 0, 17.5 * mm, 0.03 * mm / 2.0, 0, twopi);
+        G4LogicalVolume *logicHoleWindow = new G4LogicalVolume(solidHoleWindow, VacuumBoxM, "Vacuum Window Hole Window");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, BeamlineReferenceZ - 1280. * mm + 6361.11 * mm + 0.9 * mm), logicHoleWindow, "Vacuum Hole Window", mother, false, 0);
+    }
+    // Carbon fiber vacuum tube and Rohacell flange connecting with Vacuum Window
+    if (fTubeOption == "CFRPTube" || fTubeOption == "CFRPTube_PRadWin") {
+        // Code for Carbon fiber vacuum tube and Rohacell flange connecting with Vacuum Window
+        G4double CFRPTubeIR = 3.175 * cm / 2.0 - 0.6 * mm; // 1.25 inch
+        G4double CFRPTubeOR = 3.49 * cm / 2.0 - 0.6 * mm; // 1.374 inch
+        G4double CFRPTubeL = 2745. * mm;
+        G4VSolid *solidCFRPTube = new G4Tubs("CFRPTubeS", CFRPTubeIR, CFRPTubeOR, CFRPTubeL / 2.0, 0, twopi);
+        G4LogicalVolume *logicCFRPTube = new G4LogicalVolume(solidCFRPTube, CFRPTubeM, "CFRPTubeLV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, BeamlineReferenceZ - 1280. * mm + 7745.5 * mm), logicCFRPTube, "CFRP Tube", mother, false, 0);
+
+        if (fTubeOption == "CFRPTube") {
+            auto TubeFlange = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Rohacell_flange.stl");
+            TubeFlange->SetScale(1.0);
+            //Rotate 90 degrees around Y axis
+            G4RotationMatrix *rotY90 = new G4RotationMatrix();
+            rotY90->rotateY(90. * deg);
+            G4LogicalVolume *logicTubeFlange = new G4LogicalVolume(TubeFlange->GetSolid(), TubeFlangeM, "TubeFlangeLV");
+            new G4PVPlacement(rotY90, G4ThreeVector(0, 0, BeamlineReferenceZ - 1280. * mm + 6363. * mm), logicTubeFlange, "Tube Flange", mother, false, 0);
+        }
+        if (fTubeOption == "CFRPTube_PRadWin") {
+            auto TubeFlange = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Rohacell_flange_fitPRadWin.stl");
+            TubeFlange->SetScale(1.0);
+            //Rotate 90 degrees around Y axis
+            G4RotationMatrix *rotY90 = new G4RotationMatrix();
+            rotY90->rotateY(90. * deg);
+            G4LogicalVolume *logicTubeFlange = new G4LogicalVolume(TubeFlange->GetSolid(), TubeFlangeM, "TubeFlangeLV");
+            new G4PVPlacement(rotY90, G4ThreeVector(0, 0, BeamlineReferenceZ - 1280. * mm + 6363. * mm), logicTubeFlange, "Tube Flange", mother, false, 0);
+        }
+    }
+
+    //rectuangular shielding
+    if(fUseShielding){
+        //GEM low energy backgrounds shielding around beam pipe
+        G4double ShieldTubeL1 = 22.0 * cm;
+        G4double ShieldTubeL2 = 26.0 * cm;
+        G4double ShieldCenter1 = fGEMCenter[0] - 70.0 * mm - ShieldTubeL1 / 2.0;
+        G4double ShieldCenter2 = (fGEMCenter[0] + fGEMCenter[1]) / 2.0;
+
+        G4double ShieldBoxThickness = 1.0 * mm;
+        G4double ShieldBoxHalfXY0 = (ShieldCenter1 - fTargetCenter - ShieldTubeL1 / 2.0) * 35.0 / (fGEMCenter[0] - fTargetCenter);
+        G4double ShieldBoxHalfXY1 = (ShieldCenter1 - fTargetCenter + ShieldTubeL1 / 2.0) * 35.0 / (fGEMCenter[0] - fTargetCenter);
+        G4double ShieldBoxHalfXY2 = (ShieldCenter2 - fTargetCenter - ShieldTubeL2 / 2.0) * 35.0 / (fGEMCenter[1] - fTargetCenter);
+        G4double ShieldBoxHalfXY3 = (ShieldCenter2 - fTargetCenter + ShieldTubeL2 / 2.0) * 35.0 / (fGEMCenter[1] - fTargetCenter);
+
+        G4VSolid *solidShieldBox1_out = new G4Trd("ShieldBox1S_out", ShieldBoxHalfXY0, ShieldBoxHalfXY1,
+                                                                    ShieldBoxHalfXY0, ShieldBoxHalfXY1, ShieldTubeL1 / 2.0);
+        G4VSolid *solidShieldBox1_in = new G4Trd("ShieldBox1S_in", ShieldBoxHalfXY0 - ShieldBoxThickness, ShieldBoxHalfXY1 - ShieldBoxThickness,
+                                                                ShieldBoxHalfXY0 - ShieldBoxThickness, ShieldBoxHalfXY1 - ShieldBoxThickness, ShieldTubeL1 / 2.0 + 1.0 * mm);
+        G4SubtractionSolid *solidShieldBox1 = new G4SubtractionSolid("ShieldBox1S", solidShieldBox1_out, solidShieldBox1_in);
+        G4LogicalVolume *logicShieldBox1 = new G4LogicalVolume(solidShieldBox1, ShieldingM, "ShieldBox1LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, ShieldCenter1), logicShieldBox1, "Shielding Box", mother, false, 0);
+
+        G4VSolid *solidShieldBox2_out = new G4Trd("ShieldBox2S_out", ShieldBoxHalfXY2, ShieldBoxHalfXY3,
+                                                                    ShieldBoxHalfXY2, ShieldBoxHalfXY3, ShieldTubeL2 / 2.0);
+        G4VSolid *solidShieldBox2_in = new G4Trd("ShieldBox2S_in", ShieldBoxHalfXY2 - ShieldBoxThickness, ShieldBoxHalfXY3 - ShieldBoxThickness,
+                                                                ShieldBoxHalfXY2 - ShieldBoxThickness, ShieldBoxHalfXY3 - ShieldBoxThickness, ShieldTubeL2 / 2.0 + 1.0 * mm);
+        G4SubtractionSolid *solidShieldBox2 = new G4SubtractionSolid("ShieldBox2S", solidShieldBox2_out, solidShieldBox2_in);
+        G4LogicalVolume *logicShieldBox2 = new G4LogicalVolume(solidShieldBox2, ShieldingM, "ShieldBox2LV");
+        new G4PVPlacement(0, G4ThreeVector(0, 0, ShieldCenter2), logicShieldBox2, "Shielding Box", mother, false, 0);
+    }
+}
 
 void DetectorConstruction::AddGEM(G4LogicalVolume *mother, int layerid, bool culess)
 {
@@ -1301,7 +1487,7 @@ void DetectorConstruction::AddGEM(G4LogicalVolume *mother, int layerid, bool cul
 
     //old pure kapton window
     //new G4PVPlacement(0, G4ThreeVector(0, 0, zoff + GEMWinT / 2.0), logicGEMWin, Form("GEM %d Window", layerid), logicGEMGas, false, 0);
-    
+
     //4-layer sturcture win
     new G4PVPlacement(0, G4ThreeVector(0, 0, zoff + GEMWinFoilT / 2.0), logicGEMWinFoil, Form("GEM %d Window Aluminum Foil", layerid), logicGEMGas, false, 0);
     new G4PVPlacement(0, G4ThreeVector(0, 0, zoff + GEMWinFoilT + GEMWinT_1st / 2.0), logicGEMWin_1st, Form("GEM %d Window1st", layerid), logicGEMGas, false, 0);
@@ -1394,7 +1580,7 @@ void DetectorConstruction::AddGEM(G4LogicalVolume *mother, int layerid, bool cul
 
     //old pure kapton window
     //new G4PVPlacement(0, G4ThreeVector(0, 0, GEMHalfT - GEMWinT / 2.0), logicGEMWin, Form("GEM %d Window", layerid), logicGEMGas, false, 1);
-    
+
     //4-layer sturcture win
     new G4PVPlacement(0, G4ThreeVector(0, 0, GEMHalfT - GEMWinFoilT - GEMWinT_1st - GEMWinT_2nd - GEMWinT_3rd - GEMWinT_4th / 2.0), logicGEMWin_4th, Form("GEM %d Window4th", layerid), logicGEMGas, false, 1);
     new G4PVPlacement(0, G4ThreeVector(0, 0, GEMHalfT - GEMWinFoilT - GEMWinT_1st - GEMWinT_2nd - GEMWinT_3rd / 2.0), logicGEMWin_3rd, Form("GEM %d Window3rd", layerid), logicGEMGas, false, 1);
@@ -1569,18 +1755,18 @@ void DetectorConstruction::AddHyCal(G4LogicalVolume *mother)
     G4RotationMatrix rmColl;
     rmColl.rotateZ(-0.0 * deg);
     new G4PVPlacement(G4Transform3D(rmColl, G4ThreeVector(0, 0, fCrystalSurf - PlateThickness - 3.1 * cm - HyCalBoxCenter-0.05*cm)), logicCollimator, "Collimator", logicHyCalCon, false, 0);
-    
-    //Virtual Det 
+
+    //Virtual Det
     G4double VirtualDetZ = 0.01 * mm;
     //G4VSolid *solidVirtualDet1 = new G4Box("VirtualDetS1", 600*mm, 600*mm, VirtualDetZ);
     G4VSolid *solidVirtualDet1 = new G4Box("VirtualDetS1", 350*mm, 350*mm, VirtualDetZ);
     //G4VSolid *solidVirtualDet2 = new G4Tubs("VirtualDet2", 0, 1.95 * cm, 3.1 * cm, 0, twopi);
     G4VSolid *solidVirtualDet2 = new G4Box("VirtualDet2", 4.07 * cm, 4.07 * cm, 2. * VirtualDetZ);
-    
+
     G4SubtractionSolid *solidVirtualDetSub = new G4SubtractionSolid("solidVirtualDetSub", solidVirtualDet1, solidVirtualDet2);
     G4LogicalVolume *logicVirtualDet = new G4LogicalVolume(solidVirtualDetSub, VirtualDetM, "VirtualDetLV");
 
-    
+
     //new G4PVPlacement(0, G4ThreeVector(0., 0, CrystalCenter - HyCalBoxCenter - CrystalL/2. - 11*cm ), logicVirtualDet, "Virtual Detector", logicHyCalCon, false, 0);
     new G4PVPlacement(0, G4ThreeVector(0., 0, CrystalCenter - HyCalBoxCenter - CrystalL/2. - 0.3*cm ), logicVirtualDet, "Virtual Detector", logicHyCalCon, false, 0);
 }

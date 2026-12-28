@@ -1,0 +1,123 @@
+# X17: file-event transport.
+# Run from the repository root: ./build/PRadSim run_x17.mac
+# Create output/ first; output/file.output controls the ROOT file prefix/run number.
+# Origin: PRad2 target center. Use explicit length and angle units.
+
+# Config: prad2 (alias prad) | x17 | drad | test.
+# Set first: resets detector defaults and overrides the initial --conf selection.
+# All detector commands must precede /run/initialize.
+/pradsim/det/config x17
+
+# Target material: hydrogen | LH2 | Ta | Carbon (alias C).
+# deuteron is supported by DRad, not by the PRad2/X17 material-selection branch.
+/pradsim/det/target/material Ta
+
+# Target radius; default 25 mm.
+/pradsim/det/target/radius 25 mm
+
+# Half-length: 20 mm for a 40 mm gas cell; 0.0005 mm for a 1 um foil.
+/pradsim/det/target/halfl 0.0005 mm
+
+# Positive density scale; default 1.
+/pradsim/det/target/densityratio 1
+
+# Positive external-material density scale; default 1.
+/pradsim/det/extdensityratio 1
+
+# Optional position overrides; moving the target leaves downstream detectors fixed.
+# Default target z: PRad2 0 mm; X17 -1280.942 mm (7506.464 mm before HyCal).
+#/pradsim/det/z/target -1280.942 mm
+# Fixed GEM centers; gem1/gem2 correspond to internal GEM 0/1.
+#/pradsim/det/z/gem1 5407 mm
+#/pradsim/det/z/gem2 5807 mm
+# PbWO4 front surface, also used by the HyCal response calculation.
+#/pradsim/det/z/hycal 6225.522 mm
+# DRad only: recoil detector and downstream scintillator plane.
+#/pradsim/det/z/recoil 0 mm
+#/pradsim/det/z/plane 5536 mm
+# The vacuum window has no position command.
+
+# X17 only: tube = CFRPTube_PRadWin (default) | CFRPTube | HeBag.
+# PRad2 uses the aluminum pipe and small window; these commands are rejected there.
+/pradsim/det/tube CFRPTube_PRadWin
+# X17 GEM shielding: true | false (default).
+/pradsim/det/shielding false
+# Target-area scintillator geometry is present only in PRad2; no geometry switch.
+
+# DRad recoil detector: segment count and dimensions; unused by PRad2/X17.
+#/pradsim/det/recoil/nseg 20
+#/pradsim/det/recoil/radius 135 mm
+#/pradsim/det/recoil/halfl 26 mm
+#/pradsim/det/recoil/thick1 200 um
+#/pradsim/det/recoil/thick2 300 um
+
+# Sensitive-detector flags: true | false; control recording, not geometry.
+# Target scattering flag:
+/pradsim/det/sensitive/target false
+# GEM hits and HyCal response:
+/pradsim/det/sensitive/gem true
+/pradsim/det/sensitive/hycal true
+# Virtual detector in front of HyCal:
+/pradsim/det/sensitive/virtual true
+# DRad only:
+#/pradsim/det/sensitive/recoil true
+#/pradsim/det/sensitive/sciplane true
+# PRad2 only: target-area Sci1/Sci2 recording; default true. Geometry stays present.
+#/pradsim/det/sensitive/scintillator true
+
+# Lead-glass attenuation length: positive length. Omit for no attenuation.
+/pradsim/det/calorimeter/depthleadglass 1.25 m
+# Reflectance: physical range 0..1, default 1.
+# Currently not forwarded to HyCalSD; this command has no effect on the response.
+#/pradsim/det/calorimeter/reflectance 0.99
+
+# Generator type: point | ring | cosmics | file.
+# point: incident beam; ring: target vertices with sampled scattering angles.
+# X17 currently selects geometry only; three-particle signal input is not merged.
+/pradsim/gun/type file
+# Event type: elastic | moller | inelastic (file) | disintegration (DRad).
+# ring/elastic uses PRad elastic kinematics, not a Ta cross section or X17 decay.
+/pradsim/gun/evtype elastic
+# Beam total energy; MeV or GeV.
+/pradsim/gun/ebeam 2239 MeV
+# point particle: e- | e+. The current ring generator produces electrons.
+/pradsim/gun/gunpid e-
+# point position; keep the beam upstream of the target.
+# /pradsim/gun/pos 0 0 -1530.942 mm
+# point direction; theta=0 points along +z. Units: deg or rad.
+# /pradsim/gun/theta 0 deg
+# /pradsim/gun/phi 0 deg
+# ring angular range: 0 <= thetalow < thetahigh; defaults 0.5..6.5 deg.
+#/pradsim/gun/thetalow 0.5 deg
+#/pradsim/gun/thetahigh 6.5 deg
+# Recoil: none | proton | deuteron; used by DRad, ignored by PRad2/X17.
+#/pradsim/gun/recoil none
+# DRad disintegration relative-energy range, in MeV.
+#/pradsim/gun/enplow 0.0001 MeV
+#/pradsim/gun/enphigh 1 MeV
+
+# File input: replace this example path with an existing event file.
+# Current PRad format: three (E, theta, phi) groups for electron, recoil, photon.
+# Units: MeV and rad. For moller, the second group is the other electron.
+# This is not the X17 e-/e-/e+ format.
+/pradsim/gun/path output/x17_events.dat
+# Optional target-position and pileup profiles for file input.
+#/pradsim/gun/target database/a34p51_extended.dat
+#/pradsim/gun/pileup output/pileup_profile.root
+
+# Event print interval: positive integer.
+/pradsim/event/printmodulo 1000
+# true: save only events with GEM or HyCal hits; false: save all events.
+/pradsim/event/onlyrecordhits false
+# Optional seeds; alternatively use --seed=12345 on the command line.
+#/random/setSeeds 12345 67890
+# Geant4 verbosity; 0 disables output for the corresponding category.
+/control/verbose 1
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+
+# Initialize geometry/physics; detector settings are locked afterward.
+/run/initialize
+# Positive event count; increase for production runs.
+/run/beamOn 100

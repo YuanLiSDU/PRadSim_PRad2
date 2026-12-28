@@ -58,6 +58,12 @@ DetectorMessenger::DetectorMessenger(DetectorConstruction *det) : G4UImessenger(
     DetDir = new G4UIdirectory("/pradsim/det/");
     DetDir->SetGuidance("Detector control");
 
+    ConfigCmd = new G4UIcmdWithAString("/pradsim/det/config", this);
+    ConfigCmd->SetGuidance("Select geometry and reset its defaults. Set this before other detector options.");
+    ConfigCmd->SetParameterName("config", false);
+    ConfigCmd->SetCandidates("prad2 prad x17 drad test");
+    ConfigCmd->AvailableForStates(G4State_PreInit);
+
     ZDir = new G4UIdirectory("/pradsim/det/z/");
     ZDir->SetGuidance("Detector z coords control");
 
@@ -109,6 +115,16 @@ DetectorMessenger::DetectorMessenger(DetectorConstruction *det) : G4UImessenger(
     TargetMatCmd->SetGuidance("  Choice : hydrogen, deuteron, LH2, Ta, Carbon, C");
     TargetMatCmd->SetParameterName("targetm", false);
     TargetMatCmd->SetCandidates("hydrogen deuteron LH2 Ta Carbon C");
+
+    TubeCmd = new G4UIcmdWithAString("/pradsim/det/tube", this);
+    TubeCmd->SetGuidance("Choose the X17 downstream beam tube; window coordinates stay fixed.");
+    TubeCmd->SetParameterName("tube", false);
+    TubeCmd->SetCandidates("HeBag CFRPTube CFRPTube_PRadWin");
+    TubeCmd->AvailableForStates(G4State_PreInit);
+    ShieldingCmd = new G4UIcmdWithABool("/pradsim/det/shielding", this);
+    ShieldingCmd->SetGuidance("Enable X17 GEM low-energy background shielding.");
+    ShieldingCmd->SetParameterName("shielding", false);
+    ShieldingCmd->AvailableForStates(G4State_PreInit);
 
     TargetDensityRatioCmd = new G4UIcmdWithADouble("/pradsim/det/target/densityratio", this);
     TargetDensityRatioCmd->SetGuidance("Set fTargetDensityRatio");
@@ -164,6 +180,10 @@ DetectorMessenger::DetectorMessenger(DetectorConstruction *det) : G4UImessenger(
     SciPlaneSDCmd->SetGuidance("Turn on SciPlaneSD");
     SciPlaneSDCmd->SetParameterName("sciplanesd", false);
 
+    ScintillatorSDCmd = new G4UIcmdWithABool("/pradsim/det/sensitive/scintillator", this);
+    ScintillatorSDCmd->SetGuidance("Enable PRad2 target-area scintillator recording (Sci1/Sci2).");
+    ScintillatorSDCmd->SetParameterName("scintillatorsd", false);
+
     HyCalSDCmd = new G4UIcmdWithABool("/pradsim/det/sensitive/hycal", this);
     HyCalSDCmd->SetGuidance("Turn on HyCalSD");
     HyCalSDCmd->SetParameterName("hycalsd", false);
@@ -183,6 +203,18 @@ DetectorMessenger::DetectorMessenger(DetectorConstruction *det) : G4UImessenger(
     ReflectanceLGCmd = new G4UIcmdWithADouble("/pradsim/det/calorimeter/reflectance", this);
     ReflectanceLGCmd->SetGuidance("Set fReflectanceLG");
     ReflectanceLGCmd->SetParameterName("reflectancelg", false);
+
+    // Geometry and SD configuration must be complete before the geometry is built.
+    G4UIcommand *geometryCommands[] = {
+        TargetZCmd, RecoilDetZCmd, GEM1ZCmd, GEM2ZCmd, SciPlaneZCmd, HyCalZCmd,
+        TargetRCmd, TargetHalfLCmd, TargetMatCmd, TargetDensityRatioCmd,
+        RecoilDetNSegCmd, RecoilDetRCmd, RecoilDetHalfLCmd,
+        RecoilDetL1ThicknessCmd, RecoilDetL2ThicknessCmd, ExtDensityRatioCmd,
+        TargetSDCmd, RecoilDetSDCmd, GEMSDCmd, SciPlaneSDCmd, ScintillatorSDCmd, HyCalSDCmd, VirtualSDCmd,
+        AttenuationLGCmd, ReflectanceLGCmd
+    };
+    for (auto *cmd : geometryCommands) cmd->AvailableForStates(G4State_PreInit);
+
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -196,6 +228,7 @@ DetectorMessenger::~DetectorMessenger()
     delete RecoilDetSDCmd;
     delete GEMSDCmd;
     delete SciPlaneSDCmd;
+    delete ScintillatorSDCmd;
     delete HyCalSDCmd;
     delete VirtualSDCmd;
     delete SDDir;
@@ -209,6 +242,9 @@ DetectorMessenger::~DetectorMessenger()
     delete TargetRCmd;
     delete TargetHalfLCmd;
     delete TargetMatCmd;
+    delete ConfigCmd;
+    delete TubeCmd;
+    delete ShieldingCmd;
     delete TargetDensityRatioCmd;
     delete TargetDir;
     delete TargetZCmd;
@@ -226,6 +262,22 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand *command, G4String newValue)
 {
+    if (command == ConfigCmd) {
+        Detector->SetConfig(newValue);
+        return;
+    }
+    if ((command == TubeCmd || command == ShieldingCmd) && !Detector->IsX17()) {
+        G4ExceptionDescription error;
+        error << "This option requires /pradsim/det/config x17; select the config first.";
+        command->CommandFailed(error);
+        return;
+    }
+
+    if (TubeCmd && command == TubeCmd)
+        Detector->SetTubeOption(newValue);
+    if (ShieldingCmd && command == ShieldingCmd)
+        Detector->SetUseShielding(ShieldingCmd->GetNewBoolValue(newValue));
+
     if (command == TargetZCmd)
         Detector->SetTargetPos(TargetZCmd->GetNewDoubleValue(newValue));
 
@@ -292,6 +344,17 @@ void DetectorMessenger::SetNewValue(G4UIcommand *command, G4String newValue)
     if (command == SciPlaneSDCmd) {
         if (SciPlaneSDCmd->GetNewBoolValue(newValue)) Detector->EnableSD("Scintillator Plane");
         else Detector->DisableSD("Scintillator Plane");
+    }
+
+    if (command == ScintillatorSDCmd) {
+        if (Detector->GetConfig() != "prad") {
+            G4ExceptionDescription error;
+            error << "Scintillator recording requires /pradsim/det/config prad2.";
+            command->CommandFailed(error);
+            return;
+        }
+        if (ScintillatorSDCmd->GetNewBoolValue(newValue)) Detector->EnableSD("Scintillator");
+        else Detector->DisableSD("Scintillator");
     }
 
     if (command == HyCalSDCmd) {

@@ -15,7 +15,7 @@
 /pradsim/gun/type point
 
 #starting position of the beam, DON'T change it for beam-on-target simulation
-/pradsim/gun/pos 0 0 -4000 mm
+/pradsim/gun/pos 0 0 -2000 mm
 
 #pid of the incident particle, can be e- or e+
 /pradsim/gun/gunpid e-

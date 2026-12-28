@@ -1,0 +1,18 @@
+# Geometry-only setup: ./build/PRadSim --conf=x17 x17_geometry.mac
+# Coordinates are in the frame where the PRad2 target center is z = 0.
+# X17 target center defaults to -1280.942 mm, 7506.464 mm before the HyCal front.
+# GEM/HyCal/vacuum window stay fixed.
+/pradsim/det/config x17
+/pradsim/det/target/material Ta
+/pradsim/det/target/radius 25 mm
+/pradsim/det/target/halfl 0.0005 mm
+
+# X17-only options: HeBag, CFRPTube, CFRPTube_PRadWin (default).
+/pradsim/det/tube CFRPTube_PRadWin
+/pradsim/det/shielding false
+
+# Point gun for optional beam-on-target checks; file generation is merged separately.
+/pradsim/gun/type point
+/pradsim/gun/pos 0 0 -1530.942 mm
+/pradsim/gun/ebeam 2239 MeV
+/run/initialize

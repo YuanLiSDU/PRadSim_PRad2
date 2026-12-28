@@ -65,6 +65,7 @@ private:
 
     G4UIdirectory             *PRadSimDir;
     G4UIdirectory             *DetDir;
+    G4UIcmdWithAString        *ConfigCmd;
     G4UIdirectory             *ZDir;
     G4UIcmdWithADoubleAndUnit *TargetZCmd;
     G4UIcmdWithADoubleAndUnit *RecoilDetZCmd;
@@ -84,11 +85,14 @@ private:
     G4UIcmdWithADoubleAndUnit *RecoilDetL1ThicknessCmd;
     G4UIcmdWithADoubleAndUnit *RecoilDetL2ThicknessCmd;
     G4UIcmdWithADouble        *ExtDensityRatioCmd;
+    G4UIcmdWithAString        *TubeCmd = nullptr;
+    G4UIcmdWithABool          *ShieldingCmd = nullptr;
     G4UIdirectory             *SDDir;
     G4UIcmdWithABool          *TargetSDCmd;
     G4UIcmdWithABool          *RecoilDetSDCmd;
     G4UIcmdWithABool          *GEMSDCmd;
     G4UIcmdWithABool          *SciPlaneSDCmd;
+    G4UIcmdWithABool          *ScintillatorSDCmd;
     G4UIcmdWithABool          *HyCalSDCmd;
     G4UIcmdWithABool          *VirtualSDCmd;
     G4UIdirectory             *CalorimeterDir;

@@ -64,6 +64,7 @@ public:
     virtual G4bool ProcessHits(G4Step *, G4TouchableHistory *);
     virtual void EndOfEvent(G4HCofThisEvent *);
 
+    void SetCrystalFrontZ(G4double z) { fCrystalFrontZ = z; }
     inline void SetAttenuationLG(G4double val);
     inline void SetReflectanceLG(G4double val);
 
@@ -73,6 +74,7 @@ protected:
 
     CalorimeterHitsCollection *fCalorHitsCollection;
 
+    double fCrystalFrontZ;
     double fAttenuationLG;
     double fReflectanceLG;
 

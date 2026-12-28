@@ -37,6 +37,8 @@
 #include "PrimaryGeneratorAction.hh"
 
 #include "PrimaryGenerator.hh"
+#include "DetectorConstruction.hh"
+#include "G4RunManager.hh"
 #include "PrimaryGeneratorMessenger.hh"
 
 #include "G4Event.hh"
@@ -47,7 +49,7 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PrimaryGeneratorAction::PrimaryGeneratorAction(G4String conf) : G4VUserPrimaryGeneratorAction(), fConfig(conf), fGunType("ring"), fEventType("elastic"), fPointPID("e-"), fE(1100 * MeV), fX(0), fY(0), fZ(-300.0 * cm), fTheta(0), fPhi(0), fThetaLo(0.5 * deg), fThetaHi(6.5 * deg), fEnpLo(1e-4), fEnpHi(1), fPrimaryGenerator(NULL)
+PrimaryGeneratorAction::PrimaryGeneratorAction(G4String conf) : G4VUserPrimaryGeneratorAction(), fConfig(conf), fGunType("ring"), fEventType("elastic"), fPointPID("e-"), fE(1100 * MeV), fX(0), fY(0), fZ(-89.0 * mm), fTheta(0), fPhi(0), fThetaLo(0.5 * deg), fThetaHi(6.5 * deg), fEnpLo(1e-4), fEnpHi(1), fPrimaryGenerator(NULL)
 {
     if (fConfig != "prad" && fConfig != "drad")
         fConfig = "prad";
@@ -76,6 +78,11 @@ PrimaryGeneratorAction::~PrimaryGeneratorAction()
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event *anEvent)
 {
     if (!fPrimaryGenerator) {
+        // A macro can override the startup detector configuration before initialization.
+        const auto *detector = dynamic_cast<const DetectorConstruction *>(
+            G4RunManager::GetRunManager()->GetUserDetectorConstruction());
+        if (detector) fConfig = (detector->GetConfig() == "drad") ? "drad" : "prad";
+
         bool recoilon = false;
 
         if (!fRecoilParticle.empty() && fRecoilParticle != "none") recoilon = true;

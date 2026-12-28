@@ -61,6 +61,9 @@ public:
     G4VPhysicalVolume *Construct();
     void ConstructSDandField();
 
+    void SetConfig(G4String conf);
+    const G4String &GetConfig() const { return fConfig; }
+
     inline void SetTargetPos(G4double z);
     inline void SetRecoilDetectorPos(G4double z);
     inline void SetGEMPos(G4double z1, G4double z2);
@@ -72,6 +75,10 @@ public:
 
     inline void SetTargetMaterial(G4String val);
     inline void SetTargetDensityRatio(G4double r);
+
+    void SetTubeOption(G4String value);
+    void SetUseShielding(G4bool value);
+    bool IsX17() const { return fConfig == "x17"; }
 
     inline void SetExtDensityRatio(G4double r);
 
@@ -94,10 +101,13 @@ private:
     void DefineTestSDs();
 
     void AddVaccumBox(G4LogicalVolume *mother);
+    void AddX17PipeAndShielding(G4LogicalVolume *mother);
     void AddGEM(G4LogicalVolume *mother, int layerid, bool culess);
     void AddHyCal(G4LogicalVolume *mother);
 
     G4String fConfig;
+    G4String fTubeOption;
+    G4bool fUseShielding;
 
     std::map<G4String, G4VisAttributes *> fVisAtts;
 
@@ -217,6 +227,8 @@ inline void DetectorConstruction::EnableSD(G4String detname)
 
     if (detname == "Scintillator Plane") fSciPlaneSDOn = true;
 
+    if (detname == "Scintillator") fSciDetectorSDOn = true;
+
     if (detname == "HyCal") fHyCalSDOn = true;
 
     if (detname == "Virtual Detector") fVirtualSDOn = true;
@@ -231,6 +243,8 @@ inline void DetectorConstruction::DisableSD(G4String detname)
     if (detname == "GEM") fGEMSDOn = false;
 
     if (detname == "Scintillator Plane") fSciPlaneSDOn = false;
+
+    if (detname == "Scintillator") fSciDetectorSDOn = false;
 
     if (detname == "HyCal") fHyCalSDOn = false;
 

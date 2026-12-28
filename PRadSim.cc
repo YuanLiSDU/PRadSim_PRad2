@@ -75,7 +75,7 @@ RootTree *gRootTree = 0;
 void usage(int, char **argv)
 {
     printf("usage: %s [options] [MACRO_NAME]\n", argv[0]);
-    printf("  -c, --conf=prad          Set configuration\n");
+    printf("  -c, --conf=prad          Set initial geometry: prad2 (or prad), x17, drad, test\n");
     printf("  -s, --seed=1             Set random seed\n");
     printf("  -p, --physics=FTFP_BERT  Set physics list\n");
     printf("  -h, --help               Print usage\n");
@@ -136,6 +136,13 @@ int main(int argc, char **argv)
 
     if (optind + 1 == argc)
         macro = argv[optind++];
+
+    if (conf == "prad2") conf = "prad";
+    if (conf != "prad" && conf != "x17" && conf != "drad" && conf != "test") {
+        std::cerr << "Unknown configuration: " << conf << std::endl;
+        usage(argc, argv);
+        return 1;
+    }
 
     // Initialize the random engine
     G4Random::setTheEngine(new CLHEP::Ranlux64Engine);
@@ -238,7 +245,7 @@ int main(int argc, char **argv)
     DetectorConstruction *detector = new DetectorConstruction(conf);
     runManager->SetUserInitialization(detector);
 
-    ActionInitialization *action = new ActionInitialization(conf);
+    ActionInitialization *action = new ActionInitialization(conf == "x17" ? "prad" : conf);
     runManager->SetUserInitialization(action);
 
     // Get the pointer to the User Interface manager
