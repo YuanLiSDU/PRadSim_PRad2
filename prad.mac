@@ -39,9 +39,5 @@
 
 /pradsim/det/sensitive/virtual true
 
-#trun it on to use He bag same as X17, turn off to use the old metal vaccum pipe, the defalut is false
-#always use X17 small vacuum window
-/pradsim/det/vacuumAndPipe false
-
 /run/initialize
 /run/beamOn 1000

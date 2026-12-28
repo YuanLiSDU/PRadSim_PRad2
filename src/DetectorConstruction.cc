@@ -110,7 +110,6 @@ DetectorConstruction::DetectorConstruction(G4String conf) : G4VUserDetectorConst
 
     fDownChamberCenter = fTargetCenter + 74.0 * mm + 71.0 * cm / 2.0;
     fVacBoxCenter = fTargetCenter + 74.0 * mm + 71.0 * cm + 425.17 * cm / 2.0;
-    fUseHeBag = false;
 
     fGEMCenter[0] =  5407. * mm + fTargetCenter;
     fGEMCenter[1] =  5807. * mm + fTargetCenter;
@@ -479,7 +478,6 @@ G4VPhysicalVolume *DetectorConstruction::DefinePRadVolumes()
     G4Material *VirtualDetM = G4Material::GetMaterial("VirtualDetM");
     G4Material *HouseM = G4Material::GetMaterial("SSteel");
     G4Material *ScintillatorM = G4Material::GetMaterial("EJ204");
-    G4Material *LightGuideM = G4Material::GetMaterial("PMMA");
 
     G4double TargetR = fTargetR;
     G4double TargetHalfL = fTargetHalfL;
@@ -568,7 +566,7 @@ G4VPhysicalVolume *DetectorConstruction::DefinePRadVolumes()
     G4LogicalVolume *logicUBeamPipe = new G4LogicalVolume(solidUBeamPipe, VacuumTubeM, "UBeamPipeLV");
     new G4PVPlacement(0, G4ThreeVector(0, 0, UBeamPipeCenter), logicUBeamPipe, "Upstream Beam Pipe", logicWorld, false, 0);
 
-    AddVaccumBox(logicWorld, fUseHeBag);
+    AddVaccumBox(logicWorld);
 
     //PRad Housing
     //imported from CAD
@@ -577,18 +575,6 @@ G4VPhysicalVolume *DetectorConstruction::DefinePRadVolumes()
 	HOUSING->SetOffset(0, 0, 0);										
     G4LogicalVolume *logicalHOUSING = new G4LogicalVolume(HOUSING->GetSolid(), HouseM, "HOUSING_LV");
     new G4PVPlacement(0, G4ThreeVector(0, 0, ScintillatorHouseCenter), logicalHOUSING, "HOUSING", logicWorld, false, 0);
-
-    /*auto LighGuide = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/LIGHT_GUIDES_OPERATING.stl");
-	LighGuide->SetScale(1);
-	LighGuide->SetOffset(0, 0, 0);
-    G4LogicalVolume *logicalLighGuide = new G4LogicalVolume(LighGuide->GetSolid(), LightGuideM, "LighGuideLV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, ScintillatorHouseCenter), logicalLighGuide, "LighGuide", logicWorld, false, 0);*/
-
-    /*auto Scintillator = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/OPERATING_POSITION_SCINTILLATORS.stl");
-	Scintillator->SetScale(1);											
-	Scintillator->SetOffset(0, 0, 0);										
-    G4LogicalVolume *logicalScintillator = new G4LogicalVolume(Scintillator->GetSolid(), ScintillatorM, "ScintillatorLV");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, ScintillatorHouseCenter), logicalScintillator, "Scintillator", logicWorld, false, 0);*/
 
     G4double SciPlaneHalfX = 32.5*mm;
     G4double SciPlaneHalfY = 50.*mm;
@@ -811,7 +797,7 @@ G4VPhysicalVolume *DetectorConstruction::DefineDRadVolumes()
     new G4PVPlacement(0, G4ThreeVector(0, 0, RecoilDetCenter), logicRecoilDet2Cover, "Recoil Detector 2 Cover", logicTarget, false, 1);
     new G4PVPlacement(0, G4ThreeVector(0, 0, RecoilDetCenter), logicRecoilDet2, "Recoil Detector 2", logicTarget, false, 1);
 
-    AddVaccumBox(logicWorld, false);
+    AddVaccumBox(logicWorld);
 
     AddGEM(logicWorld, 0, true);
     AddGEM(logicWorld, 1, false);
@@ -962,17 +948,15 @@ void DetectorConstruction::DefineTestSDs()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void DetectorConstruction::AddVaccumBox(G4LogicalVolume *mother, bool UseHeBag)
+void DetectorConstruction::AddVaccumBox(G4LogicalVolume *mother)
 {
     G4Material *ChamberM = G4Material::GetMaterial("Aluminum");
     G4Material *ChamberWindowM = G4Material::GetMaterial("Kapton");
     G4Material *VacuumBoxM = G4Material::GetMaterial("Aluminum");
     G4Material *VacuumTubeM = G4Material::GetMaterial("Aluminum");
-    G4Material *HeTubeM = G4Material::GetMaterial("Kapton");
     G4Material *WindowAndTubeM1 = G4Material::GetMaterial("Aluminum");
     G4Material *WindowAndTubeM2 = G4Material::GetMaterial("SSteel");
     G4Material *WindowAndTubeM3 = G4Material::GetMaterial("Viton");
-    G4Material *TubeGasM = G4Material::GetMaterial("HeGas");
 
     // Target chamber
     // For now, only built the downstream chamber with window
@@ -1015,197 +999,151 @@ void DetectorConstruction::AddVaccumBox(G4LogicalVolume *mother, bool UseHeBag)
     G4LogicalVolume *logicVacBox = new G4LogicalVolume(solidVacBox, VacuumBoxM, "VacuumBoxLV");
     new G4PVPlacement(0, G4ThreeVector(0, 0, fVacBoxCenter - VacBoxHalfL), logicVacBox, "Vacuum Box", mother, false, 0);
 
-    if(!UseHeBag){
-        // Vacuum Tube 
-        //dimension from Bob and Eugene
-        G4double VacTubeOR = 1.375 * 2.54 * cm * 0.5; 
-        G4double VacTubeIR = VacTubeOR - 0.035 * 2.54 * cm;
-        G4double VacTubeL = 2387.6 * mm;
-        G4VSolid *solidVacTube = new G4Tubs("VacuumTubeS", VacTubeIR, VacTubeOR, VacTubeL / 2.0, 0, twopi);
-        G4LogicalVolume *logicVacTube = new G4LogicalVolume(solidVacTube, VacuumTubeM, "VacuumTubeLV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, fTargetCenter + 6469.06 * mm), logicVacTube, "Vacuum Tube", mother, false, 0);
+    // Vacuum Tube
+    //dimension from Bob and Eugene
+    G4double VacTubeOR = 1.375 * 2.54 * cm * 0.5;
+    G4double VacTubeIR = VacTubeOR - 0.035 * 2.54 * cm;
+    G4double VacTubeL = 2387.6 * mm;
+    G4VSolid *solidVacTube = new G4Tubs("VacuumTubeS", VacTubeIR, VacTubeOR, VacTubeL / 2.0, 0, twopi);
+    G4LogicalVolume *logicVacTube = new G4LogicalVolume(solidVacTube, VacuumTubeM, "VacuumTubeLV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, fTargetCenter + 6469.06 * mm), logicVacTube, "Vacuum Tube", mother, false, 0);
 
-        G4double move = -1280. * mm;
+    G4double move = -1280. * mm;
 
-        auto Window1 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid.stl");//quick disconnect, 304 stainless steel
-        Window1->SetScale(1);											
-        Window1->SetOffset(0, 0, fTargetCenter + move);	//2085.7 - 6405.82 = -4959.12 mm								
-        G4LogicalVolume *logicalWindow1 = new G4LogicalVolume(Window1->GetSolid(), WindowAndTubeM2, "Window1LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow1, "Window1", mother, false, 0);
+    auto Window1 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid.stl");//quick disconnect, 304 stainless steel
+    Window1->SetScale(1);
+    Window1->SetOffset(0, 0, fTargetCenter + move);	//2085.7 - 6405.82 = -4959.12 mm
+    G4LogicalVolume *logicalWindow1 = new G4LogicalVolume(Window1->GetSolid(), WindowAndTubeM2, "Window1LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow1, "Window1", mother, false, 0);
 
-        auto Window2 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid001.stl");//quick disconnect, 304 stainless steel
-        Window2->SetScale(1);											
-        Window2->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow2 = new G4LogicalVolume(Window2->GetSolid(), WindowAndTubeM2, "Window2LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow2, "Window2", mother, false, 0);
+    auto Window2 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid001.stl");//quick disconnect, 304 stainless steel
+    Window2->SetScale(1);
+    Window2->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow2 = new G4LogicalVolume(Window2->GetSolid(), WindowAndTubeM2, "Window2LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow2, "Window2", mother, false, 0);
 
-        auto Window3 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid002.stl");//formed bellows,300 stainless steel
-        Window3->SetScale(1);											
-        Window3->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow3 = new G4LogicalVolume(Window3->GetSolid(), WindowAndTubeM2, "Window3LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow3, "Window3", mother, false, 0);
+    auto Window3 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid002.stl");//formed bellows,300 stainless steel
+    Window3->SetScale(1);
+    Window3->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow3 = new G4LogicalVolume(Window3->GetSolid(), WindowAndTubeM2, "Window3LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow3, "Window3", mother, false, 0);
 
-        auto Window4 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid003.stl");//KF flange Aluminum
-        Window4->SetScale(1);											
-        Window4->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow4 = new G4LogicalVolume(Window4->GetSolid(), WindowAndTubeM1, "Window4LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow4, "Window4", mother, false, 0);
+    auto Window4 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid003.stl");//KF flange Aluminum
+    Window4->SetScale(1);
+    Window4->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow4 = new G4LogicalVolume(Window4->GetSolid(), WindowAndTubeM1, "Window4LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow4, "Window4", mother, false, 0);
 
-        auto Window5 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid004.stl");//
-        Window5->SetScale(1);											
-        Window5->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow5 = new G4LogicalVolume(Window5->GetSolid(), WindowAndTubeM1, "Window5LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow5, "Window5", mother, false, 0);
+    auto Window5 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid004.stl");//
+    Window5->SetScale(1);
+    Window5->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow5 = new G4LogicalVolume(Window5->GetSolid(), WindowAndTubeM1, "Window5LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow5, "Window5", mother, false, 0);
 
-        auto Window7 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid006.stl");//forming clamp,A36 steel
-        Window7->SetScale(1);											
-        Window7->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow7 = new G4LogicalVolume(Window7->GetSolid(), WindowAndTubeM2, "Window7LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow7, "Window7", mother, false, 0);
+    auto Window7 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid006.stl");//forming clamp,A36 steel
+    Window7->SetScale(1);
+    Window7->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow7 = new G4LogicalVolume(Window7->GetSolid(), WindowAndTubeM2, "Window7LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow7, "Window7", mother, false, 0);
 
-        auto Window9 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid008.stl");//window adapter, aluminum
-        Window9->SetScale(1);											
-        Window9->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow9 = new G4LogicalVolume(Window9->GetSolid(), WindowAndTubeM1, "Window9LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow9, "Window9", mother, false, 0);
+    auto Window9 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid008.stl");//window adapter, aluminum
+    Window9->SetScale(1);
+    Window9->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow9 = new G4LogicalVolume(Window9->GetSolid(), WindowAndTubeM1, "Window9LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow9, "Window9", mother, false, 0);
 
-        auto Window10 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid009.stl");//small window flange, aluminum
-        Window10->SetScale(1);											
-        Window10->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow10 = new G4LogicalVolume(Window10->GetSolid(), WindowAndTubeM1, "Window10LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow10, "Window10", mother, false, 0);
+    auto Window10 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid009.stl");//small window flange, aluminum
+    Window10->SetScale(1);
+    Window10->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow10 = new G4LogicalVolume(Window10->GetSolid(), WindowAndTubeM1, "Window10LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow10, "Window10", mother, false, 0);
 
-        auto Window11 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid010.stl");//X17 small window, aluminum
-        Window11->SetScale(1);											
-        Window11->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow11 = new G4LogicalVolume(Window11->GetSolid(), WindowAndTubeM1, "Window11LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow11, "Window11", mother, false, 0);
+    auto Window11 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid010.stl");//X17 small window, aluminum
+    Window11->SetScale(1);
+    Window11->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow11 = new G4LogicalVolume(Window11->GetSolid(), WindowAndTubeM1, "Window11LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow11, "Window11", mother, false, 0);
 
-        auto Window12 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid011.stl");//window coupling nipple, aluminum
-        Window12->SetScale(1);											
-        Window12->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow12 = new G4LogicalVolume(Window12->GetSolid(), WindowAndTubeM1, "Window12LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow12, "Window12", mother, false, 0);
+    auto Window12 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid011.stl");//window coupling nipple, aluminum
+    Window12->SetScale(1);
+    Window12->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow12 = new G4LogicalVolume(Window12->GetSolid(), WindowAndTubeM1, "Window12LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow12, "Window12", mother, false, 0);
 
-        auto Window13 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid012.stl");//KF flange in window, aluminum
-        Window13->SetScale(1);											
-        Window13->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow13 = new G4LogicalVolume(Window13->GetSolid(), WindowAndTubeM1, "Window13LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow13, "Window13", mother, false, 0);
+    auto Window13 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid012.stl");//KF flange in window, aluminum
+    Window13->SetScale(1);
+    Window13->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow13 = new G4LogicalVolume(Window13->GetSolid(), WindowAndTubeM1, "Window13LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow13, "Window13", mother, false, 0);
 
-        auto Window14 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid013.stl");//window coupling spacers, aluminum
-        Window14->SetScale(1);											
-        Window14->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow14 = new G4LogicalVolume(Window14->GetSolid(), WindowAndTubeM1, "Window14LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow14, "Window14", mother, false, 0);
+    auto Window14 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid013.stl");//window coupling spacers, aluminum
+    Window14->SetScale(1);
+    Window14->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow14 = new G4LogicalVolume(Window14->GetSolid(), WindowAndTubeM1, "Window14LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow14, "Window14", mother, false, 0);
 
-        auto Window15 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid014.stl");//viton
-        Window15->SetScale(1);											
-        Window15->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow15 = new G4LogicalVolume(Window15->GetSolid(), WindowAndTubeM3, "Window15LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow15, "Window15", mother, false, 0);
+    auto Window15 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid014.stl");//viton
+    Window15->SetScale(1);
+    Window15->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow15 = new G4LogicalVolume(Window15->GetSolid(), WindowAndTubeM3, "Window15LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow15, "Window15", mother, false, 0);
 
-        auto Window16 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid015.stl");//window coupling spacers, aluminum
-        Window16->SetScale(1);											
-        Window16->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow16 = new G4LogicalVolume(Window16->GetSolid(), WindowAndTubeM1, "Window16LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow16, "Window16", mother, false, 0);
+    auto Window16 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid015.stl");//window coupling spacers, aluminum
+    Window16->SetScale(1);
+    Window16->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow16 = new G4LogicalVolume(Window16->GetSolid(), WindowAndTubeM1, "Window16LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow16, "Window16", mother, false, 0);
 
-        auto Window17 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid016.stl");//window coupling nut, aluminum
-        Window17->SetScale(1);											
-        Window17->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow17 = new G4LogicalVolume(Window17->GetSolid(), WindowAndTubeM1, "Window17LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow17, "Window17", mother, false, 0);
+    auto Window17 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid016.stl");//window coupling nut, aluminum
+    Window17->SetScale(1);
+    Window17->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow17 = new G4LogicalVolume(Window17->GetSolid(), WindowAndTubeM1, "Window17LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow17, "Window17", mother, false, 0);
 
-        auto Window18 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid017.stl");//viton in hinged clamp
-        Window18->SetScale(1);											
-        Window18->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow18 = new G4LogicalVolume(Window18->GetSolid(), WindowAndTubeM3, "Window18LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow18, "Window18", mother, false, 0);
+    auto Window18 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid017.stl");//viton in hinged clamp
+    Window18->SetScale(1);
+    Window18->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow18 = new G4LogicalVolume(Window18->GetSolid(), WindowAndTubeM3, "Window18LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow18, "Window18", mother, false, 0);
 
-        auto Window19 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid018.stl");//hinged KF clamp, aluminum
-        Window19->SetScale(1);											
-        Window19->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow19 = new G4LogicalVolume(Window19->GetSolid(), WindowAndTubeM1, "Window19LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow19, "Window19", mother, false, 0);
+    auto Window19 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid018.stl");//hinged KF clamp, aluminum
+    Window19->SetScale(1);
+    Window19->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow19 = new G4LogicalVolume(Window19->GetSolid(), WindowAndTubeM1, "Window19LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow19, "Window19", mother, false, 0);
 
-        auto Window20 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid019.stl");//hinged KF clamp, aluminum
-        Window20->SetScale(1);											
-        Window20->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow20 = new G4LogicalVolume(Window20->GetSolid(), WindowAndTubeM1, "Window20LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow20, "Window20", mother, false, 0);
+    auto Window20 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid019.stl");//hinged KF clamp, aluminum
+    Window20->SetScale(1);
+    Window20->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow20 = new G4LogicalVolume(Window20->GetSolid(), WindowAndTubeM1, "Window20LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow20, "Window20", mother, false, 0);
 
-        auto Window21 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid020.stl");//hinged KF clamp, aluminum
-        Window21->SetScale(1);											
-        Window21->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow21 = new G4LogicalVolume(Window21->GetSolid(), WindowAndTubeM1, "Window21LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow21, "Window21", mother, false, 0);
+    auto Window21 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid020.stl");//hinged KF clamp, aluminum
+    Window21->SetScale(1);
+    Window21->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow21 = new G4LogicalVolume(Window21->GetSolid(), WindowAndTubeM1, "Window21LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow21, "Window21", mother, false, 0);
 
-        auto Window22 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid021.stl");//hinged KF clamp, aluminum
-        Window22->SetScale(1);											
-        Window22->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow22 = new G4LogicalVolume(Window22->GetSolid(), WindowAndTubeM1, "Window22LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow22, "Window22", mother, false, 0);
+    auto Window22 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid021.stl");//hinged KF clamp, aluminum
+    Window22->SetScale(1);
+    Window22->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow22 = new G4LogicalVolume(Window22->GetSolid(), WindowAndTubeM1, "Window22LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow22, "Window22", mother, false, 0);
 
-        auto Window23 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid022.stl");//hinged KF clamp, aluminum
-        Window23->SetScale(1);											
-        Window23->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow23 = new G4LogicalVolume(Window23->GetSolid(), WindowAndTubeM1, "Window23LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow23, "Window23", mother, false, 0);
+    auto Window23 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid022.stl");//hinged KF clamp, aluminum
+    Window23->SetScale(1);
+    Window23->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow23 = new G4LogicalVolume(Window23->GetSolid(), WindowAndTubeM1, "Window23LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow23, "Window23", mother, false, 0);
 
-        auto Window24 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid023.stl");//hinged KF clamp, aluminum
-        Window24->SetScale(1);											
-        Window24->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow24 = new G4LogicalVolume(Window24->GetSolid(), WindowAndTubeM1, "Window24LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow24, "Window24", mother, false, 0);
+    auto Window24 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid023.stl");//hinged KF clamp, aluminum
+    Window24->SetScale(1);
+    Window24->SetOffset(0, 0, fTargetCenter + move);
+    G4LogicalVolume *logicalWindow24 = new G4LogicalVolume(Window24->GetSolid(), WindowAndTubeM1, "Window24LV");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow24, "Window24", mother, false, 0);
 
-        G4cout<<"Using_small_vacuum_window_Not_using_HeBag"<<G4endl;
-    }
+    G4cout << "Using small vacuum window and aluminum vacuum pipe" << G4endl;
 
-    if(UseHeBag){
-        // He Bag
-        //dimension from Bob or Chris
-        G4double move = -1280. * mm; 
-        G4double VacTubeOR = 1.375 * 2.54 * cm * 0.5; 
-        G4double VacTubeIR = VacTubeOR - 0.075 * mm;
-        //G4double VacTubeL = 2387.6 * mm;
-        G4double VacTubeL = 2745. * mm;
-        G4VSolid *solidHeTube = new G4Tubs("VacuumTubeS", VacTubeIR, VacTubeOR, VacTubeL / 2.0, 0, twopi);
-        G4LogicalVolume *logicHeTube = new G4LogicalVolume(solidHeTube, HeTubeM, "HeTubeLV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, fTargetCenter + 7736.93 * mm + move), logicHeTube, "He Tube", mother, false, 0);
-        G4VSolid *solidHeGas = new G4Tubs("HeGasTubeS", 0, VacTubeIR, VacTubeL / 2.0, 0, twopi);
-        G4LogicalVolume *logicHeGas = new G4LogicalVolume(solidHeGas, TubeGasM, "HeGasLV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, fTargetCenter + 7736.93 * mm + move), logicHeGas, "He Gas", mother, false, 0);
-
-        G4VSolid *solidThickWindow = new G4Tubs("ThickWindowS", 7.5 * mm, 22.* mm, 0.55 * mm / 2.0, 0, twopi);
-        G4LogicalVolume *logicThickWindow = new G4LogicalVolume(solidThickWindow, VacuumBoxM, "Vacuum Window with hole");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, fTargetCenter + 6361.11 * mm + move), logicThickWindow, "Vacuum Window with hole", mother, false, 0);
-
-        G4VSolid *solidHoleWindow = new G4Tubs("HoleWindowS", 0, 17.5 * mm, 0.03 * mm / 2.0, 0, twopi);
-        G4LogicalVolume *logicHoleWindow = new G4LogicalVolume(solidHoleWindow, VacuumBoxM, "Vacuum Window Hole Window");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, fTargetCenter + 6361.11 * mm + 0.9 * mm + move), logicHoleWindow, "Vacuum Hole Window", mother, false, 0);
-
-        //imported from CAD
-        auto Window9 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid008.stl");//window adapter, aluminum
-        Window9->SetScale(1);											
-        Window9->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow9 = new G4LogicalVolume(Window9->GetSolid(), WindowAndTubeM1, "Window9LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow9, "Window9", mother, false, 0);
-
-        auto Window10 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid009.stl");//small window flange, aluminum
-        Window10->SetScale(1);											
-        Window10->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow10 = new G4LogicalVolume(Window10->GetSolid(), WindowAndTubeM1, "Window10LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow10, "Window10", mother, false, 0);
-
-        auto Window11 = CADMesh::TessellatedMesh::FromSTL("database/CADmodel/Solid010.stl");//X17 small window, aluminum
-        Window11->SetScale(1);											
-        Window11->SetOffset(0, 0, fTargetCenter + move);										
-        G4LogicalVolume *logicalWindow11 = new G4LogicalVolume(Window11->GetSolid(), WindowAndTubeM1, "Window11LV");
-        new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicalWindow11, "Window11", mother, false, 0);
-
-        G4cout<<"Using_small_vacuum_window_and_using_HeBag"<<G4endl;
-    }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
