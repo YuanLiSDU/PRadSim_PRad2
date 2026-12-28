@@ -33,6 +33,7 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #include "CalorimeterSD.hh"
+#include "OutputCoordinates.hh"
 
 #include "CalorimeterHit.hh"
 #include "GlobalVars.hh"
@@ -313,6 +314,8 @@ void CalorimeterSD::EndOfEvent(G4HCofThisEvent *HCE)
         fN = MaxNHits;
     }
 
+    const auto targetCenterZ = OutputCoordinates::TargetCenterZ();
+
     for (int i = 0; i < fN; i++) {
         StandardHit *aHit = (*fHitsCollection)[i];
 
@@ -322,10 +325,10 @@ void CalorimeterSD::EndOfEvent(G4HCofThisEvent *HCE)
         fDID[i] = aHit->GetDetectorID();
         fX[i] = aHit->GetInPos().x();
         fY[i] = aHit->GetInPos().y();
-        fZ[i] = aHit->GetInPos().z();
+        fZ[i] = aHit->GetInPos().z() - targetCenterZ;
         fVX[i] = aHit->GetVertexPos().x();
         fVY[i] = aHit->GetVertexPos().y();
-        fVZ[i] = aHit->GetVertexPos().z();
+        fVZ[i] = aHit->GetVertexPos().z() - targetCenterZ;
         fMomentum[i] = aHit->GetInMom().mag();
         fTheta[i] = aHit->GetInMom().theta();
         fPhi[i] = aHit->GetInMom().phi();

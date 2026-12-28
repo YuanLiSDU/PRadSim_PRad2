@@ -35,6 +35,7 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #include "StepRecordSD.hh"
+#include "OutputCoordinates.hh"
 
 #include "GlobalVars.hh"
 #include "RootTree.hh"
@@ -91,6 +92,7 @@ StepRecordSD::~StepRecordSD()
 
 void StepRecordSD::Initialize(G4HCofThisEvent *)
 {
+    fOutputTargetZ = OutputCoordinates::TargetCenterZ();
     if (!fRegistered) {
         Register(gRootTree->GetTree());
         fRegistered = true;
@@ -125,10 +127,10 @@ G4bool StepRecordSD::ProcessHits(G4Step *aStep, G4TouchableHistory *)
     fPTID.push_back(ParentTrackID);
     fX.push_back(InPos.x());
     fY.push_back(InPos.y());
-    fZ.push_back(InPos.z());
+    fZ.push_back(InPos.z() - fOutputTargetZ);
     fXOut.push_back(OutPos.x());
     fYOut.push_back(OutPos.y());
-    fZOut.push_back(OutPos.z());
+    fZOut.push_back(OutPos.z() - fOutputTargetZ);
     fMomentum.push_back(InMom.mag());
     fTheta.push_back(InMom.theta());
     fPhi.push_back(InMom.phi());
@@ -152,9 +154,9 @@ void StepRecordSD::Register(TTree *tree)
     tree->Branch(Form("%s.X", abbr), &fX);
     tree->Branch(Form("%s.Y", abbr), &fY);
     tree->Branch(Form("%s.Z", abbr), &fZ);
-    tree->Branch(Form("%s.XOut", abbr), &fXOut);
-    tree->Branch(Form("%s.YOut", abbr), &fYOut);
-    tree->Branch(Form("%s.ZOut", abbr), &fZOut);
+    tree->Branch(Form("%s.Xout", abbr), &fXOut);
+    tree->Branch(Form("%s.Yout", abbr), &fYOut);
+    tree->Branch(Form("%s.Zout", abbr), &fZOut);
     tree->Branch(Form("%s.P", abbr), &fMomentum);
     tree->Branch(Form("%s.Theta", abbr), &fTheta);
     tree->Branch(Form("%s.Phi", abbr), &fPhi);

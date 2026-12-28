@@ -35,6 +35,7 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #include "PrimaryGenerator.hh"
+#include "OutputCoordinates.hh"
 
 #include "ConfigParser.h"
 #include "GlobalVars.hh"
@@ -166,6 +167,7 @@ PrimaryGenerator::~PrimaryGenerator()
 
 void PrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
 {
+    const auto outputTargetZ = OutputCoordinates::TargetCenterZ();
 
     //G4cout << "Using Primary Generator" << G4endl;
     if (!fRegistered) {
@@ -250,7 +252,7 @@ void PrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
     fPID[fN] = particleL->GetPDGcode();
     fX[fN] = x;
     fY[fN] = y;
-    fZ[fN] = z;
+    fZ[fN] = z - outputTargetZ;
     fE[fN] = e_l;
     fMomentum[fN] = p_l;
     fTheta[fN] = theta_l;
@@ -277,7 +279,7 @@ void PrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
         fPID[fN] = particleL2->GetPDGcode();
         fX[fN] = x;
         fY[fN] = y;
-        fZ[fN] = z;
+        fZ[fN] = z - outputTargetZ;
         fE[fN] = e_l2;
         fMomentum[fN] = p_l2;
         fTheta[fN] = theta_l2;
@@ -311,7 +313,7 @@ void PrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
         fPID[fN] = particleH->GetPDGcode();
         fX[fN] = x;
         fY[fN] = y;
-        fZ[fN] = z;
+        fZ[fN] = z - outputTargetZ;
         fE[fN] = e_h;
         fMomentum[fN] = p_h;
         fTheta[fN] = theta_h;
@@ -431,6 +433,7 @@ PRadPrimaryGenerator::~PRadPrimaryGenerator()
 
 void PRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
 {
+    const auto outputTargetZ = OutputCoordinates::TargetCenterZ();
     //G4cout << "Using PRad Primary Generator" << G4endl;
     if (!fRegistered) {
         Register(gRootTree->GetTree());
@@ -487,7 +490,7 @@ void PRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
             fPID[fN] = pid[i];
             fX[fN] = x;
             fY[fN] = y;
-            fZ[fN] = z;
+            fZ[fN] = z - outputTargetZ;
             fE[fN] = particleL->GetTotalEnergy();
             fMomentum[fN] = particleL->GetTotalMomentum();
             fTheta[fN] = particleL->GetMomentum().theta();
@@ -531,7 +534,7 @@ void PRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
     fPID[fN] = particleL->GetPDGcode();
     fX[fN] = x;
     fY[fN] = y;
-    fZ[fN] = z;
+    fZ[fN] = z - outputTargetZ;
     fE[fN] = e_l;
     fMomentum[fN] = p_l;
     fTheta[fN] = theta_l;
@@ -561,7 +564,7 @@ void PRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
         fPID[fN] = particleH->GetPDGcode();
         fX[fN] = x;
         fY[fN] = y;
-        fZ[fN] = z;
+        fZ[fN] = z - outputTargetZ;
         fE[fN] = e_h;
         fMomentum[fN] = p_h;
         fTheta[fN] = theta_h;
@@ -584,7 +587,7 @@ void PRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
         fPID[fN] = particleP->GetPDGcode();
         fX[fN] = x;
         fY[fN] = y;
-        fZ[fN] = z;
+        fZ[fN] = z - outputTargetZ;
         fE[fN] = e_p;
         fMomentum[fN] = e_p;
         fTheta[fN] = theta_p;
@@ -620,7 +623,7 @@ void PRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
             fPID[fN] = particleA->GetPDGcode();
             fX[fN] = x;
             fY[fN] = y;
-            fZ[fN] = z;
+            fZ[fN] = z - outputTargetZ;
             fE[fN] = e_add;
             fMomentum[fN] = e_add;
             fTheta[fN] = theta_add;
@@ -743,6 +746,7 @@ DRadPrimaryGenerator::~DRadPrimaryGenerator()
 
 void DRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
 {
+    const auto outputTargetZ = OutputCoordinates::TargetCenterZ();
     //G4cout << "Using DRad Primary Generator" << G4endl;
     if (!fRegistered) {
         Register(gRootTree->GetTree());
@@ -805,7 +809,7 @@ void DRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
     fPID[fN] = particleL->GetPDGcode();
     fX[fN] = x;
     fY[fN] = y;
-    fZ[fN] = z;
+    fZ[fN] = z - outputTargetZ;
     fE[fN] = e_l;
     fMomentum[fN] = p_l;
     fTheta[fN] = theta_l;
@@ -837,7 +841,7 @@ void DRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
         fPID[fN] = particleH->GetPDGcode();
         fX[fN] = x;
         fY[fN] = y;
-        fZ[fN] = z;
+        fZ[fN] = z - outputTargetZ;
         fE[fN] = e_h;
         fMomentum[fN] = p_h;
         fTheta[fN] = theta_h;
@@ -867,7 +871,7 @@ void DRadPrimaryGenerator::GeneratePrimaryVertex(G4Event *anEvent)
         fPID[fN] = particleP->GetPDGcode();
         fX[fN] = x;
         fY[fN] = y;
-        fZ[fN] = z;
+        fZ[fN] = z - outputTargetZ;
         fE[fN] = e_p;
         fMomentum[fN] = e_p;
         fTheta[fN] = theta_p;
@@ -907,6 +911,7 @@ DeuteronDisintegration::~DeuteronDisintegration()
 
 void DeuteronDisintegration::GeneratePrimaryVertex(G4Event *anEvent)
 {
+    const auto outputTargetZ = OutputCoordinates::TargetCenterZ();
     if (!fRegistered) {
         Register(gRootTree->GetTree());
         fRegistered = true;
@@ -971,7 +976,7 @@ void DeuteronDisintegration::GeneratePrimaryVertex(G4Event *anEvent)
     fPID[fN] = particleL->GetPDGcode();
     fX[fN] = x;
     fY[fN] = y;
-    fZ[fN] = z;
+    fZ[fN] = z - outputTargetZ;
     fE[fN] = e_l;
     fMomentum[fN] = p_l;
     fTheta[fN] = theta_l;
@@ -1029,7 +1034,7 @@ void DeuteronDisintegration::GeneratePrimaryVertex(G4Event *anEvent)
     fPID[fN] = particleP->GetPDGcode();
     fX[fN] = x;
     fY[fN] = y;
-    fZ[fN] = z;
+    fZ[fN] = z - outputTargetZ;
     fE[fN] = e_p;
     fMomentum[fN] = p_p;
     fTheta[fN] = theta_p;
@@ -1055,7 +1060,7 @@ void DeuteronDisintegration::GeneratePrimaryVertex(G4Event *anEvent)
     fPID[fN] = particleN->GetPDGcode();
     fX[fN] = x;
     fY[fN] = y;
-    fZ[fN] = z;
+    fZ[fN] = z - outputTargetZ;
     fE[fN] = e_n;
     fMomentum[fN] = p_n;
     fTheta[fN] = theta_n;
@@ -1117,6 +1122,7 @@ CosmicsGenerator::~CosmicsGenerator()
 
 void CosmicsGenerator::GeneratePrimaryVertex(G4Event *anEvent)
 {
+    const auto outputTargetZ = OutputCoordinates::TargetCenterZ();
     if (!fRegistered) {
         Register(gRootTree->GetTree());
         fRegistered = true;
@@ -1165,7 +1171,7 @@ void CosmicsGenerator::GeneratePrimaryVertex(G4Event *anEvent)
     fPID[fN] = particleL->GetPDGcode();
     fX[fN] = x;
     fY[fN] = y;
-    fZ[fN] = z;
+    fZ[fN] = z - outputTargetZ;
     fE[fN] = e_l;
     fMomentum[fN] = p_l;
     fTheta[fN] = theta_l;

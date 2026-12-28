@@ -82,6 +82,19 @@ X17 three-particle file input will be merged separately. `drad` and `test`
 remain available. The standalone legacy `PRadRec` program retains its separate
 reconstruction geometry and is not updated by this geometry merge.
 
+### ROOT position coordinates
+
+All written position Z values are relative to the actual target center:
+`z_output = z_world - z_target`. This includes detector `Z`, `Zout`,
+vertex `VZ`, generator `GUN.Z`, and optional tracking `TR.Z`. Units remain mm;
+X/Y, momenta, energy and time are unchanged. The tree user-info entry
+`PositionZFrame` identifies this convention. Existing ROOT files are unchanged.
+
+Geometry and gun-position commands still use the global configuration frame.
+For the default X17 geometry, the HyCal front is therefore at 7506.464 mm in
+target-relative output, while its configured global position is 6225.522 mm.
+The output origin follows `/pradsim/det/z/target` overrides automatically.
+
 ### HyCal waveform digitization
 
 The [HyCal waveform digitizer](hycal-digitize-raw/README.md) converts

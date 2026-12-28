@@ -69,6 +69,7 @@ protected:
     G4String fAbbrev;
 
     bool fRegistered;
+    G4double fOutputTargetZ = 0.;
 
     int fN;
     std::vector<int> fPID; // Particle ID

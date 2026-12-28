@@ -15,6 +15,8 @@
 #include "TObject.h"
 #include "TFile.h"
 #include "TTree.h"
+#include "TList.h"
+#include "TNamed.h"
 
 #include <iostream>
 
@@ -24,6 +26,8 @@ RootTree::RootTree(const char *filename)
 {
     fFile = new TFile(filename, "RECREATE");
     fTree = new TTree("T", "Simulation Results");
+    fTree->GetUserInfo()->Add(new TNamed("PositionZFrame",
+        "target-centered: z = world_z - target_center_z; unit mm"));
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

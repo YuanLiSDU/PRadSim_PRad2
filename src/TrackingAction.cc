@@ -33,6 +33,7 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #include "TrackingAction.hh"
+#include "OutputCoordinates.hh"
 
 #include "GlobalVars.hh"
 #include "RootTree.hh"
@@ -112,7 +113,7 @@ void TrackingAction::PreUserTrackingAction(const G4Track *aTrack)
                 fPTID[fN] = aTrack->GetParentID();
                 fX[fN] = thePosition.x();
                 fY[fN] = thePosition.y();
-                fZ[fN] = thePosition.z();
+                fZ[fN] = thePosition.z() - OutputCoordinates::TargetCenterZ();
                 fProcessID[fN] = (int)theProcessType * 1000 + theProcessSubType;
                 fN++;
             }

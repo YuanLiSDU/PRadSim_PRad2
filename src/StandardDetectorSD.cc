@@ -34,6 +34,7 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #include "StandardDetectorSD.hh"
+#include "OutputCoordinates.hh"
 
 #include "GlobalVars.hh"
 #include "RootTree.hh"
@@ -232,6 +233,8 @@ void StandardDetectorSD::EndOfEvent(G4HCofThisEvent *HCE)
         fN = MaxNHits;
     }
 
+    const auto targetCenterZ = OutputCoordinates::TargetCenterZ();
+
     for (int i = 0; i < fN; i++) {
         StandardHit *aHit = (*fHitsCollection)[i];
 
@@ -241,10 +244,10 @@ void StandardDetectorSD::EndOfEvent(G4HCofThisEvent *HCE)
         fDID[i] = aHit->GetDetectorID();
         fX[i] = aHit->GetInPos().x();
         fY[i] = aHit->GetInPos().y();
-        fZ[i] = aHit->GetInPos().z();
+        fZ[i] = aHit->GetInPos().z() - targetCenterZ;
         fXOut[i] = aHit->GetOutPos().x();
         fYOut[i] = aHit->GetOutPos().y();
-        fZOut[i] = aHit->GetOutPos().z();
+        fZOut[i] = aHit->GetOutPos().z() - targetCenterZ;
         fMomentum[i] = aHit->GetInMom().mag();
         fTheta[i] = aHit->GetInMom().theta();
         fPhi[i] = aHit->GetInMom().phi();
@@ -253,7 +256,7 @@ void StandardDetectorSD::EndOfEvent(G4HCofThisEvent *HCE)
         fTrackL[i] = aHit->GetTrackLength();
         fVX[i] = aHit->GetVertexPos().x();
         fVY[i] = aHit->GetVertexPos().y();
-        fVZ[i] = aHit->GetVertexPos().z();
+        fVZ[i] = aHit->GetVertexPos().z() - targetCenterZ;
     }
 }
 
