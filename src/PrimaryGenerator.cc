@@ -1144,7 +1144,8 @@ void CosmicsGenerator::GeneratePrimaryVertex(G4Event *anEvent)
 
     x = tempr * sin(tempt) * sin(tempp);
     y = -1.4 * m + tempr * cos(tempt);
-    z = 2.85 * m + tempr * sin(tempt) * cos(tempp);
+    // Preserve the source's position relative to the apparatus after the survey-frame translation.
+    z = 6.5 * m + tempr * sin(tempt) * cos(tempp);
 
     fETGenerator->MakeEvent();
     fETGenerator->GetMCvect(rvect);

@@ -34,8 +34,11 @@ the original X17 target-to-HyCal distance of 7506.464 mm.
 
 Existing survey coordinates convert as `z_new = z_old + 2911 mm`. Apply this
 translation to custom gun positions, geometry-position commands and analysis
-coordinates; existing ROOT files retain their original frame. The supplied
-beam-on-target macro and the default point-gun position have been translated.
+coordinates; existing ROOT files retain their original frame. The cosmic-ray
+source center has been translated to z = 6.5 m. The supplied beam-on-target
+macros and the default point gun start at global z = -2000 mm, upstream of both
+default target positions. Explicit `/pradsim/gun/pos` settings override this default;
+keep the gun upstream when overriding the target position.
 Moving `/pradsim/det/z/target` does not move the downstream apparatus. Explicit
 GEM/HyCal position commands still override their respective positions, and the
 HyCal response receives the actual crystal-front coordinate.
